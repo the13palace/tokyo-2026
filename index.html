@@ -6,26 +6,25 @@
   <title>東京冬日九日行 2026｜TOKYO WINTER GUIDE</title>
   <style>
     /* ==========================================================================
-       現代日式雜誌美學系統 (Casa BRUTUS / Kinfolk Style)
-       Off-white #F9F8F6 | Deep Indigo #1B263B | Warm Vermilion #C84B31 | Gold #B89758
+       現代日式雜誌美學設計系統
+       Warm Washi #FAF8F5 | Charcoal #1E1E1E | Vermilion #C84B31 | Champagne Gold #B89B5E
        ========================================================================== */
     :root {
-      --bg-paper: #F9F8F6;
+      --bg-washi: #FAF8F5;
       --bg-card: #FFFFFF;
-      --bg-soft: #F1EFEA;
-      --indigo: #1B263B;
-      --indigo-mid: #2C3E5E;
+      --bg-soft: #F3EFE9;
+      --ink: #1E1E1E;
+      --ink-soft: #474440;
+      --ink-muted: #706B63;
       --vermilion: #C84B31;
-      --vermilion-soft: #FDF0EC;
-      --gold: #B89758;
-      --gold-soft: #FAF4E8;
-      --border: #E5DFD5;
-      --text-main: #212529;
-      --text-muted: #5C6470;
+      --vermilion-soft: #FDF1EE;
+      --gold: #B89B5E;
+      --gold-soft: #FAF5E8;
+      --border: #E7E1D7;
       --radius: 16px;
       --radius-sm: 11px;
-      --shadow-card: 0 8px 24px -8px rgba(27, 38, 59, 0.09), 0 2px 6px -2px rgba(27, 38, 59, 0.04);
-      --shadow-float: 0 14px 32px -6px rgba(27, 38, 59, 0.38);
+      --shadow-card: 0 8px 24px -10px rgba(30, 30, 30, 0.08), 0 2px 6px -2px rgba(30, 30, 30, 0.04);
+      --shadow-float: 0 14px 32px -6px rgba(30, 30, 30, 0.36);
       --font-sans: "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
       --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
     }
@@ -33,8 +32,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: var(--bg-paper);
-      color: var(--text-main);
+      background-color: var(--bg-washi);
+      color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.65;
       padding-bottom: 100px;
@@ -42,7 +41,7 @@
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; border: none; background: none; cursor: pointer; }
-    img { display: block; max-width: 100%; }
+    input { font-family: inherit; }
 
     /* ==========================================================================
        置頂品牌列與 8 大主分頁導航
@@ -51,13 +50,13 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(249, 248, 246, 0.95);
+      background: rgba(250, 248, 245, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .header-top {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 10px 16px 4px;
       display: flex;
@@ -71,7 +70,7 @@
       font-family: var(--font-serif);
       font-size: 16px;
       font-weight: 700;
-      color: var(--indigo);
+      color: var(--ink);
       letter-spacing: 0.04em;
     }
     .brand-sub {
@@ -85,7 +84,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
@@ -93,11 +92,11 @@
       transition: transform 0.14s ease;
     }
     .hdr-btn:active { transform: scale(0.96); }
-    .hdr-btn-map { background: var(--indigo); color: #FFFFFF; }
+    .hdr-btn-map { background: var(--ink); color: #FFFFFF; }
     .hdr-btn-sos { background: var(--vermilion); color: #FFFFFF; }
 
     .nav-scroll {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
       display: flex;
       gap: 7px;
@@ -112,23 +111,23 @@
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--indigo);
+      color: var(--ink);
       background: var(--bg-card);
       border: 1px solid var(--border);
       white-space: nowrap;
       transition: all 0.16s ease;
     }
     .tab-btn.active {
-      background: var(--indigo);
+      background: var(--ink);
       color: #FFFFFF;
-      border-color: var(--indigo);
-      box-shadow: 0 4px 12px rgba(27, 38, 59, 0.24);
+      border-color: var(--ink);
+      box-shadow: 0 4px 12px rgba(30, 30, 30, 0.22);
     }
 
     /* ==========================================================================
-       主容器與卡片佈局
+       主容器與雜誌風卡片佈局
        ========================================================================== */
-    .container { max-width: 860px; margin: 0 auto; padding: 14px 14px 24px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 14px 14px 28px; }
     .stack { display: flex; flex-direction: column; gap: 14px; animation: fadeSlide 0.22s ease-out; }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(6px); }
@@ -160,7 +159,7 @@
       display: block;
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 3px;
@@ -170,92 +169,88 @@
       font-family: var(--font-serif);
       font-size: 20px;
       font-weight: 700;
-      color: var(--indigo);
+      color: var(--ink);
       line-height: 1.35;
       margin-bottom: 5px;
     }
-    .section-desc { font-size: 13px; color: var(--text-muted); }
+    .section-desc { font-size: 13px; color: var(--ink-muted); }
     .item-title {
       font-family: var(--font-serif);
       font-size: 16.5px;
       font-weight: 700;
-      color: var(--indigo);
+      color: var(--ink);
       line-height: 1.38;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
-    .item-desc { font-size: 13px; color: var(--text-muted); line-height: 1.62; }
-    .meta-line { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
-    .meta-strong { color: var(--indigo); font-weight: 700; }
+    .item-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+    .meta-line { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; }
+    .meta-strong { color: var(--ink); font-weight: 700; }
 
     /* ==========================================================================
-       Hero Banner & 圖片雙重防破圖樣式
+       雜誌風 Hero Banner（純 CSS 視覺無外部破圖風險）
        ========================================================================== */
     .hero-card {
       position: relative;
       border-radius: var(--radius);
       overflow: hidden;
-      min-height: 235px;
-      background: linear-gradient(135deg, #121B2B 0%, #1B263B 60%, #2C3E5E 100%);
+      min-height: 215px;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(184, 155, 94, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 12% 88%, rgba(200, 75, 49, 0.24) 0%, transparent 45%),
+        linear-gradient(135deg, #171615 0%, #2B2723 58%, #3B3228 100%);
       color: #FFFFFF;
       display: flex;
       align-items: flex-end;
       box-shadow: var(--shadow-card);
     }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.48; }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,38,59,0.16) 0%, rgba(27,38,59,0.92) 100%); }
-    .hero-content { position: relative; z-index: 2; width: 100%; padding: 22px 18px 18px; }
+    .hero-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; width: 100%; padding: 24px 20px 20px; }
     .hero-tag {
       display: inline-block;
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #F4E2C3;
-      border: 1px solid rgba(244, 226, 195, 0.5);
-      background: rgba(27, 38, 59, 0.58);
-      padding: 4px 10px;
+      letter-spacing: 0.16em;
+      color: #F5E6C8;
+      border: 1px solid rgba(245, 230, 200, 0.45);
+      background: rgba(30, 30, 30, 0.45);
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    .hero-title { font-family: var(--font-serif); font-size: 26px; font-weight: 700; line-height: 1.28; margin-bottom: 6px; }
-    .hero-sub { font-size: 13px; color: rgba(255, 255, 255, 0.94); }
-
-    .media-box {
-      position: relative;
-      width: 100%;
-      height: 164px;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      margin-bottom: 11px;
-      background: linear-gradient(135deg, #1B263B 0%, #2E4469 100%);
-    }
-    .media-box img { width: 100%; height: 100%; object-fit: cover; }
-    .img-fallback {
-      width: 100%;
-      height: 100%;
-      min-height: 150px;
-      background: radial-gradient(circle at 82% 20%, rgba(184, 151, 88, 0.36), transparent 55%), linear-gradient(135deg, #1B263B 0%, #2C3E5E 100%);
-      color: #F6EAD4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 14px;
-      text-align: center;
+    .hero-title {
       font-family: var(--font-serif);
-      font-size: 13px;
-      letter-spacing: 0.05em;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
     }
+    .hero-sub { font-size: 13.5px; color: rgba(255, 255, 255, 0.88); }
 
     /* ==========================================================================
-       徽章、按鈕與強調提示框
+       徽章、按鈕、搜尋框與提示框
        ========================================================================== */
     .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
-    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .b-indigo { background: var(--indigo); color: #FFFFFF; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .b-ink { background: var(--ink); color: #FFFFFF; }
     .b-vermilion { background: var(--vermilion); color: #FFFFFF; }
-    .b-gold { background: var(--gold-soft); color: #785B2C; border: 1px solid #E5D5B8; }
-    .b-soft { background: var(--bg-soft); color: var(--indigo); border: 1px solid var(--border); }
+    .b-gold { background: var(--gold-soft); color: #745B26; border: 1px solid #E5D6B5; }
+    .b-soft { background: var(--bg-soft); color: var(--ink); border: 1px solid var(--border); }
 
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     .btn-row.single { grid-template-columns: 1fr; }
@@ -264,7 +259,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 10px 11px;
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
       font-size: 12.5px;
       font-weight: 700;
@@ -272,20 +267,67 @@
       transition: transform 0.12s ease;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-indigo { background: var(--indigo); color: #FFFFFF; }
+    .btn-ink { background: var(--ink); color: #FFFFFF; }
     .btn-vermilion { background: var(--vermilion); color: #FFFFFF; }
     .btn-gold { background: var(--gold); color: #FFFFFF; }
-    .btn-outline { background: var(--bg-paper); color: var(--indigo); border: 1px solid var(--border); }
+    .btn-outline { background: var(--bg-washi); color: var(--ink); border: 1px solid var(--border); }
 
     .callout { border-radius: var(--radius-sm); padding: 12px 13px; margin-top: 10px; font-size: 13px; line-height: 1.62; }
-    .c-vermilion { background: var(--vermilion-soft); border-left: 4px solid var(--vermilion); color: #5C1F13; }
-    .c-indigo { background: #EEF2F8; border-left: 4px solid var(--indigo); color: var(--indigo); }
-    .c-gold { background: var(--gold-soft); border-left: 4px solid var(--gold); color: #523D1B; }
+    .c-vermilion { background: var(--vermilion-soft); border-left: 4px solid var(--vermilion); color: #5C1F14; }
+    .c-ink { background: #F1EFEA; border-left: 4px solid var(--ink); color: var(--ink); }
+    .c-gold { background: var(--gold-soft); border-left: 4px solid var(--gold); color: #523F1A; }
     .callout-title { display: block; font-weight: 700; margin-bottom: 3px; }
 
+    /* 搜尋輸入框 */
+    .search-wrap { position: relative; margin-top: 10px; }
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-washi);
+      color: var(--ink);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--vermilion); background: #FFFFFF; }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--border);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: flex; }
+
     /* ==========================================================================
-       民宿入住退房盒與五大守則
+       航班、成員動態、新宿別墅政策與守則
        ========================================================================== */
+    .flight-box, .member-box {
+      background: var(--bg-washi);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+    }
+    .flight-route { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--ink); margin: 5px 0 3px; }
+    .headcount-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
+    @media (min-width: 560px) { .headcount-bar { grid-template-columns: repeat(4, 1fr); } }
+    .hc-step { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 8px; text-align: center; }
+    .hc-step.peak { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .hc-date { font-size: 10.5px; font-weight: 700; opacity: 0.85; }
+    .hc-label { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+    .hc-sub { font-size: 10.5px; opacity: 0.82; margin-top: 1px; }
+
     .villa-time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 11px 0; }
     .villa-time-box {
       background: var(--bg-soft);
@@ -294,13 +336,13 @@
       padding: 10px 12px;
       text-align: center;
     }
-    .villa-time-label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
-    .villa-time-val { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--indigo); margin-top: 2px; }
+    .villa-time-label { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.06em; }
+    .villa-time-val { font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--ink); margin-top: 2px; }
     .villa-time-sub { font-size: 11px; color: var(--vermilion); font-weight: 700; margin-top: 2px; }
 
     .rules-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .rule-card {
-      background: var(--bg-paper);
+      background: var(--bg-washi);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
@@ -309,29 +351,14 @@
     }
     .rule-card.warn {
       background: var(--vermilion-soft);
-      border-color: rgba(200, 75, 49, 0.45);
+      border-color: rgba(200, 75, 49, 0.42);
     }
-    .rule-head { display: block; font-weight: 700; color: var(--indigo); margin-bottom: 2px; }
+    .rule-head { display: block; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
     .rule-card.warn .rule-head { color: var(--vermilion); }
 
     /* ==========================================================================
-       航班、成員動態與互動檢查清單
+       互動行前檢查清單
        ========================================================================== */
-    .flight-box, .member-box {
-      background: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 13px;
-    }
-    .flight-route { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--indigo); margin: 5px 0 3px; }
-    .headcount-bar { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 12px; }
-    @media (min-width: 540px) { .headcount-bar { grid-template-columns: repeat(4, 1fr); } }
-    .hc-step { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 8px; text-align: center; }
-    .hc-step.peak { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
-    .hc-date { font-size: 10.5px; font-weight: 700; opacity: 0.85; }
-    .hc-label { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
-    .hc-sub { font-size: 10.5px; opacity: 0.85; margin-top: 1px; }
-
     .checklist { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
     .check-item {
       display: flex;
@@ -340,17 +367,18 @@
       padding: 12px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--bg-paper);
+      background: var(--bg-washi);
       cursor: pointer;
+      transition: opacity 0.15s ease;
     }
-    .check-item.urgent { background: var(--vermilion-soft); border: 1.5px solid rgba(200, 75, 49, 0.58); }
-    .check-item.done { opacity: 0.62; }
+    .check-item.urgent { background: var(--vermilion-soft); border: 1.5px solid rgba(200, 75, 49, 0.56); }
+    .check-item.done { opacity: 0.58; }
     .check-box {
       width: 22px;
       height: 22px;
       flex: 0 0 22px;
       border-radius: 6px;
-      border: 2px solid var(--indigo);
+      border: 2px solid var(--ink);
       background: #FFFFFF;
       display: flex;
       align-items: center;
@@ -361,77 +389,105 @@
       margin-top: 2px;
     }
     .check-item.urgent .check-box { border-color: var(--vermilion); }
-    .check-item.done .check-box { background: var(--indigo); border-color: var(--indigo); }
+    .check-item.done .check-box { background: var(--ink); border-color: var(--ink); }
     .check-item.urgent.done .check-box { background: var(--vermilion); border-color: var(--vermilion); }
-    .check-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); }
+    .check-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
     .check-item.urgent .check-title { color: var(--vermilion); }
-    .check-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .check-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
 
     /* ==========================================================================
-       子分頁、篩選膠囊、行程卡片、置頂美食卡
+       子分頁膠囊、行程卡片、置頂美食卡、聖誕活動卡
        ========================================================================== */
     .sub-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .sub-scroll::-webkit-scrollbar { display: none; }
-    .filter-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
     .pill-btn {
       flex: 0 0 auto;
       padding: 7px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--indigo);
-      background: var(--bg-paper);
+      color: var(--ink);
+      background: var(--bg-washi);
       border: 1px solid var(--border);
       white-space: nowrap;
+      transition: all 0.14s ease;
     }
     .pill-btn.active { background: var(--vermilion); color: #FFFFFF; border-color: var(--vermilion); }
 
     .day-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow-card); }
-    .day-card.highlight { border: 1.5px solid var(--vermilion); background: linear-gradient(180deg, #FFFDFB 0%, #FDF1ED 100%); }
+    .day-card.highlight { border: 1.5px solid var(--vermilion); background: linear-gradient(180deg, #FFFDFB 0%, #FDF2EF 100%); }
     .time-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .time-pill { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; background: var(--indigo); color: #FFFFFF; padding: 3px 10px; border-radius: 999px; }
+    .time-pill { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; background: var(--ink); color: #FFFFFF; padding: 3px 10px; border-radius: 999px; }
     .day-card.highlight .time-pill { background: var(--vermilion); }
 
-    .must-eat { background: linear-gradient(135deg, #FFFDF9 0%, #FDF0EC 100%); border: 2px solid var(--vermilion); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-card); }
+    .must-eat {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FDF1EE 100%);
+      border: 2px solid var(--vermilion);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 聖誕活動雜誌海報色卡 */
+    .poster-band {
+      border-radius: var(--radius-sm);
+      padding: 14px 15px;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pb-firework { background: linear-gradient(135deg, #161C30 0%, #2C3A63 60%, #7C324B 100%); }
+    .pb-bay { background: linear-gradient(135deg, #0E2338 0%, #1F4E75 100%); }
+    .pb-roppongi { background: linear-gradient(135deg, #1B283E 0%, #37577E 65%, #B89B5E 100%); }
+    .pb-shiba { background: linear-gradient(135deg, #3D1A1A 0%, #7A2B26 65%, #B89B5E 100%); }
+    .pb-blue { background: linear-gradient(135deg, #0D1E47 0%, #1C449C 100%); }
+    .pb-market { background: linear-gradient(135deg, #34261B 0%, #6D4B2F 100%); }
+    .poster-title { font-family: var(--font-serif); font-size: 17px; font-weight: 700; letter-spacing: 0.03em; }
+    .poster-sub { font-size: 11px; color: rgba(255, 255, 255, 0.86); margin-top: 2px; }
+    .poster-icon { font-size: 26px; flex: 0 0 auto; }
 
     /* ==========================================================================
-       精品手信雜誌包裝色塊卡
+       質感手信雜誌包裝色塊卡
        ========================================================================== */
     .pkg-block {
       border-radius: var(--radius-sm);
-      padding: 16px 15px;
+      padding: 15px;
       color: #FFFFFF;
       margin-bottom: 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      min-height: 94px;
+      min-height: 88px;
     }
     .pkg-indigo { background: linear-gradient(135deg, #172542 0%, #2C4372 100%); }
     .pkg-lacquer { background: linear-gradient(135deg, #4E1E16 0%, #8D3426 100%); }
     .pkg-obsidian { background: linear-gradient(135deg, #181B22 0%, #343C4A 100%); }
     .pkg-hinoki { background: linear-gradient(135deg, #21372F 0%, #3D5F53 100%); }
-    .pkg-gold { background: linear-gradient(135deg, #76592A 0%, #B89758 100%); }
+    .pkg-gold { background: linear-gradient(135deg, #76592A 0%, #B89B5E 100%); }
     .pkg-brick { background: linear-gradient(135deg, #6E2C22 0%, #AA4534 100%); }
     .pkg-brand { font-family: Georgia, var(--font-serif); font-size: 17px; font-weight: 700; letter-spacing: 0.05em; }
     .pkg-sub { font-size: 10.5px; color: rgba(255, 255, 255, 0.86); margin-top: 3px; }
     .pkg-emblem {
-      width: 48px;
-      height: 48px;
-      flex: 0 0 48px;
-      border-radius: 11px;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 20px;
     }
 
     /* ==========================================================================
        緊急聯絡專區（僅獨立顯示於總覽頁底部）
        ========================================================================== */
-    .emergency-card { background: #FFF6F4; border: 1.5px solid rgba(200, 75, 49, 0.46); border-radius: var(--radius); padding: 16px; }
+    .emergency-card { background: #FFF6F4; border: 1.5px solid rgba(200, 75, 49, 0.45); border-radius: var(--radius); padding: 16px; }
     .sos-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 10px; }
     @media (min-width: 540px) { .sos-grid { grid-template-columns: repeat(3, 1fr); } }
     .sos-tile {
@@ -440,12 +496,12 @@
       align-items: center;
       justify-content: center;
       background: #FFFFFF;
-      border: 1px solid rgba(200, 75, 49, 0.3);
+      border: 1px solid rgba(200, 75, 49, 0.28);
       border-radius: var(--radius-sm);
       padding: 12px 10px;
       text-align: center;
     }
-    .sos-label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .sos-label { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
     .sos-num { font-size: 17.5px; font-weight: 700; color: var(--vermilion); margin-top: 2px; }
 
     /* ==========================================================================
@@ -455,16 +511,16 @@
     .bottom-bar {
       max-width: 740px;
       margin: 0 auto;
-      background: rgba(27, 38, 59, 0.96);
+      background: rgba(30, 30, 30, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-radius: 999px;
       padding: 6px;
       display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      grid-template-columns: 1.15fr 1fr 1fr 1fr;
       gap: 4px;
       box-shadow: var(--shadow-float);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       pointer-events: auto;
     }
     .q-btn {
@@ -488,7 +544,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(27, 38, 59, 0.88);
+      background: rgba(20, 20, 20, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
@@ -501,10 +557,10 @@
       max-width: 440px;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
     }
     .modal-head {
-      background: var(--indigo);
+      background: var(--ink);
       color: #FFFFFF;
       padding: 15px 18px;
       display: flex;
@@ -521,27 +577,28 @@
       background-image: repeating-linear-gradient(90deg, #111 0 2px, #FFF 2px 5px, #111 5px 9px, #FFF 9px 12px, #111 12px 14px, #FFF 14px 18px, #111 18px 23px, #FFF 23px 26px);
     }
     .barcode-code { margin-top: 9px; font-family: ui-monospace, Menlo, monospace; font-size: 14.5px; font-weight: 700; letter-spacing: 0.14em; color: #111; }
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--ink-muted); font-size: 13.5px; }
   </style>
 </head>
 <body>
 
-  <!-- 置頂品牌列與 8 大主分頁導航（靜態預渲染首頁按鈕確保零閃爍） -->
+  <!-- 置頂品牌列與 8 大主分頁導航（預渲染確保零空白瞬間顯示） -->
   <header class="sticky-header">
     <div class="header-top">
       <div class="brand-wrap">
         <div class="brand-title">東京冬日九日行 2026｜TOKYO WINTER GUIDE</div>
-        <div class="brand-sub">2026.12.16 (週三) – 12.24 (週四)｜9天8夜 · 箱根溫泉 × 東京質感冬旅</div>
+        <div class="brand-sub">2026.12.16 (週三) – 12.24 (週四)｜9天8夜 · 東京 × 箱根・富士冬旅</div>
       </div>
       <div class="header-actions">
-        <a href="https://www.google.com/maps/search/?api=1&query=35.714583,139.681611" target="_blank" rel="noopener noreferrer" class="hdr-btn hdr-btn-map">📍 導航民宿</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=3-chome-32-8+Kamiochiai+Shinjuku+City+Tokyo+161-0034" target="_blank" rel="noopener noreferrer" class="hdr-btn hdr-btn-map">📍 導航別墅</a>
         <button type="button" class="hdr-btn hdr-btn-sos" data-go-sos="1">🆘 緊急聯絡</button>
       </div>
     </div>
     <nav class="nav-scroll" id="main-tabs" aria-label="主分頁導航">
       <button type="button" class="tab-btn active" data-tab="overview">📋 總覽與行前</button>
       <button type="button" class="tab-btn" data-tab="itinerary">🗓️ 每日行程</button>
-      <button type="button" class="tab-btn" data-tab="hakone">♨️ 箱根溫泉10選</button>
-      <button type="button" class="tab-btn" data-tab="dining">🍜 美食名單</button>
+      <button type="button" class="tab-btn" data-tab="onsen">♨️ 溫泉名宿</button>
+      <button type="button" class="tab-btn" data-tab="dining">🍜 美食圖鑑</button>
       <button type="button" class="tab-btn" data-tab="christmas">🎄 聖誕活動</button>
       <button type="button" class="tab-btn" data-tab="souvenirs">🎁 質感手信</button>
       <button type="button" class="tab-btn" data-tab="shopping">💎 保養·服飾·購物</button>
@@ -549,16 +606,15 @@
     </nav>
   </header>
 
-  <!-- 主內容渲染容器（內建完整初始「總覽與行前」內容，即使 JS 延遲也立即可見） -->
+  <!-- 主內容區（預渲染完整 Tab 1 總覽與行前，杜絕空白畫面） -->
   <main class="container" id="app-content">
     <div class="stack">
       <section class="hero-card">
-        <img class="hero-bg" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80" alt="東京冬夜" data-fb="TOKYO WINTER GUIDE 2026" onerror="window.handleImgError(this)" />
-        <div class="hero-overlay"></div>
+        <div class="hero-grid-pattern"></div>
         <div class="hero-content">
-          <span class="hero-tag">TOKYO WINTER GUIDE · 2026</span>
+          <span class="hero-tag">TOKYO WINTER GUIDE · DEC 16–24, 2026</span>
           <h1 class="hero-title">東京冬日九日行 2026</h1>
-          <p class="hero-sub">2026.12.16 (週三) – 12.24 (週四)｜9天8夜</p>
+          <p class="hero-sub">2026.12.16 (週三) – 12.24 (週四)｜9天8夜 · 新宿別墅 × 箱根富士名湯 × 頂級美食圖鑑</p>
         </div>
       </section>
 
@@ -567,28 +623,97 @@
         <h2 class="section-title">✈️ 航班資訊（澳門航空）</h2>
         <div class="grid-2" style="margin-top:9px;">
           <div class="flight-box">
-            <span class="badge b-indigo">去程 · 12/16 (週三)</span>
-            <div class="flight-route">09:30 MFM ➔ 14:30 NRT T2</div>
-            <div class="meta-line"><span class="meta-strong">澳門航空 NX862</span>｜A320｜4小時</div>
-            <div class="meta-line"><span class="meta-strong">託運行李：</span>23kg（Jack &amp; Gigi 商務艙每人 2 件）</div>
+            <span class="badge b-ink">去程 · 12/16 週三</span>
+            <div class="flight-route">MFM 澳門 ➔ NRT 東京成田</div>
+            <div class="meta-line"><span class="meta-strong">澳門航空 NX862</span>｜09:30 出發 ➔ 14:30 抵達 (T2)</div>
+            <div class="meta-line"><span class="meta-strong">備註：</span>5 人先遣出發，落地包車直達新宿上落合別墅</div>
           </div>
           <div class="flight-box">
-            <span class="badge b-vermilion">回程 · 12/24 (週四)</span>
-            <div class="flight-route">15:30 NRT T2 ➔ 20:05 MFM</div>
-            <div class="meta-line"><span class="meta-strong">澳門航空 NX861</span>｜A321neo｜5小時35分</div>
-            <div class="meta-line"><span class="meta-strong">託運行李：</span>23kg（Jack &amp; Gigi 商務艙每人 2 件）</div>
+            <span class="badge b-vermilion">回程 · 12/24 週四</span>
+            <div class="flight-route">NRT 東京成田 ➔ MFM 澳門</div>
+            <div class="meta-line"><span class="meta-strong">澳門航空 NX861</span>｜15:30 出發 ➔ 20:05 抵達</div>
+            <div class="meta-line"><span class="meta-strong">備註：</span>10:00 前退房，預留時間逛成田機場免稅店</div>
           </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="kicker">GROUP TIMELINE</span>
+        <h2 class="section-title">👥 團體動態人數時間軸</h2>
+        <div class="headcount-bar">
+          <div class="hc-step"><div class="hc-date">12/16 (三)</div><div class="hc-label">5 人抵達</div><div class="hc-sub">NX862 包車入住</div></div>
+          <div class="hc-step peak"><div class="hc-date">12/18 (五)</div><div class="hc-label">龍少會合 · 6 人</div><div class="hc-sub">全員齊集聚餐</div></div>
+          <div class="hc-step"><div class="hc-date">12/23 (三)</div><div class="hc-label">濠師傅返程</div><div class="hc-sub">餘 5 人繼續採買</div></div>
+          <div class="hc-step"><div class="hc-date">12/24 (四)</div><div class="hc-label">5 人返程</div><div class="hc-sub">NX861 返回澳門</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="kicker vermilion">SHINJUKU VILLA · HOSTS: MARI &amp; MIKI</span>
+        <h2 class="section-title">🏠 新宿上落合別墅與入住須知</h2>
+        <div class="meta-line"><span class="meta-strong">👤 房東：</span>Mari 和 Miki</div>
+        <div class="meta-line"><span class="meta-strong">📍 地址：</span>3-chōme-32-8 Kamiochiai, Shinjuku City, Tokyo 161-0034, Japan（東京都新宿區上落合 3-32-8）</div>
+        <div class="villa-time-grid">
+          <div class="villa-time-box"><div class="villa-time-label">CHECK-IN 入住</div><div class="villa-time-val">16:00 起</div><div class="villa-time-sub">提前入住須預先申請</div></div>
+          <div class="villa-time-box"><div class="villa-time-label">CHECK-OUT 退房</div><div class="villa-time-val">10:00 前</div><div class="villa-time-sub">清潔團隊 10:00 準時抵達</div></div>
+        </div>
+        <div class="btn-row">
+          <a href="https://www.google.com/maps/search/?api=1&query=3-chome-32-8+Kamiochiai+Shinjuku+City+Tokyo+161-0034" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 Google Maps 導航</a>
+          <a href="https://drive.google.com/file/d/1-z2QeJYiQNgrikFUrnsW4XdRGeqIJV1p/view" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">📄 入住須知 PDF ↗</a>
+        </div>
+        <div class="btn-row single" style="margin-top:8px;">
+          <a href="https://www.airbnb.co.uk/help/article/2274" target="_blank" rel="noopener noreferrer" class="btn btn-outline">⚖️ 日本《旅館營業法》官方說明 ↗</a>
+        </div>
+        <div class="callout c-gold">
+          <span class="callout-title">⏰ 提前入住與延遲退房收費政策</span>
+          <strong>・提前入住（16:00 前）：</strong>¥8,800／小時，或前一晚房價 50% 折扣保證入住。<br />
+          <strong>・延遲退房（10:00 後）：</strong>須於退房日前 2 天 12:00 前申請，費用 ¥8,800／小時；<strong>未經批准延遲將產生 ¥12,000／小時等待費</strong>。
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card warn"><span class="rule-head">1. 強制護照登記（嚴禁未登記訪客）</span>所有房客必須完成線上護照驗證；嚴禁未登記訪客入內，違者罰款 <strong>¥50,000</strong>。</div>
+          <div class="rule-card warn"><span class="rule-head">2. 全棟嚴禁吸菸</span>室內、陽台及周邊街道嚴禁吸菸（室內吸菸罰款 <strong>¥50,000</strong>），僅限指定入口區。</div>
+          <div class="rule-card"><span class="rule-head">3. 安靜時段（20:00–08:00）</span>住宅區夜間請保持絕對安靜，勿於陽台或室外喧嘩，嚴禁舉辦派對。</div>
+          <div class="rule-card"><span class="rule-head">4. 僅有樓梯（無電梯）</span>大樓僅設有樓梯、無電梯，搬運大件行李請注意安全。</div>
+          <div class="rule-card"><span class="rule-head">5. 無現場行李寄存</span>不提供現場寄放行李服務，如有需要請使用車站投幣式儲物櫃。</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="kicker vermilion">INTERACTIVE CHECKLIST</span>
+        <h2 class="section-title">✅ 行前必備互動檢查清單</h2>
+        <p class="section-desc">點擊項目即可勾選，系統會自動儲存在你的手機瀏覽器中。</p>
+        <div class="checklist" id="checklist-root"></div>
+      </section>
+
+      <section class="card">
+        <span class="kicker">DECEMBER DRESSING TIP</span>
+        <h2 class="section-title">🧥 12 月冬季穿搭建議</h2>
+        <div class="callout c-ink">
+          <span class="callout-title">🌡️ 東京市區 5–12°C｜箱根／富士山夜間可跌至 0°C 以下</span>
+          日本室內暖氣極強，溫差大，強烈建議全員採取「<strong>洋蔥式穿搭</strong>」（發熱衣 ＋ 針織衫／薄毛衣 ＋ 防風保暖大衣或羽絨外套），並備妥圍巾、手套與好穿脫的鞋款。
+        </div>
+      </section>
+
+      <!-- 緊急聯絡專區（嚴格僅顯示於 Tab 1 總覽最底部） -->
+      <section class="emergency-card" id="emergency-section">
+        <span class="kicker vermilion">EMERGENCY CONTACTS · TAB 1 ONLY</span>
+        <h2 class="section-title">🆘 緊急聯絡電話</h2>
+        <p class="section-desc">點擊下方卡片即可由手機直接撥號。</p>
+        <div class="sos-grid">
+          <a href="tel:110" class="sos-tile"><span class="sos-label">日本報警</span><span class="sos-num">110</span></a>
+          <a href="tel:119" class="sos-tile"><span class="sos-label">日本救護車 / 火警</span><span class="sos-num">119</span></a>
+          <a href="tel:+85328333000" class="sos-tile"><span class="sos-label">澳門旅遊危機協助熱線</span><span class="sos-num" style="font-size:15px;">+853 2833 3000</span></a>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- 底部懸浮 4 鍵快捷列 -->
+  <!-- 底部懸浮快捷列 -->
   <div class="bottom-wrap">
     <div class="bottom-bar">
-      <a href="https://www.google.com/maps/search/?api=1&query=35.714583,139.681611" target="_blank" rel="noopener noreferrer" class="q-btn primary">📍 導航民宿</a>
-      <button type="button" class="q-btn" data-jump-tab="dining">🍜 美食名單</button>
-      <button type="button" class="q-btn" data-jump-tab="christmas">🎄 聖誕活動</button>
+      <a href="https://www.google.com/maps/search/?api=1&query=3-chome-32-8+Kamiochiai+Shinjuku+City+Tokyo+161-0034" target="_blank" rel="noopener noreferrer" class="q-btn primary">📍 導航別墅</a>
+      <button type="button" class="q-btn" data-jump-tab="dining">🍜 美食圖鑑</button>
+      <button type="button" class="q-btn" data-jump-tab="onsen">♨️ 溫泉名宿</button>
       <button type="button" class="q-btn" data-jump-tab="coupons">🎟️ 優惠券</button>
     </div>
   </div>
@@ -598,7 +723,7 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
-          <div style="font-size:10px;letter-spacing:0.14em;color:#F4E2C3;font-weight:700;">TAX-FREE CHECKOUT COUPON</div>
+          <div style="font-size:10px;letter-spacing:0.14em;color:#F5E6C8;font-weight:700;">TAX-FREE CHECKOUT COUPON</div>
           <div id="m-store" style="font-family:var(--font-serif);font-size:18px;font-weight:700;"></div>
         </div>
         <button type="button" class="modal-close" data-close-modal="1" aria-label="關閉">✕</button>
@@ -609,10 +734,10 @@
           <div class="barcode-bars"></div>
           <div id="m-code" class="barcode-code"></div>
         </div>
-        <div id="m-desc" style="background:var(--bg-soft);border-radius:10px;padding:11px;font-size:13px;text-align:left;color:var(--text-main);margin-bottom:9px;"></div>
+        <div id="m-desc" style="background:var(--bg-soft);border-radius:10px;padding:11px;font-size:13px;text-align:left;color:var(--ink);margin-bottom:9px;"></div>
         <div id="m-note" style="font-size:12px;color:var(--vermilion);font-weight:700;text-align:left;margin-bottom:14px;"></div>
         <div class="btn-row single">
-          <a id="m-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">開啟官方即時電子券 ↗</a>
+          <a id="m-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">開啟官方電子優惠券 ↗</a>
           <button type="button" class="btn btn-outline" data-close-modal="1">關閉返回</button>
         </div>
       </div>
@@ -620,879 +745,1046 @@
   </div>
 
   <script>
-    /**
-     * 全域圖片防破圖備援函式
-     */
-    window.handleImgError = function (el) {
-      try {
-        if (!el || !el.parentNode) return;
-        var label = el.getAttribute("data-fb") || "TOKYO WINTER 2026";
-        var box = document.createElement("div");
-        box.className = "img-fallback";
-        box.innerHTML =
-          '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8D2AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M3 19h18"/><path d="M5 19l7-13 7 13"/><circle cx="17" cy="7" r="2"/>' +
-          "</svg><span>" + label + "</span>";
-        el.parentNode.replaceChild(box, el);
-      } catch (err) {
-        console.error("Image fallback error:", err);
+    (function () {
+      "use strict";
+
+      /* 安全 HTML 跳脫函式 */
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
-    };
 
-    document.addEventListener("DOMContentLoaded", function () {
-      try {
-        var CHECK_STORAGE_KEY = "tokyo_winter_2026_checklist_v5";
-        var VILLA_MAP_URL = "https://www.google.com/maps/search/?api=1&query=35.714583,139.681611";
-        var VILLA_PDF_URL = "https://drive.google.com/file/d/1-z2QeJYiQNgrikFUrnsW4XdRGeqIJV1p/view";
-        var VILLA_LAW_URL = "https://www.airbnb.co.uk/help/article/2274";
-        var VJW_URL = "https://www.vjw.digital.go.jp/";
+      /* 產生精準 Google Maps 與 Tabelog/預約搜尋連結 */
+      function gMap(q) {
+        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      }
+      function gBook(q) {
+        return "https://www.google.com/search?q=" + encodeURIComponent(q + " tabelog 予約");
+      }
+      function gImg(q) {
+        return "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q);
+      }
 
-        var state = {
-          tab: "overview",
-          day: "day1",
-          diningCat: "all",
-          mallCat: "all"
-        };
+      document.addEventListener("DOMContentLoaded", function () {
+        try {
+          var STORAGE_KEY = "tokyo_winter_2026_checklist_v8";
+          var VILLA_MAP = "https://www.google.com/maps/search/?api=1&query=3-chome-32-8+Kamiochiai+Shinjuku+City+Tokyo+161-0034";
+          var VILLA_PDF = "https://drive.google.com/file/d/1-z2QeJYiQNgrikFUrnsW4XdRGeqIJV1p/view";
+          var VILLA_LAW = "https://www.airbnb.co.uk/help/article/2274";
 
-        /* 8 大主分頁 */
-        var TABS = [
-          { id: "overview", label: "📋 總覽與行前" },
-          { id: "itinerary", label: "🗓️ 每日行程" },
-          { id: "hakone", label: "♨️ 箱根溫泉10選" },
-          { id: "dining", label: "🍜 美食名單" },
-          { id: "christmas", label: "🎄 聖誕活動" },
-          { id: "souvenirs", label: "🎁 質感手信" },
-          { id: "shopping", label: "💎 保養·服飾·購物" },
-          { id: "coupons", label: "🎟️ 優惠券" }
-        ];
+          var state = {
+            tab: "overview",
+            day: "day1",
+            onsenCat: "all",
+            diningCat: "all",
+            diningQuery: "",
+            mallCat: "all"
+          };
 
-        /* 行前互動檢查清單 */
-        var CHECKLIST = [
-          {
-            id: "bosco_idp",
-            urgent: true,
-            title: "🚗 Bosco 攜帶有效國際駕照 (IDP) ＋ 原居地駕照正本",
-            sub: "12/19–12/20 箱根自駕取車兩者缺一不可，請於出發前務必核對效期並隨身攜帶。"
-          },
-          {
-            id: "passport_villa",
-            urgent: false,
-            title: "🛂 全員有效護照正本（6個月以上效期）並完成民宿 Mari & Miki 線上護照登記",
-            sub: "依日本《旅館營業法》，全體房客必須透過房東安全連結完成護照線上驗證（不接受駕照等其他證件）。"
-          },
-          {
-            id: "insurance",
-            urgent: false,
-            title: "🛡️ 全員旅遊保險",
-            sub: "建議涵蓋海外醫療、航班延誤及冬季自駕保障，並於手機保存電子保單。"
-          },
-          {
-            id: "sim_card",
-            urgent: false,
-            title: "📶 日本上網 SIM 卡 / eSIM",
-            sub: "確保抵達成田國際機場 T2 落地即可聯絡包車司機並順暢使用 Google Maps。"
-          },
-          {
-            id: "vjw",
-            urgent: false,
-            title: "📋 Visit Japan Web 線上入境申報截圖 QR Code",
-            sub: "出發前於官網填妥入境審查與海關申報並截圖 QR Code，通關更快速。",
-            url: VJW_URL,
-            urlLabel: "前往 Visit Japan Web 官網 ↗"
+          /* ==================== 8 大主分頁設定 ==================== */
+          var TABS = [
+            { id: "overview", label: "📋 總覽與行前" },
+            { id: "itinerary", label: "🗓️ 每日行程" },
+            { id: "onsen", label: "♨️ 溫泉名宿" },
+            { id: "dining", label: "🍜 美食圖鑑" },
+            { id: "christmas", label: "🎄 聖誕活動" },
+            { id: "souvenirs", label: "🎁 質感手信" },
+            { id: "shopping", label: "💎 保養·服飾·購物" },
+            { id: "coupons", label: "🎟️ 優惠券" }
+          ];
+
+          /* ==================== TAB 1: 行前互動檢查清單 ==================== */
+          var CHECKLIST = [
+            {
+              id: "bosco_idp",
+              urgent: true,
+              title: "🚗 Bosco 國際駕照＋原居地駕照正本",
+              sub: "Day 4–5 箱根與御殿場自駕取車兩者缺一不可，請出發前務必核對效期並隨身攜帶。"
+            },
+            {
+              id: "passports_reg",
+              urgent: false,
+              title: "🛂 全員護照（效期6個月以上）與民宿法規線上護照登記",
+              sub: "入出境、退稅及依日本《旅館營業法》提交房東 Mari & Miki 線上驗證必備。"
+            },
+            {
+              id: "insurance",
+              urgent: false,
+              title: "🛡️ 旅遊保險單電子檔",
+              sub: "建議包含海外醫療、班機延誤與冬季自駕保障，並離線存於手機中。"
+            },
+            {
+              id: "esim",
+              urgent: false,
+              title: "📶 日本上網卡 / eSIM",
+              sub: "落地成田 T2 即可開通聯繫包車司機並使用地圖導航。"
+            },
+            {
+              id: "vjw",
+              urgent: false,
+              title: "📋 Visit Japan Web 事前申報並截圖 QR Code",
+              sub: "出發前填好入境審查與海關申報並截圖保存 QR Code，過關更流暢。",
+              url: "https://www.vjw.digital.go.jp/",
+              urlLabel: "前往 Visit Japan Web 官網 ↗"
+            }
+          ];
+
+          /* ==================== TAB 2: 每日行程 (Day 1 – Day 9, 無 teamLab) ==================== */
+          var DAYS = [
+            {
+              id: "day1", short: "Day 1 (12/16)", title: "Day 1｜12/16 週三", hc: "5人抵達・包車接機",
+              summary: "抵達東京 → 包車前往新宿上落合別墅 → 世田谷跳蚤市集 (最後一天) / 附近 LIFE 超市採買",
+              items: [
+                { t: "09:30", tag: "澳門航空 NX862", title: "✈️ 澳門出發 → 14:30 抵達成田機場 T2", desc: "5 人先遣出發前往東京，落地取行李後與包車司機會合。", map: gMap("Narita International Airport Terminal 2") },
+                { t: "16:00", tag: "16:00 起入住", hi: true, title: "🚐 包車直達新宿上落合別墅（房東 Mari & Miki）", desc: "地址：3-chōme-32-8 Kamiochiai, Shinjuku City, Tokyo 161-0034。", tip: "⚠️ 大樓僅有樓梯無電梯，全棟嚴禁吸菸（僅限指定入口區）。", map: VILLA_MAP, extraUrl: VILLA_PDF, extraLabel: "📄 入住須知 PDF ↗" },
+                { t: "18:00", tag: "抵達日限定 / 採買", title: "🏮 世田谷跳蚤市集（最後一天至 20:00）或 LIFE 超市採買", desc: "可順逛 400 年歷史世田谷ボロ市品嚐代官餅，或到鄰近 LIFE 落合南長崎店採買草莓、飲料與早餐食材。", tip: "🤫 20:00–08:00 為社區安靜時段，返抵別墅請放輕音量。", map: gMap("Setagaya Boroichi Street Tokyo") }
+              ]
+            },
+            {
+              id: "day2", short: "Day 2 (12/17)", title: "Day 2｜12/17 週四", hc: "5人同行",
+              summary: "淺草雷門 → 晴空塔 → 日本橋 / 銀座精品巡禮",
+              items: [
+                { t: "10:00", tag: "下町經典", title: "⛩️ 淺草寺雷門 ＆ 仲見世通散策", desc: "於雷門大燈籠合影，漫步百年參道品嚐人形燒與日式茶點。", map: gMap("Senso-ji Temple Tokyo") },
+                { t: "13:00", tag: "地標展望", title: "🗼 東京晴空塔 ＆ 晴空街道", desc: "登塔飽覽冬日晴朗東京全景，並於東京晴空街道選購職人雜貨。", map: gMap("Tokyo Skytree Solamachi") },
+                { t: "16:30", tag: "精品巡禮", title: "💎 日本橋 / 銀座精品巡禮與晚餐", desc: "逛遍日本橋與銀座旗艦店（GINZA SIX、三越），晚餐可由美食圖鑑預約壽司、天婦羅或燒鳥名店。", map: gMap("Ginza Tokyo") }
+              ]
+            },
+            {
+              id: "day3", short: "Day 3 (12/18)", title: "Day 3｜12/18 週五", hc: "龍少會合・全員6人",
+              summary: "龍少會合 → Tsurutontan 全員必食聚餐 → 六本木櫸樹坂燈飾 2026 & TokyoBay Light Wish 全區開放",
+              items: [
+                { t: "14:30", tag: "全員 6 人齊集", hi: true, title: "🎉 迎接龍少會合（全員 6 人到齊）", desc: "龍少正式加入東京之旅！請確認已完成房東線上護照登記。", map: gMap("Roppongi Hills Tokyo") },
+                { t: "17:00", tag: "★ 必食首選 #1", hi: true, title: "🍜 Tsurutontan（つるとんたん 六本木店）全員必食聚餐", desc: "全員鎖定第一必食名店！必點明太子奶油巨碗烏冬與季節逸品，包廂與大桌極適合 6 人歡聚。", map: gMap("Tsurutontan Roppongi Tokyo") },
+                { t: "19:00", tag: "2026 聖誕夜景", title: "✨ 六本木櫸樹坂燈飾 2026 ＆ TokyoBay Light Wish 全區開放", desc: "漫步 400 公尺白藍燈廊與東京鐵塔同框；同日 19:00 台場 40 公尺燈光樹中央廣場全區正式開放。", map: gMap("Roppongi Keyakizaka Dori Tokyo") }
+              ]
+            },
+            {
+              id: "day4", short: "Day 4 (12/19)", title: "Day 4｜12/19 週六", hc: "箱根自駕・溫泉一泊二食",
+              summary: "Bosco 自駕出發 → 箱根神社水上鳥居、大涌谷黑玉子、箱根空中纜車、彫刻之森美術館 → 入住箱根/富士景觀溫泉旅館一泊二食",
+              items: [
+                { t: "08:30", tag: "自駕啟程", hi: true, title: "🚗 Bosco 自駕出發前往箱根", desc: "取車展開兩天一夜箱根與富士名湯之旅。", tip: "🚗 出發前再次確認 Bosco 攜帶「國際駕照 (IDP) ＋ 原居地駕照正本」，並檢查冬季輪胎與 ETC 卡。", map: gMap("Hakone Kanagawa Japan") },
+                { t: "11:00", tag: "箱根四大經典", title: "⛩️ 箱根神社水上鳥居、大涌谷黑玉子、箱根空中纜車、彫刻之森美術館", desc: "上午於蘆之湖平和之鳥居合影，搭空中纜車直上大涌谷品嚐名物黑玉子，午後漫步彫刻之森戶外美術館。", map: gMap("Hakone Shrine Kanagawa") },
+                { t: "16:30", tag: "名湯一泊二食", title: "♨️ 入住箱根 / 富士景觀溫泉旅館一泊二食", desc: "享受冬日天然露天溫泉與主廚懷石晚餐（完整 26 間精選請見「溫泉名宿」分頁）。", tip: "🎆 晚上備選：若留宿東京市區，12/19 19:00–19:05 為「台場彩虹煙火 2026 音樂煙火特別場」。", map: gMap("Gora Onsen Hakone") }
+              ]
+            },
+            {
+              id: "day5", short: "Day 5 (12/20)", title: "Day 5｜12/20 週日", hc: "御殿場 Outlets・返回東京",
+              summary: "御殿場 Premium Outlets 全日購物（賞富士山）→ 返回東京",
+              items: [
+                { t: "10:00", tag: "富士山景購物", hi: true, title: "🛍️ 御殿場 Premium Outlets 全日購物（賞富士山）", desc: "日本最大規模精品 Outlets，晴朗冬日可邊逛超過 290 個國際與日系品牌、邊欣賞壯麗雪頂富士山。", map: gMap("Gotemba Premium Outlets") },
+                { t: "17:30", tag: "返抵東京", title: "🚗 駕車返回東京還車 → 返抵新宿上落合別墅", desc: "傍晚啟程返回東京市區還車，晚上可預約燒肉或壽喜燒慶祝滿載而歸。", map: VILLA_MAP }
+              ]
+            },
+            {
+              id: "day6", short: "Day 6 (12/21)", title: "Day 6｜12/21 週一", hc: "表參道青山・青之洞窟",
+              summary: "表參道、南青山精品服飾與打卡 Cafe → 澀谷青之洞窟 2026",
+              items: [
+                { t: "11:00", tag: "設計師服飾", title: "👗 表參道、南青山精品服飾巡禮", desc: "集中逛遍 Issey Miyake、COMME des GARÇONS、sacai、STUDIOUS TOKYO 與 P.Seven 表參道概念店。", map: gMap("Minami-Aoyama Omotesando Tokyo") },
+                { t: "14:30", tag: "打卡 Cafe & 烘焙", title: "☕ 南青山 / 表參道精品咖啡與甜點午茶", desc: "精選 Pierre Hermé、Blue Bottle 青山、Café Kitsuné、AMAM DACOTAN 或 I'm donut ? 悠閒打卡。", map: gMap("Pierre Herme Paris Aoyama Tokyo") },
+                { t: "17:30", tag: "2026 藍色光廊", title: "💙 澀谷青之洞窟 2026 (青の洞窟 SHIBUYA)", desc: "沿澀谷公園通步行至代代木公園，沉浸在 50 萬盞藍燈與 THE BLUE TREE 數位聖誕樹之中。", map: gMap("Yoyogi Park Keyaki Namiki Tokyo") }
+              ]
+            },
+            {
+              id: "day7", short: "Day 7 (12/22)", title: "Day 7｜12/22 週二", hc: "銀座旗艦店・芝公園市集",
+              summary: "銀座旗艦店巡禮、精品甜點午茶（無 teamLab）→ 芝公園聖誕市集 2026",
+              items: [
+                { t: "11:00", tag: "銀座精品", title: "💎 銀座旗艦店巡禮（GINZA SIX / DSMG）", desc: "細逛 Dover Street Market Ginza、GINZA SIX 與頂級護膚香氛旗艦店，中午可享頂級鐵板燒或壽司。", map: gMap("GINZA SIX Tokyo") },
+                { t: "15:00", tag: "質感甜點午茶", title: "🍰 銀座精品甜點午茶（無 teamLab）", desc: "於資生堂 Parlour、Bicerin、BONGEN COFFEE 或 Maison Marunouchi 優雅品味冬季限定甜點。", map: gMap("Shiseido Parlour Salon de Cafe Ginza") },
+                { t: "18:00", tag: "2026 聖誕市集", title: "🎄 芝公園聖誕市集 2026", desc: "於都立芝公園 4 號地（御成門站前廣場）仰望東京鐵塔，喝熱紅酒、吃德式香腸感受濃厚聖誕氣氛。", map: gMap("Shiba Park Onarimon Station Tokyo") }
+              ]
+            },
+            {
+              id: "day8", short: "Day 8 (12/23)", title: "Day 8｜12/23 週三", hc: "濠師傅返程・最後補貨",
+              summary: "濠師傅返程送行 → 新宿 / 澀谷最後藥妝與伴手禮補貨",
+              items: [
+                { t: "10:00", tag: "人員變動 · 6人→5人", hi: true, title: "✈️ 濠師傅返程送行（餘 5 人）", desc: "協助濠師傅前往機場搭機返澳，其餘 5 人展開最後一日市區大採買。", map: gMap("Shinjuku Station Tokyo") },
+                { t: "13:00", tag: "最後衝刺採買", title: "🛍️ 新宿 / 澀谷最後藥妝、服飾與伴手禮補貨", desc: "於伊勢丹新宿（THE GINZA、鈴懸、KITOWA）、麻布台 Hills（ÉCHIRÉ）及 MEGA 唐吉訶德／松本清使用優惠券買齊手信。", map: gMap("Isetan Shinjuku Tokyo") }
+              ]
+            },
+            {
+              id: "day9", short: "Day 9 (12/24)", title: "Day 9｜12/24 週四", hc: "10:00退房・NX861返澳",
+              summary: "10:00 前退房 → 機場免稅店最後衝刺 → NX861 返程澳門",
+              items: [
+                { t: "09:45", tag: "10:00 準時退房", hi: true, title: "🧳 10:00 前準時退房（切勿延遲）", desc: "檢查護照與戰利品後準時退房；別墅無行李寄存，如需寄放請用車站儲物櫃。", tip: "⚠️ 清潔團隊 10:00 準時抵達，未經批准延遲將收 ¥12,000／小時等待費。", map: VILLA_MAP },
+                { t: "12:00", tag: "澳門航空 NX861", title: "✈️ 成田機場免稅店最後衝刺 → 15:30 NX861 返抵澳門", desc: "辦理託運後於出境免稅店最後補貨，20:05 平安返抵澳門，圓滿結束九日冬日之旅！", map: gMap("Narita International Airport Terminal 2") }
+              ]
+            }
+          ];
+
+          /* ==================== TAB 3: 溫泉名宿 (26 間) ==================== */
+          var ONSEN_CATS = [
+            { id: "all", label: "全部 (26)" },
+            { id: "hakone_lux", label: "箱根奢華 (10)" },
+            { id: "hakone_cls", label: "箱根經典 (10)" },
+            { id: "fuji", label: "御殿場・富士景觀 (6)" }
+          ];
+
+          var ONSEN_LIST = [
+            /* 箱根奢華 (10) */
+            { cat: "hakone_lux", tag: "箱根奢華", name: "ESPACIO 箱根迎賓館 麟鳳龜龍", region: "箱根・宮之下堂島溪谷", price: "¥220,000–¥400,000+ / 晚", hi: "米其林一星鑰隱世名宿，搭專屬單軌列車入谷，全館僅 9 棟獨棟別墅附 700 年堂島溫泉與桑拿。", map: gMap("ESPACIO The Hakone Geihinkan Rin-Poh-Ki-Ryu") },
+            { cat: "hakone_lux", tag: "箱根奢華", name: "強羅花壇", region: "箱根・強羅", price: "¥120,000–¥250,000 / 晚", hi: "羅萊夏朵殿堂級溫泉旅館，舊皇室別邸改建，擁有自家源泉掛流與四季頂級懷石。", map: gMap("Gora Kadan Hakone") },
+            { cat: "hakone_lux", tag: "箱根奢華", name: "馥府 箱根（FUFU Hakone）", region: "箱根・強羅", price: "¥110,000–¥200,000 / 晚", hi: "全房型大面積私人露天溫泉，結合岩石與森林現代美學，可選頂級鐵板燒或創作日料。", map: gMap("FUFU Hakone") },
+            { cat: "hakone_lux", tag: "箱根奢華", name: "箱根・翠松園", region: "箱根・小涌谷", price: "¥110,000–¥190,000 / 晚", hi: "全館僅 23 間全套房皆附源泉掛流露天風呂，隱密靜謐且懷石料理水準極高。", map: gMap("Hakone Suishoen") },
+            { cat: "hakone_lux", tag: "箱根奢華", name: "THE HIRAMATSU HOTELS & RESORTS 仙石原", region: "箱根・仙石原", price: "¥130,000–¥220,000 / 晚", hi: "頂級法／義 Fine Dining 美食家溫泉度假村，每間房均設源泉掛流私人溫泉。", map: gMap("THE HIRAMATSU HOTELS RESORTS Sengokuhara") },
+            { cat: "hakone_lux", tag: "箱根奢華", name: "金乃竹 仙石原", region: "箱根・仙石原", price: "¥100,000–¥170,000 / 晚", hi: "成人限定（12 歲以上），《竹取物語》美學空間，引入大涌谷濃郁乳白濁湯露天風呂。", map: gMap("Kinnotake Sengokuhara Hakone") },
+            { cat: "hakone_lux", tag: "箱根奢華", name: "強羅 白檀（Byakudan）", region: "箱根・強羅", price: "¥95,000–¥150,000 / 晚", hi: "全館瀰漫優雅天然白檀香氣，僅 16 間房皆設源泉掛流露天風呂正對大文字山景。", map: gMap("Hakone Gora Byakudan") },
+            { cat: "hakone_lux", tag: "箱根奢華", name: "箱根強羅 佳ら久", region: "箱根・強羅", price: "¥95,000–¥165,000 / 晚", hi: "全室附私人露天溫泉露台，並有雙展望大浴場與免費景觀酒廊，摩登大氣。", map: gMap("Gora Karaku Hakone") },
+            { cat: "hakone_lux", tag: "箱根奢華", name: "Hakone Retreat villa 1/f", region: "箱根・仙石原", price: "¥110,000–¥190,000 / 晚", hi: "隱身原生林中的 11 棟獨立溫泉木屋別墅，附壁爐與專屬溫泉，極具包棟度假感。", map: gMap("Hakone Retreat villa 1/f") },
+            { cat: "hakone_lux", tag: "箱根奢華", name: "松坂屋本店", region: "箱根・蘆之湯", price: "¥100,000–¥180,000 / 晚", hi: "1662 年創業逾 360 年傳奇名湯，100% 源泉掛流乳白硫磺泉質冠絕箱根。", map: gMap("Matsuzakaya Honten Hakone") },
+            /* 箱根經典 (10) */
+            { cat: "hakone_cls", tag: "箱根經典", name: "箱根小涌園 天悠", region: "箱根・小涌谷", price: "¥65,000–¥110,000 / 晚", hi: "全室備私人露天溫泉，頂樓無邊際「浮雲之湯」飽覽箱根群山雲霧。", map: gMap("Hakone Kowakien Ten-yu") },
+            { cat: "hakone_cls", tag: "箱根經典", name: "箱根吟遊", region: "箱根・宮之下", price: "¥85,000–¥150,000 / 晚", hi: "一位難求的人氣名宿，全室面向早川溪谷並設私人露天風呂與景觀露台。", map: gMap("Hakone Ginyu") },
+            { cat: "hakone_cls", tag: "箱根經典", name: "星野集團 界 箱根", region: "箱根湯本・須雲川", price: "¥80,000–¥180,000 / 晚", hi: "2025 年全面翻新重新開幕，全室面須雲川，新增逾 110㎡ 雙臥室私人露天溫泉套房。", map: gMap("KAI Hakone Hoshino Resorts") },
+            { cat: "hakone_cls", tag: "箱根經典", name: "星野集團 界 仙石原", region: "箱根・仙石原", price: "¥95,000–¥160,000 / 晚", hi: "以藝術工坊為主題，全室附大涌谷乳白硫磺泉私人露天溫泉，遠眺仙石原草原。", map: gMap("KAI Sengokuhara Hoshino Resorts") },
+            { cat: "hakone_cls", tag: "箱根經典", name: "bar hotel 箱根香山", region: "箱根・小涌谷", price: "¥80,000–¥140,000 / 晚", hi: "以「住在酒吧裡」為概念，森林吧台香檳威士忌暢飲，14:00 退房極致悠閒。", map: gMap("bar hotel Hakone Kazan") },
+            { cat: "hakone_cls", tag: "箱根經典", name: "蘆之湖 花織（Hanaori）", region: "箱根・桃源台蘆之湖畔", price: "¥45,000–¥75,000 / 晚", hi: "人氣打卡水盤景觀露台與湖畔足湯，現代和風設施新穎舒適。", map: gMap("Hakone Ashinoko Hanaori") },
+            { cat: "hakone_cls", tag: "箱根經典", name: "湯本富士屋酒店", region: "箱根湯本", price: "¥55,000–¥105,000 / 晚", hi: "富士屋集團經典名門，交通與自駕便利，擁有寬敞天然溫泉大浴場與歷史底蘊。", map: gMap("Yumoto Fujiya Hotel Hakone") },
+            { cat: "hakone_cls", tag: "箱根經典", name: "雪月花（Setsugetsuka）", region: "箱根・強羅站前", price: "¥45,000–¥80,000 / 晚", hi: "全室附檜木露天風呂，另設 3 座免費私人湯屋與宵夜免費拉麵。", map: gMap("Setsugetsuka Hakone Gora") },
+            { cat: "hakone_cls", tag: "箱根經典", name: "箱根水明莊", region: "箱根湯本", price: "¥40,000–¥68,000 / 晚", hi: "緊鄰早川溪畔的溫馨老字號和風名宿，頂樓展望露天風呂視野極佳。", map: gMap("Hakone Suimeisou") },
+            { cat: "hakone_cls", tag: "箱根經典", name: "箱根湯本 天成園", region: "箱根湯本", price: "¥38,000–¥65,000 / 晚", hi: "招牌 17 公尺「天空大露天風呂」與玉簾瀑布庭園，設施完善適合團體。", map: gMap("Tenseien Hakone Yumoto") },
+            /* 御殿場・富士景觀 (6) */
+            { cat: "fuji", tag: "御殿場・富士景觀", name: "Fuji Speedway Hotel (Hyatt)", region: "靜岡・御殿場周邊（車程15分）", price: "¥70,000–¥160,000 / 晚", hi: "凱悅旗下現代奢華酒店，融合賽車美學與天然硫酸鹽溫泉，面富士山景房型寬敞氣派，距 Outlets 超近。", map: gMap("Fuji Speedway Hotel The Unbound Collection by Hyatt") },
+            { cat: "fuji", tag: "御殿場・富士景觀", name: "HOTEL CLAD", region: "御殿場 Premium Outlets 園區內", price: "¥35,000–¥65,000 / 晚", hi: "直接座落於 Outlets 內購物最方便，逾半數客房正對富士山，住客免費享「木の花の湯」展望溫泉。", map: gMap("HOTEL CLAD Gotemba") },
+            { cat: "fuji", tag: "御殿場・富士景觀", name: "鐘山苑 別墅 然然（Bessho Sasa）", region: "山梨・富士吉田（車程35分）", price: "¥110,000–¥200,000 / 晚", hi: "全室附源泉私人露天溫泉正對無遮擋富士山，並享專屬行政酒廊與頂樓高空展望風呂。", map: gMap("Bessho Sasa Kaneyamaen Fujiyoshida") },
+            { cat: "fuji", tag: "御殿場・富士景觀", name: "富士山酒店（Hotel Mt. Fuji）", region: "山梨・山中湖畔高台（車程25分）", price: "¥50,000–¥100,000 / 晚", hi: "雄踞山中湖高台俯瞰湖光與完整雪頂富士山，配備高人氣景觀露天溫泉與富士山伏流水桑拿。", map: gMap("Hotel Mt. Fuji Yamanakako") },
+            { cat: "fuji", tag: "御殿場・富士景觀", name: "馥府河口湖（FUFU Kawaguchiko）", region: "山梨・河口湖（車程40分）", price: "¥120,000–¥230,000 / 晚", hi: "森林環抱的當代頂奢度假村，全室設富士山熔岩私人露天溫泉與薪火美饌，直視富士山與湖景。", map: gMap("FUFU Kawaguchiko") },
+            { cat: "fuji", tag: "御殿場・富士景觀", name: "湖山亭產屋（Ubuya）", region: "山梨・河口湖北岸（車程45分）", price: "¥110,000–¥220,000 / 晚", hi: "河口湖最難訂的頂級賞富士名宿，全館每間房與露天溫泉皆正對富士山，冬季清晨易見逆富士。", map: gMap("Ubuya Kawaguchiko") }
+          ];
+
+          /* ==================== TAB 4: 美食圖鑑 (完整收錄・零遺漏) ==================== */
+          var DINING_CATS = [
+            { id: "all", label: "全部" },
+            { id: "sushi", label: "🍣 壽司" },
+            { id: "yakitori", label: "🍢 燒鳥" },
+            { id: "japanese", label: "🍱 日本料理·割烹·鰻魚·豚排" },
+            { id: "beef", label: "🥩 和牛無菜單" },
+            { id: "tempura", label: "🍤 天婦羅" },
+            { id: "teppanyaki", label: "🔥 鐵板燒" },
+            { id: "sukiyaki", label: "🍲 壽喜燒" },
+            { id: "yakiniku", label: "🥓 燒肉" },
+            { id: "spanish", label: "🥘 西班牙" },
+            { id: "french", label: "🍷 日法料理" },
+            { id: "italian", label: "🍕 義式·披薩" },
+            { id: "bakery", label: "🍞 烘焙·甜甜圈·蛋撻" },
+            { id: "coffee", label: "☕ 精品咖啡" },
+            { id: "sweets", label: "🍰 甜點·舒芙蕾·鬆餅·刨冰·大福" },
+            { id: "burger", label: "🍔 漢堡" },
+            { id: "bar", label: "🍸 頂級酒吧" },
+            { id: "scenic", label: "🏔️ 箱根·河口湖景觀" }
+          ];
+
+          var DINING_LIST = [
+            /* 1. 壽司 Sushi (14) */
+            { cat: "sushi", sub: "壽司", name: "Sawada（鮨 さわ田）", area: "銀座", desc: "銀座頂級板前壽司聖地，極致備長炭炙烤與熟成魚料節奏精準。", q: "鮨 さわ田 銀座" },
+            { cat: "sushi", sub: "壽司", name: "Harutaka（青空 Harutaka）", area: "銀座", desc: "米其林三星江戶前壽司名門，承襲數寄屋橋次郎血統並融入絕佳酒肴。", q: "銀座 青空 Harutaka" },
+            { cat: "sushi", sub: "壽司", name: "Shomasa（鮨 しょうまさ）", area: "東京", desc: "預約困難的人氣實力派江戶前壽司，細膩刀工與平衡醋飯廣受饕客推崇。", q: "鮨 しょうまさ 東京" },
+            { cat: "sushi", sub: "壽司", name: "Shunji（鮨 しゅんじ）", area: "六本木", desc: "六本木預約困難名店，融合傳統江戶前與現代摩登板前節奏。", q: "鮨 しゅんじ 六本木" },
+            { cat: "sushi", sub: "壽司", name: "Takamitsu（鮨 尚充）", area: "中目黑", desc: "中目黑人氣奢華板前，以豪邁頂級海膽山與華麗當季酒肴聞名。", q: "鮨 尚充 中目黒" },
+            { cat: "sushi", sub: "壽司", name: "Masa Ishibashi（鮨 政 石橋）", area: "南青山", desc: "南青山高雅靜謐板前壽司，選料極為講究、入口層次細膩。", q: "鮨 政 石橋 南青山" },
+            { cat: "sushi", sub: "壽司", name: "Masuda（鮨 ます田）", area: "表參道", desc: "出身數寄屋橋次郎體系的表參道頂級名門，米其林星級極致江戶前風味。", q: "鮨 ます田 表参道" },
+            { cat: "sushi", sub: "壽司", name: "Koharu（鮨 こはる）", area: "銀座・青空姐妹店", desc: "銀座青空（Harutaka）直系姐妹店，承襲頂級魚貨渠道與高水準握功。", q: "鮨 こはる 銀座" },
+            { cat: "sushi", sub: "壽司", name: "Sugita（日本橋蛎殻町 すぎた）", area: "日本橋", desc: "長年穩居日本 Tabelog 全國榜首的江戶前壽司聖殿，赤醋飯與魚料無可挑剔。", q: "日本橋蛎殻町 すぎた" },
+            { cat: "sushi", sub: "壽司", name: "すきやばし次郎 六本木店", area: "六本木 Hills", desc: "小野二郎次子小野隆士坐鎮，空間從容優雅並傳承正統江戶前精髓。", q: "すきやばし次郎 六本木" },
+            { cat: "sushi", sub: "壽司", name: "鮨一幸", area: "銀座", desc: "札幌傳奇名廚工藤順也進駐銀座打造之頂級壽司，每貫皆如藝術品。", q: "鮨一幸 銀座" },
+            { cat: "sushi", sub: "壽司", name: "東麻布 天本", area: "東麻布", desc: "天本正通大將主理的殿堂級預約困難店，選魚嚴苛、酸度與溫度完美平衡。", q: "東麻布 天本" },
+            { cat: "sushi", sub: "壽司", name: "寿司匠 齋藤（鮨 さいとう）", area: "六本木一丁目", desc: "齊藤孝司大將的世界級壽司聖殿，極致柔和醋飯與熟成鮪魚舉世聞名。", q: "鮨 さいとう 六本木" },
+            { cat: "sushi", sub: "壽司", name: "すし匠", area: "四谷", desc: "開創「酒肴與握壽司交錯上桌」的四谷名門，數十品熟成佳餚精彩絕倫。", q: "すし匠 四谷" },
+
+            /* 2. 燒鳥 Yakitori (5) */
+            { cat: "yakitori", sub: "燒鳥", name: "Toriyoshi（鳥よし）", area: "中目黑・銀座", desc: "東京炭火燒鳥指標名門，備長炭火候精準、伊達雞稀有部位肉汁飽滿。", q: "鳥よし 中目黒" },
+            { cat: "yakitori", sub: "燒鳥", name: "Torishiki（鳥しき）", area: "目黑", desc: "日本燒鳥最高殿堂，近火強炭鎖住鮮甜，東京最具傳奇色彩的燒鳥名店。", q: "鳥しき 目黒" },
+            { cat: "yakitori", sub: "燒鳥", name: "Omiro（おみ乃）", area: "押上", desc: "承襲鳥しき血統之押上實力名店，鄰近晴空塔，串燒與壓軸親子丼必吃。", q: "焼鳥 おみ乃 押上" },
+            { cat: "yakitori", sub: "燒鳥", name: "Torisawa（鳥さわ）", area: "龜戶・西麻布", desc: "鳥しき體系超人氣燒鳥，火候俐落明快，收尾雞白湯拉麵口碑極佳。", q: "鳥さわ 東京" },
+            { cat: "yakitori", sub: "燒鳥", name: "Nagami（永見）", area: "東京", desc: "低調高水準炭火燒鳥名店，講究稀有部位處理與純粹鹽味火候。", q: "焼鳥 永見 東京" },
+
+            /* 3. 日本料理・割烹・鰻魚・豚排 Japanese (9) */
+            { cat: "japanese", sub: "日本料理", name: "Den（傳）", area: "神宮前", desc: "亞洲 50 最佳餐廳冠軍，長谷川在佑主廚以幽默溫暖詮釋頂級現代懷石。", q: "傳 Den 神宮前" },
+            { cat: "japanese", sub: "日本料理", name: "Gentoushi Nakada（玄冬師 なかだ）", area: "港區", desc: "港區隱世高質感日本料理，講究極致旬味出汁與職人季節割烹美學。", q: "玄冬師 なかだ 東京" },
+            { cat: "japanese", sub: "日本料理", name: "Kanda（かんだ）", area: "虎之門", desc: "連續多年蟬聯米其林三星的日本料理殿堂，神田裕行以純粹減法美學聞名。", q: "日本料理 かんだ 虎ノ門" },
+            { cat: "japanese", sub: "日本料理", name: "Matsukawa（松川）", area: "赤坂", desc: "全東京公認最頂尖且最難預約的懷石聖殿，冬季松葉蟹與河豚料理堪稱絕頂。", q: "赤坂 松川" },
+            { cat: "japanese", sub: "割烹懷石", name: "晴山（割烹懷石）", area: "三田", desc: "米其林三星日本料理，冬季蟹宴與清雅出汁展現極致四季旬味，設有雅緻包廂。", q: "日本料理 晴山 三田" },
+            { cat: "japanese", sub: "割烹", name: "山崎（割烹）", area: "西麻布", desc: "鄰近六本木的實力派割烹名店，炭火海味與壓軸季節土鍋飯深受推崇。", q: "日本料理 山崎 西麻布" },
+            { cat: "japanese", sub: "頂級豚排", name: "東京豚排 gabuu", area: "東京", desc: "嚴選銘柄豬低溫慢炸，金黃麵衣酥香輕盈、肉質粉嫩甘甜多汁。", q: "東京豚排 gabuu" },
+            { cat: "japanese", sub: "鰻魚飯", name: "Watabe（うなぎ わたべ）", area: "本鄉三丁目", desc: "關東風炭烤鰻魚百名店，外皮焦香微酥、魚肉細嫩化口、醬汁雅緻。", q: "うなぎ わたべ 本郷" },
+            { cat: "japanese", sub: "鰻魚飯", name: "野田岩 麻布飯倉本店", area: "東麻布", desc: "創業逾兩百年的江戶傳奇鰻魚名門，招牌白燒（志ら焼）佐現磨山葵必點。", q: "野田岩 麻布飯倉本店" },
+
+            /* 4. 和牛無菜單 Beef Omakase (4) */
+            { cat: "beef", sub: "和牛無菜單", name: "Hirayama（肉割烹 平山）", area: "東京", desc: "頂級和牛割烹體驗，依部位精準運用炭火與日式高湯演繹極致肉香。", q: "肉割烹 平山 東京" },
+            { cat: "beef", sub: "和牛無菜單", name: "Makoto（誠）", area: "東京", desc: "預約困難頂級和牛專門店，專注呈現稀有熟成和牛的多重口感層次。", q: "和牛 誠 東京" },
+            { cat: "beef", sub: "和牛無菜單", name: "Kawamura（かわむら）", area: "銀座", desc: "傳奇級銀座頂級牛排聖殿，嚴選最高等級神戶牛與但馬牛炭火爐烤。", q: "銀座 かわむら ステーキ" },
+            { cat: "beef", sub: "和牛無菜單", name: "Niku Kappou Jo（肉割烹 上）", area: "西麻布", desc: "米其林一星頂級肉割烹，將 A5 銘柄和牛與松露、海膽等旬味完美結合。", q: "肉割烹 上 西麻布" },
+
+            /* 5. 天婦羅 Tempura (5) */
+            { cat: "tempura", sub: "天婦羅", name: "Takiya（天ぷら たきや）", area: "麻布十番", desc: "麻布十番預約困難天婦羅名門，招牌黑松露和牛菲力天婦羅與海味驚豔四座。", q: "天ぷら たきや 麻布十番" },
+            { cat: "tempura", sub: "天婦羅", name: "Motoyoshi（天ぷら 元吉）", area: "南青山", desc: "科學溫控結合職人技法，海膽紫蘇與香甜慢炸地瓜堪稱南青山一絕。", q: "天ぷら 元吉 南青山" },
+            { cat: "tempura", sub: "天婦羅", name: "Seiju（天ぷら 清壽）", area: "東京", desc: "傳承江戶前精髓的實力派天婦羅名店，酥脆輕盈且鮮度絕佳。", q: "天ぷら 清壽 東京" },
+            { cat: "tempura", sub: "天婦羅", name: "Mikawa Zezankyo（みかわ 是山居）", area: "門前仲町", desc: "天婦羅之神早乙女哲哉坐鎮，星鰻、車蝦與紫蘇海膽展現江戶前巔峰。", q: "みかわ 是山居 門前仲町" },
+            { cat: "tempura", sub: "天婦羅", name: "新留（Niitome）", area: "南青山", desc: "名古屋傳奇進駐南青山的殿堂級「天風良 にい留」，極致薄脆麵衣鎖住鮮甜。", q: "天風良 にい留 南青山" },
+
+            /* 6. 鐵板燒 Teppanyaki (3) */
+            { cat: "teppanyaki", sub: "鐵板燒", name: "Ishigaki Yoshida（石垣吉田）", area: "麻布十番", desc: "頂級石垣牛「極致脆烤」鐵板燒名店，外層微焦酥香、內裡極致柔嫩。", q: "石垣吉田 麻布十番" },
+            { cat: "teppanyaki", sub: "鐵板燒", name: "Ukaitei（うかい亭）", area: "六本木 / 銀座", desc: "融合華麗歐式古董美學與頂級黑毛和牛、活鮑魚的指標性奢華鐵板燒。", q: "うかい亭 六本木 銀座" },
+            { cat: "teppanyaki", sub: "鐵板燒", name: "Keyakizaka（けやき坂）", area: "Grand Hyatt 六本木", desc: "六本木君悅酒店頂級鐵板燒，獨創「櫸坂牛」搭配時令鮮蔬與摩登酒單。", q: "けやき坂 グランドハイアット東京" },
+
+            /* 7. 壽喜燒 Sukiyaki (3) */
+            { cat: "sukiyaki", sub: "壽喜燒", name: "Hiyama（人形町 日山）", area: "人形町", desc: "百年肉舖直營米其林名門，專人桌邊現煮頂級油花和牛壽喜燒，風味濃郁優雅。", q: "人形町 日山 すき焼き" },
+            { cat: "sukiyaki", sub: "壽喜燒", name: "Imahan（人形町 今半）", area: "人形町 / 銀座", desc: "東京最具代表性的百年壽喜燒名門，頂級黑毛和牛配秘製割下醬汁與包廂服務。", q: "人形町今半 東京" },
+            { cat: "sukiyaki", sub: "壽喜燒", name: "Kisoji（木曾路）", area: "東京各店", desc: "經典和服專人服務壽喜燒與涮涮鍋名店，寬敞和室包廂極適合團體聚餐。", q: "木曽路 東京 すき焼き" },
+
+            /* 8. 燒肉 Yakiniku (4) */
+            { cat: "yakiniku", sub: "燒肉", name: "Jambo（焼肉 ジャンボ）", area: "本鄉 / 白金", desc: "東京頂級燒肉傳奇名店，招牌「野原燒」薄切沙朗沾蛋液與和牛咖哩飯必點。", q: "焼肉 ジャンボ はなれ 東京" },
+            { cat: "yakiniku", sub: "燒肉", name: "Yoroniku（よろにく）", area: "南青山", desc: "引領東京時尚燒肉風潮的南青山名門，全程專人代烤、招牌絲綢牛舌與松露壽喜燒一絕。", q: "よろにく 南青山" },
+            { cat: "yakiniku", sub: "燒肉", name: "Misuji（焼肉 みすじ）", area: "赤坂", desc: "Yoroniku 體系赤坂人氣名店，專精稀有板腱與各式頂級黑毛和牛部位。", q: "赤坂 みすじ 焼肉" },
+            { cat: "yakiniku", sub: "燒肉", name: "Ushigoro（焼肉 うしごろ）", area: "西麻布 / 銀座", desc: "專選 A5 國產黑毛和牛的摩登質感燒肉，環境高雅並提供多種私人包廂選擇。", q: "焼肉 うしごろ 銀座 西麻布" },
+
+            /* 9. 西班牙 Spanish (2) */
+            { cat: "spanish", sub: "西班牙料理", name: "ACA（aca 1°）", area: "日本橋", desc: "由京都移師東京日本橋的米其林頂級現代西班牙料理，以日本頂級海味演繹西班牙靈魂。", q: "aca 1° 日本橋" },
+            { cat: "spanish", sub: "西班牙料理", name: "Shokudo ACA（食堂 aca）", area: "日本橋", desc: "ACA 主廚打造的人氣休閒版西班牙料理，招牌海鮮燉飯與 Tapas 水準極高。", q: "食堂 aca 日本橋" },
+
+            /* 10. 日法料理 French-Japanese (7) */
+            { cat: "french", sub: "日法料理", name: "Florilège", area: "麻布台 Hills", desc: "川手寬康主廚移師麻布台 Hills 的米其林二星名店，開放式共桌廚房極具劇場感。", q: "Florilege 麻布台ヒルズ" },
+            { cat: "french", sub: "日法料理", name: "L'Effervescence", area: "西麻布", desc: "米其林三星暨綠星法日殿堂，生江史伸以招牌整顆蕪菁與日本風土食材打動人心。", q: "L'Effervescence 西麻布" },
+            { cat: "french", sub: "日法料理", name: "SÉZANNE", area: "丸之內 Four Seasons", desc: "米其林三星與亞洲 50 最佳餐廳冠軍，於東京丸之內四季酒店呈現當代法式巔峰。", q: "SEZANNE Four Seasons Tokyo" },
+            { cat: "french", sub: "日法料理", name: "Quintessence", area: "北品川", desc: "連續多年蟬聯米其林三星的法餐傳奇，岸田周三以精準低溫火候與山羊奶巴伐露聞名。", q: "カンテサンス 北品川" },
+            { cat: "french", sub: "日法料理", name: "été", area: "代代木上原", desc: "庄司夏子主廚打造的一日僅接待一組的預約困難隱世殿堂，經典芒果／草莓花塔舉世聞名。", q: "ete 代々木上原" },
+            { cat: "french", sub: "日法料理", name: "unis", area: "虎之門", desc: "虎之門 Hills 內的現代奢華慶祝系法日料理，主廚板前吧台空間摩登優雅。", q: "unis 虎ノ門" },
+            { cat: "french", sub: "日法料理", name: "Ao Nishiazabu（蒼）", area: "西麻布", desc: "西麻布極致預約困難日法名店，不使用奶油卻能展現日本海味與高湯的驚人深度。", q: "西麻布 蒼" },
+
+            /* 11. 義式・披薩 Italian & Pizza (4) */
+            { cat: "italian", sub: "頂級披薩", name: "The Pizza Bar on 38th", area: "日本橋 Mandarin Oriental", desc: "名列世界最佳披薩榜首！位於東方文華 38 樓僅 8 席吧台的極致披薩 Omakase。", q: "The Pizza Bar on 38th Tokyo" },
+            { cat: "italian", sub: "人氣披薩", name: "400°C Pizza Kagurazaka", area: "神樂坂", desc: "岡山超人氣冠軍窯烤披薩進駐神樂坂，招牌蜂巢起司披薩餅皮輕盈焦香。", q: "400°C Pizza 神楽坂" },
+            { cat: "italian", sub: "日義料理", name: "Primo Passo", area: "銀座", desc: "銀座預約困難質感義式吧台餐廳，結合日本季節食材與精湛手工義大利麵。", q: "Primo Passo 銀座" },
+            { cat: "italian", sub: "日義料理", name: "Sanwa", area: "東京", desc: "低調精緻的日義融合料理名店，以細膩火候呈現當季食材的純粹鮮味。", q: "Sanwa Italian Tokyo" },
+
+            /* 12. 烘焙・甜甜圈・蛋撻 Bakery & Donut (10) */
+            { cat: "bakery", sub: "人氣烘焙", name: "CENTRE THE BAKERY", area: "銀座", desc: "銀座傳奇生吐司專門店，內用可體驗多款頂級烤吐司機與奶油果醬組合。", q: "CENTRE THE BAKERY 銀座" },
+            { cat: "bakery", sub: "法式奶油烘焙", name: "ÉCHIRÉ", area: "丸之內 / 麻布台", desc: "法國頂級 AOP 艾許奶油專門店，現烤可頌、瑪德蓮與限定鐵盒餅乾必搶。", q: "ECHIRE 麻布台 丸の内" },
+            { cat: "bakery", sub: "人氣烘焙早午餐", name: "PATH", area: "代代木公園", desc: "代代木公園超人氣法式烘焙早午餐名店，招牌荷蘭寶貝鬆餅配生火腿與現烤可頌必點。", q: "PATH 代々木公園" },
+            { cat: "bakery", sub: "質感麵包店", name: "Une Clef", area: "豪德寺", desc: "隱身世田谷豪德寺的文青人氣麵包房，季節水果丹麥麵包酥脆夢幻。", q: "Une Clef 豪徳寺" },
+            { cat: "bakery", sub: "排隊名店", name: "AMAM DACOTAN", area: "表參道", desc: "福岡爆紅進駐表參道的夢幻石窟風麵包店，明太子法棍與爆餡生甜甜圈人氣無敵。", q: "AMAM DACOTAN 表参道" },
+            { cat: "bakery", sub: "六本木烘焙", name: "Bricolage bread & co.", area: "六本木", desc: "由 L'Effervescence 主廚與名師聯手打造，六本木櫸樹坂旁必吃歐式酸種麵包早午餐。", q: "Bricolage bread & co. 六本木" },
+            { cat: "bakery", sub: "人氣烘焙", name: "TruffleBAKERY", area: "門前仲町 / 廣尾", desc: "東京超紅白松露鹽麵包創始名店，剛出爐松露香氣撲鼻、外酥內軟。", q: "TruffleBAKERY 東京" },
+            { cat: "bakery", sub: "米其林烘焙甜點", name: "Dolce Tacubo", area: "代官山", desc: "代官山米其林義式餐廳旗下精品甜點店，現烤焦糖費南雪與濃郁布丁極具口碑。", q: "Dolce Tacubo 代官山" },
+            { cat: "bakery", sub: "爆紅生甜甜圈", name: "I'm donut ?", area: "表參道 / 中目黑", desc: "席捲東京的雲朵般入口即化「生甜甜圈」專門店，開心果與生奶油口味必吃。", q: "I'm donut 表参道 中目黒" },
+            { cat: "bakery", sub: "葡式蛋撻", name: "Nata de Cristiano", area: "代代木公園", desc: "東京公認最正宗美味的葡式蛋撻名店，千層酥皮與濃郁蛋奶餡熱烤出爐極香。", q: "Nata de Cristiano 代々木公園" },
+
+            /* 13. 精品咖啡 Coffee (11) */
+            { cat: "coffee", sub: "精品咖啡", name: "Single O", area: "兩國 / 濱町", desc: "來自雪梨的人氣精品烘焙品牌，提供趣味自助咖啡龍頭與高水準澳白。", q: "Single O Hamacho Tokyo" },
+            { cat: "coffee", sub: "精品咖啡", name: "Blue Bottle Coffee", area: "南青山", desc: "隱身南青山綠意二樓的陽光玻璃屋，單品手沖與現烤鬆餅質感滿分。", q: "Blue Bottle Coffee Aoyama" },
+            { cat: "coffee", sub: "精品咖啡", name: "Toranomon Koffee", area: "虎之門", desc: "OMOTESANDO KOFFEE 姊妹店，極簡俐落空間，必點招牌方塊烤吐司與拿鐵。", q: "Toranomon Koffee Tokyo" },
+            { cat: "coffee", sub: "時尚打卡咖啡", name: "Café Kitsuné", area: "南青山", desc: "法日潮流品牌 Maison Kitsuné 旗下日式竹林美學咖啡廳，招牌狐狸餅乾必拍。", q: "Cafe Kitsune Aoyama" },
+            { cat: "coffee", sub: "隱世精品咖啡", name: "NEM COFFEE & ESPRESSO", area: "南麻布", desc: "南麻布廣尾靜謐巷弄裡的質感小店，細膩義式濃縮與溫潤手作甜點極具氣質。", q: "NEM COFFEE & ESPRESSO 南麻布" },
+            { cat: "coffee", sub: "淺焙殿堂", name: "GLITCH COFFEE & ROASTERS", area: "神保町 / 銀座", desc: "全球咖啡迷朝聖的淺焙單品手沖殿堂，多款稀有競標藝伎豆現沖體驗。", q: "GLITCH COFFEE Ginza Jinbocho" },
+            { cat: "coffee", sub: "銀座精品咖啡", name: "X COFFEE", area: "銀座", desc: "銀座摩登極簡精品咖啡空間，嚴選單品豆與俐落都會氛圍適合逛街小憩。", q: "X COFFEE Ginza Tokyo" },
+            { cat: "coffee", sub: "築地名物咖啡", name: "Turret Coffee", area: "築地", desc: "築地人氣極高的小巧咖啡吧，招牌濃郁「Turret Latte」配日式銅鑼燒絕配。", q: "Turret Coffee Tsukiji" },
+            { cat: "coffee", sub: "盆栽日式咖啡", name: "BONGEN COFFEE", area: "銀座", desc: "銀座超高人氣日式盆栽美學外帶咖啡，自家深焙拿鐵香氣醇厚、極具和風質感。", q: "BONGEN COFFEE Ginza" },
+            { cat: "coffee", sub: "咖啡 Omakase", name: "Koffee Mameya -Kakeru-", area: "清澄白河", desc: "完全預約制頂級精品咖啡 Omakase，於極簡吧台品嚐手沖、冷萃與咖啡調酒。", q: "Koffee Mameya Kakeru Tokyo" },
+            { cat: "coffee", sub: "極簡打卡咖啡", name: "% ARABICA", area: "麻布台 Hills", desc: "京都極簡純白設計美學進駐麻布台 Hills，幾何空間出片率極高，必點京都拿鐵。", q: "ARABICA Tokyo Azabudai Hills" },
+
+            /* 14. 甜點・舒芙蕾・鬆餅・刨冰・大福 Sweets & Kakigori (22) */
+            { cat: "sweets", sub: "法式舒芙蕾", name: "Le Soufflé", area: "西麻布 / 廣尾", desc: "東京傳奇現烤熱舒芙蕾專門店，端上桌蓬鬆如雲朵般入口即化，儀式感十足。", q: "Le Souffle 西麻布" },
+            { cat: "sweets", sub: "甜點 Omakase", name: "Yama Shirokane", area: "白金台", desc: "白金台極致預約困難的頂級法式盤飾甜點 Omakase，以當季日本水果演繹藝術盛宴。", q: "Yama 白金台 デザート" },
+            { cat: "sweets", sub: "精品巧克力甜點", name: "teal tokyo", area: "日本橋兜町", desc: "設於歷史銀行建築內的頂級巧克力與義式冰淇淋名店，亞馬遜可可與甜點水準極高。", q: "teal 日本橋兜町" },
+            { cat: "sweets", sub: "法式盤飾甜點", name: "Toshi Yoroizuka", area: "京橋 / 六本木", desc: "鎧塚俊彥大師打造的吧台現做盤飾甜點沙龍，近距離欣賞大師製作溫熱甜點。", q: "Toshi Yoroizuka 東京" },
+            { cat: "sweets", sub: "頂級巧克力", name: "Jean-Paul Hévin（JPH）", area: "表參道", desc: "法國殿堂級巧克力大師沙龍，濃郁頂級熱可可與經典法式巧克力蛋糕不可錯過。", q: "Jean-Paul Hevin 表参道" },
+            { cat: "sweets", sub: "星級飯店下午茶", name: "Maison Marunouchi", area: "Four Seasons 丸之內", desc: "東京丸之內四季酒店優雅酒廊，提供絕美季節主題英法下午茶與精緻鹹甜點。", q: "Maison Marunouchi Four Seasons" },
+            { cat: "sweets", sub: "人氣水果千層", name: "HARBS", area: "六本木 Hills", desc: "超高人氣手工鮮奶油水果千層蛋糕，12 月必點冬季限定草莓蛋糕。", q: "HARBS 六本木ヒルズ" },
+            { cat: "sweets", sub: "法式頂級沙龍", name: "Pierre Hermé Paris", area: "青山", desc: "青山旗艦店二樓沙龍優雅寬敞，招牌 Ispahan 玫瑰覆盆子荔枝甜點必嚐。", q: "Pierre Herme Paris 青山" },
+            { cat: "sweets", sub: "百年義式沙龍", name: "Bicerin", area: "GINZA SIX", desc: "創業於 1763 年的義大利都靈傳奇咖啡甜點廳，招牌三層巧克力皇家咖啡高雅奢華。", q: "Bicerin GINZA SIX" },
+            { cat: "sweets", sub: "星級法式甜點", name: "L'Atelier de Joël Robuchon", area: "六本木 Hills", desc: "星級名廚旗下精品烘焙與法式甜點，紅黑摩登美學與季節水果塔極為出色。", q: "L'Atelier de Joel Robuchon 六本木" },
+            { cat: "sweets", sub: "百年草莓聖代", name: "資生堂 Parlour", area: "銀座本店", desc: "銀座百年經典 Salon de Café，冬季限定日本產地鮮採草莓聖代儀式感滿分。", q: "資生堂パーラー 銀座本店" },
+            { cat: "sweets", sub: "精品刨冰", name: "Sébastien", area: "代代木公園", desc: "前法餐主廚打造的蛋糕系創意刨冰名店，宛如法式蛋糕般細膩滑順、冬季也人氣爆棚。", q: "セバスチャン 代々木公園 かき氷" },
+            { cat: "sweets", sub: "人氣刨冰", name: "Ginger", area: "東京", desc: "東京質感創意刨冰名店，以細緻綿密冰體搭配自製濃郁糖漿與水果慕斯聞名。", q: "かき氷 Ginger 東京" },
+            { cat: "sweets", sub: "預約制頂級刨冰", name: "Azuki to Kouri（あずきとこおり）", area: "代代木", desc: "Florilège 體系甜點主廚打造的頂級預約制刨冰與法式吐司殿堂，層次宛如 Fine Dining。", q: "あずきとこおり 代々木" },
+            { cat: "sweets", sub: "六本木刨冰吧", name: "yelo", area: "六本木", desc: "六本木時髦夜間刨冰專門店，招牌提拉米蘇與開心果綿密牛奶冰極受歡迎。", q: "かき氷 カフェバー yelo 六本木" },
+            { cat: "sweets", sub: "質感刨冰", name: "CHAP Tokyo", area: "惠比壽", desc: "惠比壽人氣質感刨冰與茶飲小店，融合日本茶韻與季節鮮果的精緻冰品。", q: "CHAP Tokyo 恵比寿" },
+            { cat: "sweets", sub: "人氣舒芙蕾鬆餅", name: "Micasadeco & Cafe", area: "神宮前", desc: "原宿神宮前超人氣瑞可塔起司鬆餅名店，厚實搖曳、蛋奶香氣迷人。", q: "Micasadeco & Cafe 神宮前" },
+            { cat: "sweets", sub: "厚鬆餅名店", name: "Gram", area: "東京", desc: "以每日限量三層極厚雲朵鬆餅打響名號的人氣鬆餅專門店。", q: "Gram pancake Tokyo" },
+            { cat: "sweets", sub: "世界第一早午餐", name: "bills", area: "表參道 / 銀座", desc: "經典瑞可塔起司香蕉鬆餅佐蜂蜜奶油與滑嫩炒蛋，銀座店景致高雅寬敞。", q: "bills 表参道 銀座" },
+            { cat: "sweets", sub: "人氣鬆餅咖啡", name: "Espresso D Works", area: "惠比壽", desc: "紐約風時髦咖啡餐廳，招牌鬆軟舒芙蕾鬆餅與「One Hundred」極致含水吐司必吃。", q: "Espresso D Works 恵比寿" },
+            { cat: "sweets", sub: "草莓大福名門", name: "Suzukake 鈴懸", area: "新宿伊勢丹 / 麻布台", desc: "博多百年和菓子名舖，12 月限定福岡甜王草莓大福皮薄餡細、清甜爆汁。", q: "鈴懸 伊勢丹新宿 麻布台" },
+            { cat: "sweets", sub: "水果大福 / 麻糬", name: "Benzaiten 弁才天", area: "銀座 / 青山", desc: "名古屋爆紅頂級水果大福名門，隨附專屬棉線切開展現絕美水果斷面。", q: "覚王山フルーツ大福 弁才天 東京" },
+
+            /* 15. 漢堡 Burgers (4) */
+            { cat: "burger", sub: "和牛漢堡天花板", name: "Aldebaran（アルデバラン）", area: "麻布十番", desc: "東京 Tabelog 評分最高級別的預約制頂級和牛漢堡，肉汁豐沛、焦糖洋蔥與起司絕配。", q: "アルデバラン 麻布十番 ハンバーガー" },
+            { cat: "burger", sub: "日系質感漢堡", name: "Freshness Burger", area: "東京各店", desc: "日本高人氣現點現做質感連鎖漢堡，經典酪梨漢堡與鮮榨檸檬飲清爽耐吃。", q: "Freshness Burger Tokyo" },
+            { cat: "burger", sub: "黑毛和牛漢堡", name: "Henry's Burger", area: "代官山", desc: "炭火燒肉名店「炭火焼肉なかはら」主理，100% A5 黑毛和牛粗絞肉漢堡香氣驚人。", q: "Henry's Burger 代官山" },
+            { cat: "burger", sub: "靜岡人氣漢堡", name: "Atami Burger", area: "熱海（箱根順遊）", desc: "若箱根行程延伸至熱海海岸不可錯過的在地人氣和牛與海鮮特色漢堡。", q: "熱海バーガー Atami Burger" },
+
+            /* 16. 頂級酒吧 Bars (8) */
+            { cat: "bar", sub: "植物學創意酒吧", name: "Memento Mori", area: "虎之門", desc: "亞洲 50 最佳酒吧常客，隱身虎之門的優雅可可與植物學主題調酒空間。", q: "Memento Mori 虎ノ門 Bar" },
+            { cat: "bar", sub: "茶酒調酒殿堂", name: "Mixology Salon", area: "GINZA SIX 13F", desc: "以日本頂級玉露、焙茶與宇治抹茶為靈魂的摩登茶調酒沙龍，氛圍極致高雅。", q: "Mixology Salon GINZA SIX" },
+            { cat: "bar", sub: "世界級經典酒吧", name: "Bar High Five", area: "銀座", desc: "傳奇調酒師上野秀嗣坐鎮的銀座殿堂級正統酒吧，無酒單依心情與口味量身客製。", q: "Bar High Five 銀座" },
+            { cat: "bar", sub: "分子水果調酒", name: "Bar Orchard Ginza", area: "銀座", desc: "銀座超人氣分子創意水果調酒名店，將日本頂級季節鮮果化作充滿驚喜的視覺調酒。", q: "Bar Orchard Ginza" },
+            { cat: "bar", sub: "季節水果調酒 Omakase", name: "Bar Gen Yamamoto", area: "麻布十番", desc: "僅設 8 席檜木吧台的完全預約制調酒殿堂，以日本產地旬果呈現如懷石般的調酒套餐。", q: "Bar Gen Yamamoto 麻布十番" },
+            { cat: "bar", sub: "書庫風質感酒吧", name: "Library Lounge THESE", area: "西麻布", desc: "西麻布低調奢華的歐式書牆圖書館酒廊，沙發座位極為舒適且季節水果調酒極佳。", q: "Library Lounge THESE 西麻布" },
+            { cat: "bar", sub: "妖精主題奇幻酒吧", name: "Bar Tír na nÓg", area: "銀座", desc: "銀座極具話題性的奇幻華麗風格酒吧，精緻裝潢與藝術品般的特調讓人流連忘返。", q: "Bar Tir na nOg 銀座" },
+            { cat: "bar", sub: "質感隱世酒吧", name: "Bar Landscape", area: "東京", desc: "靜謐高雅的成熟大人系調酒空間，精選單一麥芽威士忌與經典雞尾酒水準極高。", q: "Bar Landscape Tokyo" },
+
+            /* 17. 箱根・河口湖景觀餐廳 (10) */
+            { cat: "scenic", sub: "箱根景觀懷石", name: "懷石料理 花壇", area: "箱根・強羅", desc: "舊皇室別邸古典建築內賞山林庭園，品嚐相模灣與駿河灣四季頂級懷石。", q: "懐石料理 花壇 強羅" },
+            { cat: "scenic", sub: "箱根文化財鐵板燒", name: "鐵板燒 迎賓館", area: "箱根・小涌谷", desc: "國家登錄有形文化財百年別墅內，全席吧台現煎頂級松阪牛與活海鮮。", q: "鉄板焼 迎賓館 箱根小涌園" },
+            { cat: "scenic", sub: "箱根 NOBU 鐵板燒", name: "ITOH DINING by NOBU", area: "箱根・強羅", desc: "名廚 NOBU 與神戶牛名店「伊藤」聯手，俯瞰箱根山景享用頂級神戶牛。", q: "ITOH DINING by NOBU 箱根" },
+            { cat: "scenic", sub: "箱根百年法餐", name: "THE FUJIYA", area: "箱根・宮之下", desc: "1930 年文化財挑高彩繪天花板主餐廳，於歷史殿堂品味經典法式全餐。", q: "メインダイニングルーム ザ・フジヤ 箱根" },
+            { cat: "scenic", sub: "箱根蘆之湖沙龍", name: "Salon de Thé Rosage", area: "箱根・蘆之湖", desc: "宛如漂浮在蘆之湖面上的法式甜點沙龍，招牌熱蘋果派桌邊彩繪秀必看。", q: "Salon de The Rosage 箱根" },
+            { cat: "scenic", sub: "箱根足湯景觀麵包", name: "Bakery & Table 箱根", area: "箱根・元箱根", desc: "直面蘆之湖與箱根神社水上鳥居的溫泉足湯露台，現烤咖哩麵包超受歡迎。", q: "Bakery & Table 箱根" },
+            { cat: "scenic", sub: "河口湖炭烤和牛", name: "CarneSio 河口湖", area: "山梨・河口湖", desc: "東京人氣炭烤名店進駐河口湖，主打黑毛和牛菲力炭火燒與精選酒單。", q: "RESTAURANT ASADOR CarneSio 河口湖" },
+            { cat: "scenic", sub: "河口湖古民家爐端燒", name: "山麓園", area: "山梨・河口湖", desc: "150 年歷史古民家圍爐裏炭火爐端燒，冬日圍著炭火烤和牛與香魚氛圍絕佳。", q: "山麓園 河口湖" },
+            { cat: "scenic", sub: "山中湖富士山絕景 Cafe", name: "THE PARK 山中湖", area: "山梨・山中湖畔", desc: "180 度無遮擋正對雪頂富士山與湖面，現做舒芙蕾厚鬆餅與絕美露台必拍。", q: "THE PARK 山中湖" },
+            { cat: "scenic", sub: "河口湖大石公園絕景 Cafe", name: "Brand New Day Coffee", area: "河口湖・大石公園旁", desc: "二樓露台正對富士山無敵角度，提供自家烘焙手沖咖啡與酥脆可頌。", q: "Brand New Day Coffee 河口湖" }
+          ];
+
+          /* ==================== TAB 5: 聖誕活動 (6 選) ==================== */
+          var CHRISTMAS_LIST = [
+            {
+              cls: "pb-firework", icon: "🎆",
+              name: "台場彩虹煙火 2026",
+              date: "12/5、12/12、12/19 音樂煙火特別場、12/26｜19:00–19:05",
+              fee: "免費觀賞",
+              place: "台場海濱公園、AQUA CiTY 台場周邊、DECKS 海濱步道",
+              trans: "百合海鷗線「台場站／台場海濱公園站」或臨海線「東京電訊站」",
+              desc: "冬日澄澈夜空在彩虹大橋上空綻放璀璨煙火，12/19 為年度限定音樂煙火特別場。",
+              map: gMap("Odaiba Marine Park Tokyo")
+            },
+            {
+              cls: "pb-bay", icon: "🌟",
+              name: "TokyoBay Light Wish 2026 東京灣燈光節",
+              date: "12/10–12/31｜17:00–22:00（12/18 中央廣場 19:00 全區開放）",
+              fee: "免費入場（餐飲另計）",
+              place: "臨海副都心・象徵步道公園",
+              trans: "台場站步行約 6 分鐘 ／ 東京電訊站步行約 10 分鐘",
+              desc: "約 40 公尺高巨型燈光樹、互動光影裝置、冬季市集與星空電影院，可順遊台場煙火。",
+              map: gMap("Symbol Promenade Park Odaiba Tokyo")
+            },
+            {
+              cls: "pb-roppongi", icon: "✨",
+              name: "六本木櫸樹坂燈飾 2026",
+              date: "11/5–12/25｜17:00–22:00",
+              fee: "免費觀賞",
+              place: "六本木櫸樹坂通・六本木之丘周邊",
+              trans: "日比谷線「六本木站」1C 出口 ／ 都營大江戶線 3 號出口",
+              desc: "約 400 公尺白藍夢幻光廊與橘紅東京鐵塔同框，東京聖誕最具代表性的絕美街景。",
+              map: gMap("Roppongi Keyakizaka Dori Tokyo")
+            },
+            {
+              cls: "pb-shiba", icon: "🎄",
+              name: "芝公園聖誕市集 2026",
+              date: "12/4–12/25｜11:00–22:00（最晚入場 21:00）",
+              fee: "成人平日 ¥1,000 / 週末 ¥1,500 / 12月24-25日 ¥2,000",
+              place: "都立芝公園 4 號地（御成門站前廣場）",
+              trans: "都營三田線「御成門站」A6 出口步行約 1 分鐘",
+              desc: "在東京鐵塔下逛歐風聖誕木屋市集，盡情享受熱紅酒、德式香腸、聖誕甜點與節慶小物。",
+              map: gMap("Shiba Park Onarimon Station Tokyo")
+            },
+            {
+              cls: "pb-blue", icon: "💙",
+              name: "澀谷青之洞窟 2026 (青の洞窟 SHIBUYA)",
+              date: "12/11–12/27｜17:00–22:00",
+              fee: "免費觀賞",
+              place: "澀谷公園通至代代木公園櫸樹步道",
+              trans: "原宿站／明治神宮前站步行約 10 分鐘，或從澀谷站沿公園通步行",
+              desc: "約 50 萬盞藍色燈飾構成極致夢幻的藍色光廊，搭配 THE BLUE TREE 數位聖誕樹。",
+              map: gMap("Yoyogi Park Keyaki Namiki Tokyo")
+            },
+            {
+              cls: "pb-market", icon: "🏮",
+              name: "世田谷跳蚤市集 世田谷ボロ市",
+              date: "2026/12/15–12/16｜09:00–20:00",
+              fee: "免費入場（12/16 抵達日最後一天）",
+              place: "世田谷ボロ市通り及周邊",
+              trans: "東急世田谷線「世田谷站」或「上町站」下車",
+              desc: "擁有 400 多年歷史的東京傳統市集，挖寶古董器皿、復古和服與必吃人氣小吃「代官餅」。",
+              map: gMap("Setagaya Boroichi Street Tokyo")
+            }
+          ];
+
+          /* ==================== TAB 6: 質感手信 (9 選) ==================== */
+          var SOUVENIRS_LIST = [
+            { theme: "pkg-indigo", icon: "🧈", en: "ÉCHIRÉ", sub: "AZABUDAI HILLS LIMITED", name: "ÉCHIRÉ 麻布台限定艾許奶油鐵盒", where: "麻布台 Hills", desc: "法國頂級 AOP 艾許發酵奶油烘焙，麻布台限定藍白鐵盒酥香濃郁、稀缺感滿分。", q: "ECHIRE Azabudai Hills cookie tin", map: gMap("Echire L Atelier du Beurre Azabudai Hills") },
+            { theme: "pkg-lacquer", icon: "🍘", en: "KUYA MONAKA", sub: "GINZA · 須提前電話預訂", name: "銀座空也最中", where: "銀座 6 丁目並木通", desc: "創業逾百年的銀座傳奇手作最中，炭焙焦香外殼包裹溫潤紅豆餡，送禮極具誠意。", q: "銀座 空也最中", map: gMap("Kuya Monaka Ginza Tokyo") },
+            { theme: "pkg-obsidian", icon: "🎋", en: "SUZUKAKE", sub: "ISETAN SHINJUKU B1", name: "博多鈴懸黑竹籠", where: "伊勢丹新宿 B1 ／ 麻布台 Hills", desc: "典雅黑竹籠盛裝冬季草莓大福與招牌鈴乃最中，包裝氣韻脫俗、東京品味圈首選。", q: "鈴懸 黒竹籠 和菓子", map: gMap("Suzukake Isetan Shinjuku") },
+            { theme: "pkg-obsidian", icon: "🥃", en: "LE LABO", sub: "CITY EXCLUSIVE · TOKYO", name: "Le Labo 東京限定 GAIAC 10", where: "代官山本店 ／ 青山旗艦店", desc: "僅於東京常年販售的傳奇木質麝香淡香精，可現場客製化印製專屬英文姓名標籤。", q: "Le Labo Gaiac 10 Tokyo", map: gMap("Le Labo Daikanyama Tokyo") },
+            { theme: "pkg-hinoki", icon: "🌲", en: "KITOWA", sub: "HINOKI · 檜木香氛美學", name: "KITOWA 檜木香氛", where: "伊勢丹新宿店 ／ 銀座", desc: "450 年製香世家打造的現代頂級香氛，天然檜木清冷木質禪意，沐浴精萃與線香皆為逸品。", q: "KITOWA HINOKI bath essence", map: gMap("KITOWA Isetan Shinjuku") },
+            { theme: "pkg-indigo", icon: "🗻", en: "TAJIMA GLASS", sub: "EDO KIRIKO · 江戶切子", name: "田島硝子江戶切子富士山威士忌杯", where: "銀座 ／ 東京車站", desc: "職人手工吹製切雕，倒入威士忌或茶飲時杯底富士山即折射迷人琥珀光澤，附桐木盒。", q: "田島硝子 江戸切子 富士山 ロックグラス", map: gMap("Tokyu Plaza Ginza Tokyo") },
+            { theme: "pkg-hinoki", icon: "🍵", en: "SAKURAI TEA", sub: "MINAMI-AOYAMA SPIRAL 5F", name: "櫻井焙茶研究所", where: "南青山 Spiral 大樓 5F", desc: "南青山設計美學現代茶室，依烘焙度慢焙的極品焙茶與調飲茶罐，極簡鋁罐極富質感。", q: "櫻井焙茶研究所 茶缶", map: gMap("Sakurai Japanese Tea Experience Minami Aoyama") },
+            { theme: "pkg-brick", icon: "🍰", en: "Mr. CHEESECAKE", sub: "GINZA SIX / TOKYO STATION", name: "Mr. CHEESECAKE 常溫紅磚禮盒", where: "GINZA SIX ／ 東京車站 GRANSTA", desc: "名廚田村浩二打造的話題頂級起司甜點，實體店限定常溫紅磚禮盒便於輕鬆帶回澳門。", q: "Mr. CHEESECAKE 常温 フィナンシェ", map: gMap("Mr. CHEESECAKE GINZA SIX") },
+            { theme: "pkg-gold", icon: "🏮", en: "TORAYA", sub: "TOKYO STATION LIMITED", name: "虎屋東京車站限定夜之梅", where: "東京車站丸之內南口", desc: "五百年皇室御用和菓子老舖，以東京車站紅磚建築手繪外盒盛裝經典小倉羊羹。", q: "虎屋 東京駅限定 夜の梅", map: gMap("Toraya Tokyo Station") }
+          ];
+
+          /* ==================== TAB 7: 保養·服飾·購物 ==================== */
+          var SKINCARE_LIST = [
+            { tag: "頂級極簡護膚", name: "THE GINZA（伊勢丹新宿）", where: "伊勢丹新宿 1F ／ 銀座旗艦店", desc: "資生堂集團最高端極簡護膚線，清雅菩提樹花香男女皆宜，能量化妝水與粉精萃修護力卓越。", q: "THE GINZA skincare", map: gMap("THE GINZA Isetan Shinjuku") },
+            { tag: "再生醫學抗老", name: "episteme", where: "伊勢丹新宿 ／ 銀座三越", desc: "樂敦製藥最高階抗老支線，STEM SCIENCE 幹細胞精華與口服抗糖飲口碑極高。", q: "episteme STEM SCIENCE", map: gMap("episteme Isetan Shinjuku") },
+            { tag: "高效修護精華", name: "SHISEIDO MEN", where: "伊勢丹新宿 MEN'S 館 ／ GINZA SIX", desc: "清爽瞬吸零黏膩感，高效舒緩飛行乾燥與疲態，打造俐落健康肌底。", q: "SHISEIDO MEN Ultimune", map: gMap("Isetan Shinjuku Mens Building") },
+            { tag: "機能抗老大獎", name: "Obagi X", where: "@cosme TOKYO ／ 百貨與藥妝旗艦店", desc: "黑金輪廓面霜緊緻拉提極有感，搭配高濃度 C25 Neo 維他命 C 精華提亮細緻。", q: "Obagi X cream C25 Neo", map: gMap("cosme TOKYO Harajuku") },
+            { tag: "抗糖化殿堂", name: "POLA B.A", where: "POLA THE BEAUTY 銀座 ／ 伊勢丹新宿", desc: "日本抗糖化頂級護膚代表，B.A 極光精華、眼霜與水乳深層修護極具口碑。", q: "POLA BA Grandluxe", map: gMap("POLA THE BEAUTY Ginza") },
+            { tag: "高純度保健", name: "高純度 NMN", where: "銀座三越 ／ 伊勢丹新宿保健專櫃", desc: "日本國產高純度製程品質穩定，適合日常精力維持與深度舒眠。", q: "Japan NMN supplement", map: gMap("Ginza Mitsukoshi Tokyo") },
+            { tag: "日本必備機能", name: "Hepalyse EX & 樂敦紅鑽", where: "松本清 ／ 唐吉訶德各大藥局", desc: "聚餐應酬護肝 Hepalyse EX、頂級抗疲勞樂敦紅鑽 V 眼藥水與強效酸痛貼布必囤。", q: "ヘパリーゼEX ロートVプレミアム", map: gMap("Matsumoto Kiyoshi Ginza Flagship") },
+            { tag: "東方茶香美學", name: "P.Seven 表參道", where: "表參道概念店 ／ 誠品生活日本橋", desc: "以台灣金萱茶與檜木調和清雅東方茶韻，表參道概念店極具人文質感。", q: "P.Seven Tea Perfume Omotesando", map: gMap("P.Seven Omotesando Tokyo") },
+            { tag: "客製燙金香氛", name: "Buly 1803", where: "代官山 ／ 青山骨董通 ／ 麻布台 Hills", desc: "法國百年復古香氛藥房，選購護唇膏或醋酸梳現場享免費客製化英文燙金刻字。", q: "Buly 1803 lip balm Tokyo", map: gMap("Officine Universelle Buly Daikanyama") }
+          ];
+
+          var FASHION_LIST = [
+            { name: "Issey Miyake 青山", area: "南青山", desc: "南青山旗艦聚落，建築美學出眾，BAO BAO 幾何包與 PLEATS PLEASE 款式最齊全。", map: gMap("ISSEY MIYAKE AOYAMA Tokyo") },
+            { name: "COMME des GARÇONS 青山", area: "南青山", desc: "川久保玲前衛時裝聖地，完整陳列 CDG 主線、PLAY 與限量聯名設計。", map: gMap("COMME des GARCONS Aoyama Tokyo") },
+            { name: "Dover Street Market Ginza", area: "銀座 6 丁目", desc: "銀座時尚與藝術概念殿堂，7 層空間匯聚國際大牌聯名與頂樓 Rose Bakery。", map: gMap("Dover Street Market Ginza") },
+            { name: "UNITED ARROWS & SONS", area: "原宿", desc: "東京指標高端選物店，融合正裝剪裁與街頭工藝，限量聯名服飾鞋履豐富。", map: gMap("UNITED ARROWS AND SONS Harajuku") },
+            { name: "BEAMS JAPAN 新宿", area: "新宿三丁目", desc: "日本潮流選物總本山，完整匯集日系人氣服飾、生活器物與地方職人限定品。", map: gMap("BEAMS JAPAN Shinjuku") },
+            { name: "STUDIOUS TOKYO 表參道", area: "表參道", desc: "嚴選逾 50 個日本本土設計師品牌，剪裁俐落極具東京都會時髦感。", map: gMap("STUDIOUS TOKYO Omotesando") },
+            { name: "Human Made Offline Store", area: "中目黑・原宿", desc: "NIGO 主理之美式復古街頭人氣品牌，標誌性愛心與動物圖騰小物搶手。", map: gMap("HUMAN MADE OFFLINE STORE Tokyo") },
+            { name: "sacai 青山", area: "南青山", desc: "阿部千登勢主理之國際級日本設計師品牌，異材質解構大衣與冬季針織堪稱經典。", map: gMap("sacai Aoyama Tokyo") }
+          ];
+
+          var MALLS_LIST = [
+            { cat: "mall", type: "百貨商場", name: "GINZA SIX", area: "銀座 6 丁目", hrs: "10:30–20:30", desc: "銀座指標精品商場，集結國際大牌、蔦屋書店、Bicerin 與頂樓花園。", map: gMap("GINZA SIX Tokyo") },
+            { cat: "mall", type: "百貨商場", name: "伊勢丹新宿", area: "新宿三丁目", hrs: "10:00–20:00", desc: "東京時尚與奢華保養總本山，THE GINZA、episteme、KITOWA 與鈴懸一站買齊。", map: gMap("Isetan Shinjuku Tokyo") },
+            { cat: "mall", type: "百貨商場", name: "澀谷 SCRAMBLE SQUARE", area: "澀谷站直結", hrs: "10:00–21:00", desc: "頂樓坐擁 SHIBUYA SKY，館內精品、日系服飾與 B2 伴手禮極為豐富。", map: gMap("Shibuya Scramble Square") },
+            { cat: "mall", type: "百貨商場", name: "六本木 Hills", area: "六本木", hrs: "11:00–20:00", desc: "結合精品購物、HARBS、展望台與 400 公尺櫸樹坂聖誕燈海。", map: gMap("Roppongi Hills Tokyo") },
+            { cat: "mall", type: "百貨商場", name: "東京中城日比谷", area: "日比谷・銀座旁", hrs: "11:00–20:00", desc: "建築優雅大器，匯集日系質感選物、餐廳與冬日點燈廣場。", map: gMap("Tokyo Midtown Hibiya") },
+            { cat: "mall", type: "百貨商場", name: "東京晴空街道", area: "押上・晴空塔", hrs: "10:00–21:00", desc: "超過 300 間職人雜貨、和風禮品與美食餐廳，緊鄰晴空塔。", map: gMap("Tokyo Solamachi") },
+            { cat: "mall", type: "百貨商場", name: "御殿場 Outlets", area: "靜岡御殿場", hrs: "10:00–19:00", desc: "日本最大富士山景 Outlets，逾 290 間國際精品與日系潮流品牌。", map: gMap("Gotemba Premium Outlets") },
+            { cat: "donki", type: "唐吉訶德", name: "MEGA 唐吉訶德澀谷本店", area: "澀谷", hrs: "24 小時營業", desc: "東京市區規模最大、貨品最齊全的 MEGA 旗艦店，免稅櫃檯效率高。", map: gMap("MEGA Don Quijote Shibuya") },
+            { cat: "donki", type: "唐吉訶德", name: "唐吉訶德銀座本館", area: "銀座 8 丁目", hrs: "24 小時營業", desc: "走道較寬敞好逛，名牌精品與高階藥妝品項豐富。", map: gMap("Don Quijote Ginza Honkan") },
+            { cat: "donki", type: "唐吉訶德", name: "唐吉訶德新宿歌舞伎町", area: "新宿", hrs: "24 小時營業", desc: "新宿核心位置，宵夜補貨零食、伴手禮與日用品最方便。", map: gMap("Don Quijote Shinjuku Kabukicho") },
+            { cat: "donki", type: "唐吉訶德", name: "唐吉訶德六本木", area: "六本木", hrs: "24 小時營業", desc: "逛完六本木聖誕燈海或聚餐後可順路補貨。", map: gMap("Don Quijote Roppongi") },
+            { cat: "super", type: "超市家電", name: "LIFE 落合南長崎店", area: "新宿上落合別墅周邊", hrs: "09:30–24:00", desc: "鄰近別墅的大型在地超市，冬季日本草莓、和牛片與熟食便當超豐富。", map: gMap("LIFE Ochiai Minami Nagasaki Tokyo") },
+            { cat: "super", type: "超市家電", name: "成城石井", area: "新宿・六本木・銀座", hrs: "多至 22:00", desc: "日本高端質感超市，自家製起司蛋糕、精選紅酒與松露零食必買。", map: gMap("Seijo Ishii Shinjuku Tokyo") },
+            { cat: "super", type: "超市家電", name: "業務超市", area: "新宿大久保等", hrs: "09:00–21:00", desc: "高性價比在地量販超市，適合補貨別墅大包裝飲品、零食與宵夜食材。", map: gMap("Gyomu Super Shinjuku Okubo Tokyo") },
+            { cat: "super", type: "超市家電", name: "Bic Camera", area: "有樂町・新宿・澀谷", hrs: "10:00–22:00", desc: "大型旗艦電器百貨，美容儀、吹風機、相機與清酒齊全，搭配優惠券免稅 10% + 7%。", map: gMap("Bic Camera Yurakucho Tokyo") },
+            { cat: "super", type: "超市家電", name: "Yodobashi", area: "新宿西口・秋葉原", hrs: "09:30–22:00", desc: "超大型 3C 與生活家電聚落，相機、鐘錶、耳機與遊戲款式最齊全。", map: gMap("Yodobashi Camera Shinjuku West") }
+          ];
+
+          /* ==================== TAB 8: 優惠券 (5 選) ==================== */
+          var COUPONS_LIST = [
+            { store: "唐吉訶德 Donki", discount: "免稅 10% ＋ 最高 7% OFF", code: "DONKI-TAXFREE-10-7", desc: "未稅滿 ¥10,000 享免稅 10% + 5% OFF；滿 ¥30,000 享免稅 10% + 7% OFF。", note: "結帳時須於有網路環境下點擊「開啟官方電子優惠券」出示即時條碼供店員操作。", url: "https://japanportal.donki-global.com/coupon/?ptcd=0026000103" },
+            { store: "Bic Camera", discount: "免稅 10% ＋ 7% OFF", code: "BIC-CAMERA-10-7", desc: "家電與相機享免稅 10% + 7% OFF；藥妝日用品享 10% + 5% OFF；日本酒類享 10% + 3% OFF。", note: "結帳前出示護照正本與條碼，部分 Apple 產品及特價品不適用額外折扣。", url: "https://www.biccamera.com/bc/c/info/taxfree/index.jsp" },
+            { store: "松本清藥妝", discount: "免稅 10% ＋ 最高 7% OFF", code: "MATSUKIYO-10-7", desc: "滿 ¥10,000 享 3% OFF；滿 ¥30,000 享 5% OFF；滿 ¥50,000 享 7% OFF（另加免稅 10%）。", note: "部分專櫃美妝與指定醫藥品不適用額外折扣，結帳前可先出示確認。", url: "https://www.matsukiyococokara-online.com/store/" },
+            { store: "伊勢丹 / 三越百貨 Guest Card", discount: "5% OFF ＋ 退稅", code: "ISETAN-MITSUKOSHI-5", desc: "憑外國旅客護照正本至免稅櫃檯領取 Guest Card，享單件 ¥3,000 以上商品 5% 折扣並享退稅。", note: "部分頂級精品珠寶與食品除外，退稅手續費依百貨規定辦理。", url: "https://www.mistore.jp/shopping/feature/shops_f3/foreign_customer_service_sp" },
+            { store: "御殿場 Premium Outlets 電子優惠券", discount: "旅客專屬額外折扣券", code: "GOTEMBA-OUTLETS-VIP", desc: "掃描官方電子優惠券 QR Code 或至 Information Center 出示護照，領取各大品牌額外折扣券。", note: "建議 Day 5 抵達御殿場 Outlets 前先開啟官方頁面領取，結帳前出示即可享優惠。", url: "https://www.premiumoutlets.co.jp/cht/gotemba/" }
+          ];
+
+          /* ==================== LocalStorage 工具 ==================== */
+          function loadChecks() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+            catch (e) { return {}; }
           }
-        ];
-
-        /* 每日行程 Day 1 – Day 9（完全不含 teamLab） */
-        var DAYS = [
-          {
-            id: "day1", short: "Day 1 (12/16)", title: "Day 1｜12/16 週三", hc: "5人抵達・包車接機",
-            summary: "NX862 09:30–14:30 抵達成田 T2 → 15:30 包車 Pick Up 直達新宿上落合別墅 → 晚上新宿歌舞伎町/思出橫丁晚餐",
-            items: [
-              { t: "09:30", tag: "去程航班 · NX862", img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80", fb: "澳門航空 NX862", title: "✈️ 澳門國際機場 NX862 出發（09:30–14:30｜A320）", desc: "5 人先遣部隊（Jack、Gigi、濠師傅、Bosco、Elsa）出發前往東京成田國際機場 T2。託運行李 23kg（Jack & Gigi 商務艙每人 2 件）。", map: "https://www.google.com/maps/search/?api=1&query=Macau+International+Airport" },
-              { t: "15:30", tag: "包車接機 · 16:00入住", hi: true, img: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80", fb: "新宿上落合別墅", title: "🚐 15:30 成田 T2 包車 Pick Up 直達新宿上落合別墅", desc: "地址：3-chōme-32-8 Kamiochiai, Shinjuku City, Tokyo 161-0034（房東 Mari 和 Miki）。16:00 起辦理入住。", tip: "⚠️ 注意：大樓僅有樓梯無電梯，搬運大件行李請留意安全；全棟及陽台嚴禁吸菸（僅限指定入口區）。", map: VILLA_MAP_URL, extraUrl: VILLA_PDF_URL, extraLabel: "📄 入住須知 PDF ↗" },
-              { t: "18:30", tag: "首晚晚餐", img: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80", fb: "新宿思出橫丁・歌舞伎町", title: "🏮 新宿歌舞伎町 / 思出橫丁晚餐（亦可彈性順逛世田谷跳蚤市集至 20:00）", desc: "感受新宿霓虹街景與居酒屋氛圍，享用串燒、拉麵或暖胃鍋物。", tip: "🤫 20:00–08:00 為別墅安靜時段，返回社區後請保持輕聲細語，禁止於陽台或室外喧嘩。", map: "https://www.google.com/maps/search/?api=1&query=Omoide+Yokocho+Shinjuku+Tokyo" }
-            ]
-          },
-          {
-            id: "day2", short: "Day 2 (12/17)", title: "Day 2｜12/17 週四", hc: "5人同行",
-            summary: "淺草寺仲見世通 → 晴空塔展望台與晴空街道購物",
-            items: [
-              { t: "10:00", tag: "經典下町", img: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80", fb: "淺草寺仲見世通", title: "⛩️ 淺草寺 ＆ 仲見世通散策", desc: "於雷門大燈籠合影，漫步仲見世通品嚐現烤人形燒、抹茶甜品與百年老舖點心。", map: "https://www.google.com/maps/search/?api=1&query=Senso-ji+Temple+Tokyo" },
-              { t: "13:30", tag: "高空地標購物", img: "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80", fb: "東京晴空塔・晴空街道", title: "🗼 東京晴空塔展望台 ＆ 晴空街道購物", desc: "登高俯瞰東京冬季城市全景，並於東京晴空街道逛齊日系雜貨、限定手信與精品餐廳。", map: "https://www.google.com/maps/search/?api=1&query=Tokyo+Skytree+Solamachi" }
-            ]
-          },
-          {
-            id: "day3", short: "Day 3 (12/18)", title: "Day 3｜12/18 週五", hc: "6人全員到齊",
-            summary: "迎接龍少會合(6人全員到齊) → Tsurutontan 六本木店巨碗烏冬 → 六本木櫸樹坂燈飾 2026 與 TokyoBay Light Wish 全區開放",
-            items: [
-              { t: "14:30", tag: "6人全員到齊", hi: true, img: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80", fb: "迎接龍少會合", title: "🎉 迎接龍少會合（6人全員到齊）", desc: "龍少正式加入旅程！請確認已完成房東 Mari & Miki 的線上護照驗證登記。", map: "https://www.google.com/maps/search/?api=1&query=Roppongi+Hills+Tokyo" },
-              { t: "17:00", tag: "★ 必食首選 #1", img: "https://images.unsplash.com/photo-1618841557871-b4664fbf0cb3?auto=format&fit=crop&w=900&q=80", fb: "Tsurutontan 六本木店", title: "🍜 Tsurutontan 六本木店巨碗烏冬聚餐", desc: "全員必吃東京人氣創作烏冬名店！必點明太子奶油巨碗烏冬與季節前菜。", map: "https://www.google.com/maps/search/?api=1&query=Tsurutontan+Roppongi+Tokyo" },
-              { t: "19:00", tag: "2026 聖誕燈海", img: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80", fb: "六本木櫸樹坂燈飾 2026", title: "✨ 六本木櫸樹坂燈飾 2026 與 TokyoBay Light Wish 全區開放", desc: "漫步 400 公尺白藍燈廊與東京鐵塔同框，亦可順遊台場象徵步道公園欣賞 19:00 中央廣場全區開放的 40 公尺燈光樹。", map: "https://www.google.com/maps/search/?api=1&query=Roppongi+Keyakizaka+Dori+Tokyo" }
-            ]
-          },
-          {
-            id: "day4", short: "Day 4 (12/19)", title: "Day 4｜12/19 週六", hc: "箱根自駕・溫泉一泊二食",
-            summary: "Bosco 帶國際駕照取車 → 箱根神社與蘆之湖水上鳥居 → 箱根空中纜車與大涌谷黑玉子 → 入住箱根溫泉旅館一泊二食",
-            items: [
-              { t: "09:00", tag: "箱根自駕啟程", hi: true, img: "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=900&q=80", fb: "箱根自駕取車", title: "🚗 東京取車出發前往箱根", desc: "展開兩天一夜箱根溫泉與山湖自駕之旅。", tip: "🚗 提醒 Bosco 攜帶有效國際駕照 (IDP) ＋ 原居地駕照正本，取車時務必確認冬季雪胎與 ETC 卡。", map: "https://www.google.com/maps/search/?api=1&query=Hakone+Kanagawa+Japan" },
-              { t: "11:30", tag: "箱根地標", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80", fb: "箱根神社・蘆之湖水上鳥居", title: "⛩️ 箱根神社 ＆ 蘆之湖水上鳥居", desc: "漫步靜謐古杉參道參拜箱根神社，並於蘆之湖畔經典「平和之鳥居」留影。", map: "https://www.google.com/maps/search/?api=1&query=Hakone+Shrine+Kanagawa" },
-              { t: "14:00", tag: "火山絕景", img: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80", fb: "箱根空中纜車・大涌谷", title: "🚡 箱根空中纜車 ＆ 大涌谷黑玉子", desc: "搭乘空中纜車俯瞰壯闊噴煙地熱與富士山雪頂，品嚐名物溫泉黑玉子。", map: "https://www.google.com/maps/search/?api=1&query=Owakudani+Hakone" },
-              { t: "16:30", tag: "溫泉一泊二食", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80", fb: "箱根溫泉旅館一泊二食", title: "♨️ 入住箱根溫泉旅館一泊二食", desc: "享受冬日露天名湯與四季懷石晚餐（嚴選 10 間推薦名宿請見「箱根溫泉10選」分頁）。", map: "https://www.google.com/maps/search/?api=1&query=Gora+Onsen+Hakone" }
-            ]
-          },
-          {
-            id: "day5", short: "Day 5 (12/20)", title: "Day 5｜12/20 週日", hc: "箱根美術館・御殿場 Outlets",
-            summary: "溫泉晨湯退房 → 箱根彫刻之森美術館 → 御殿場 Premium Outlets 購物 → 傍晚返回東京上落合別墅",
-            items: [
-              { t: "09:00", tag: "晨湯退房", img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80", fb: "箱根溫泉晨湯", title: "♨️ 溫泉晨湯與日式朝食後退房", desc: "享受清晨暖湯與山嵐景致，享用朝食後退房出發。", map: "https://www.google.com/maps/search/?api=1&query=Hakone+Onsen+Kanagawa" },
-              { t: "10:30", tag: "戶外藝術殿堂", img: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80", fb: "箱根彫刻之森美術館", title: "🎨 箱根彫刻之森美術館", desc: "在群山環抱的戶外草地美術館漫步，欣賞大師雕塑、畢卡索館與夢幻彩繪玻璃高塔。", map: "https://www.google.com/maps/search/?api=1&query=The+Hakone+Open-Air+Museum" },
-              { t: "13:30", tag: "富士山景購物", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80", fb: "御殿場 Premium Outlets", title: "🛍️ 御殿場 Premium Outlets 購物", desc: "暢逛日本最大富士山景 Outlets，結帳別忘開啟「優惠券」分頁領取旅客專屬折扣。", map: "https://www.google.com/maps/search/?api=1&query=Gotemba+Premium+Outlets" },
-              { t: "18:30", tag: "返回東京別墅", img: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80", fb: "返回東京上落合別墅", title: "🏠 傍晚還車並返回東京上落合別墅", desc: "返回新宿上落合別墅休息，20:00 後請遵守社區安靜時段。", map: VILLA_MAP_URL }
-            ]
-          },
-          {
-            id: "day6", short: "Day 6 (12/21)", title: "Day 6｜12/21 週一", hc: "表參道青山・澀谷青之洞窟",
-            summary: "表參道香氛與設計師服飾巡禮 → HARBS / Pierre Hermé 精品午茶 → 傍晚澀谷青之洞窟 2026 與澀谷 Sky",
-            items: [
-              { t: "11:00", tag: "青山表參道選物", img: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=80", fb: "表參道・青山設計師服飾", title: "👗 表參道香氛與設計師服飾巡禮", desc: "造訪 2026/12/10 新開幕的 P.Seven 表參道概念店、Buly 1803、Issey Miyake、sacai 與 STUDIOUS TOKYO。", map: "https://www.google.com/maps/search/?api=1&query=Minami-Aoyama+Omotesando+Tokyo" },
-              { t: "15:00", tag: "精品午茶", img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80", fb: "HARBS / Pierre Hermé 午茶", title: "🍰 HARBS / Pierre Hermé 精品午茶", desc: "於 Pierre Hermé 青山沙龍品嚐 Ispahan 玫瑰甜點，或享用 HARBS 冬季草莓千層蛋糕。", map: "https://www.google.com/maps/search/?api=1&query=Pierre+Herme+Paris+Aoyama+Tokyo" },
-              { t: "17:30", tag: "2026 藍色光廊", img: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80", fb: "澀谷青之洞窟 2026・澀谷 Sky", title: "💙 傍晚澀谷青之洞窟 2026 與澀谷 Sky", desc: "先登 SHIBUYA SKY 俯瞰東京黃昏與夜景，再漫步 50 萬盞夢幻藍燈打造的表參道/澀谷青之洞窟光廊。", map: "https://www.google.com/maps/search/?api=1&query=Yoyogi+Park+Keyaki+Namiki+Tokyo" }
-            ]
-          },
-          {
-            id: "day7", short: "Day 7 (12/22)", title: "Day 7｜12/22 週二", hc: "築地場外市場・銀座旗艦店",
-            summary: "築地場外市場海鮮早餐 → 銀座 GINZA SIX 與 Dover Street Market 精品購物 → 資生堂 Parlour 午茶",
-            items: [
-              { t: "09:30", tag: "海鮮朝食", img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80", fb: "築地場外市場", title: "🍣 築地場外市場海鮮早餐", desc: "大啖新鮮海膽蓋飯、鮪魚握壽司、現煎玉子燒與現烤和牛串。", map: "https://www.google.com/maps/search/?api=1&query=Tsukiji+Outer+Market+Tokyo" },
-              { t: "11:30", tag: "銀座精品購物", img: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=80", fb: "GINZA SIX・Dover Street Market", title: "💎 銀座 GINZA SIX 與 Dover Street Market 精品購物", desc: "暢逛銀座最高質感商場、時尚概念殿堂及周邊頂級護膚香氛旗艦店。", map: "https://www.google.com/maps/search/?api=1&query=GINZA+SIX+Tokyo" },
-              { t: "15:00", tag: "銀座百年沙龍", img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80", fb: "資生堂 Parlour 銀座本店", title: "🍓 資生堂 Parlour 銀座本店午茶", desc: "於銀座 8 丁目百年典雅甜點沙龍品嚐冬季限定日本產地草莓聖代。", map: "https://www.google.com/maps/search/?api=1&query=Shiseido+Parlour+Salon+de+Cafe+Ginza" }
-            ]
-          },
-          {
-            id: "day8", short: "Day 8 (12/23)", title: "Day 8｜12/23 週三", hc: "濠師傅返程・麻布台 Hills",
-            summary: "歡送濠師傅提早返程(6人→5人) → 麻布台 Hills 逛街與 % ARABICA 咖啡 → 芝公園聖誕市集 2026",
-            items: [
-              { t: "10:00", tag: "人員變動 · 6人→5人", hi: true, img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80", fb: "歡送濠師傅提早返程", title: "✈️ 歡送濠師傅提早返程（6人 → 5人）", desc: "協助濠師傅整理行李前往機場搭機，祝一路順風平安返澳。", map: "https://www.google.com/maps/search/?api=1&query=Shinjuku+Station+Tokyo" },
-              { t: "12:00", tag: "奢華新地標", img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80", fb: "麻布台 Hills・% ARABICA", title: "🥐 麻布台 Hills 逛街與 % ARABICA 咖啡", desc: "入手限定 ÉCHIRÉ 艾許奶油鐵盒、鈴懸黑竹籠、Buly 1803 客製護唇膏，並於極簡純白 % ARABICA 享用咖啡。", map: "https://www.google.com/maps/search/?api=1&query=Azabudai+Hills+Tokyo" },
-              { t: "18:00", tag: "東京鐵塔聖誕市集", img: "https://images.unsplash.com/photo-1544273677-c433136021d4?auto=format&fit=crop&w=900&q=80", fb: "芝公園聖誕市集 2026", title: "🎄 芝公園聖誕市集 2026（都立芝公園 4 號地）", desc: "在橘紅東京鐵塔下逛歐風木屋市集，品嚐熱紅酒、德式香腸與節慶甜點。", map: "https://www.google.com/maps/search/?api=1&query=Shiba+Park+Onarimon+Station+Tokyo" }
-            ]
-          },
-          {
-            id: "day9", short: "Day 9 (12/24)", title: "Day 9｜12/24 週四", hc: "10:00準時退房・返程澳門",
-            summary: "10:00 前準時退房(車站寄放行李) → 東京車站一番街最後補貨 → 12:00 前往成田 T2 → 15:30 NX861 返回澳門 (20:05 抵達)",
-            items: [
-              { t: "09:45", tag: "10:00 準時退房", hi: true, img: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80", fb: "10:00 準時退房", title: "🧳 10:00 前準時退房（車站寄放行李）", desc: "檢查護照與隨身物品無遺漏後準時離開別墅，並將行李寄放於車站投幣儲物櫃。", tip: "⚠️ 重要房規：清潔團隊 10:00 準時到達，未經批准延遲退房將產生 ¥12,000/小時等待費並通報 Airbnb；別墅無現場行李寄存。", map: VILLA_MAP_URL },
-              { t: "10:45", tag: "最後手信補貨", img: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80", fb: "東京車站一番街・GRANSTA", title: "🎁 東京車站一番街 ＆ GRANSTA 最後補貨", desc: "採買虎屋東京車站限定「夜之梅」羊羹、Mr. CHEESECAKE 常溫禮盒及免稅伴手禮。", map: "https://www.google.com/maps/search/?api=1&query=Tokyo+Station+GRANSTA" },
-              { t: "12:00", tag: "前往成田 T2 · NX861", img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80", fb: "澳門航空 NX861 返澳", title: "✈️ 12:00 前往成田 T2 → 15:30 NX861 返回澳門（20:05 抵達）", desc: "5 人（Jack、Gigi、Bosco、Elsa、龍少）辦理行李託運後搭乘 NX861（A321neo）平安返抵澳門！", map: "https://www.google.com/maps/search/?api=1&query=Narita+International+Airport+Terminal+2" }
-            ]
+          function saveChecks(obj) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+            catch (e) {}
           }
-        ];
 
-        /* 箱根溫泉 10 選 */
-        var HAKONE = [
-          { name: "箱根小涌園 天悠 (Ten-yu)", area: "小涌谷", price: "約 ¥65,000–¥110,000 / 晚", hi: "全客房附設私人溫泉露天浴池，頂樓無邊際「浮雲之湯」飽覽箱根群峰。", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80", url: "https://www.ten-yu.com/", map: "https://www.google.com/maps/search/?api=1&query=Hakone+Kowakien+Ten-yu" },
-          { name: "強羅花壇 (Gora Kadan)", area: "強羅", price: "約 ¥120,000–¥250,000 / 晚", hi: "羅萊夏朵殿堂級溫泉名宿，舊皇室別邸改建，自家源泉掛流與極致四季懷石。", img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80", url: "https://www.gorakadan.com/", map: "https://www.google.com/maps/search/?api=1&query=Gora+Kadan+Hakone" },
-          { name: "箱根吟遊 (Hakone Ginyu)", area: "宮之下", price: "約 ¥85,000–¥150,000 / 晚", hi: "預約困難人氣名宿，全室面向早川溪谷，坐擁私人露天風呂與觀景露台。", img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80", url: "https://www.hakoneginyu.co.jp/", map: "https://www.google.com/maps/search/?api=1&query=Hakone+Ginyu" },
-          { name: "箱根蘆之湖 花織 (Hanaori)", area: "桃源台・蘆之湖畔", price: "約 ¥45,000–¥75,000 / 晚", hi: "標誌性水盤景觀露台與湖畔足湯，現代和風大浴場與質感自助懷石深受喜愛。", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80", url: "https://hanaori.jp/ashinoko/", map: "https://www.google.com/maps/search/?api=1&query=Hakone+Ashinoko+Hanaori" },
-          { name: "箱根湯本 富士屋酒店 (Fujiya Hotel)", area: "宮之下", price: "約 ¥55,000–¥105,000 / 晚", hi: "創立於 1878 年的經典歷史名門，優雅古蹟建築、庭園天然溫泉與懷舊料理。", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", url: "https://www.fujiyahotel.jp/", map: "https://www.google.com/maps/search/?api=1&query=Fujiya+Hotel+Miyanoshita+Hakone" },
-          { name: "箱根・翠松園 (Suishoen)", area: "小涌谷", price: "約 ¥110,000–¥190,000 / 晚", hi: "僅 23 間全套房皆備源泉掛流私人露天風呂，靜謐優雅且主廚懷石極具水準。", img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80", url: "https://www.hakonesuishoen.jp/", map: "https://www.google.com/maps/search/?api=1&query=Hakone+Suishoen" },
-          { name: "季の湯 雪月花 (Setsugetsuka)", area: "強羅站步行 1 分", price: "約 ¥45,000–¥80,000 / 晚", hi: "全室配備檜木露天風呂，另設 3 座免費貸切湯屋、泡湯飲品與宵夜免費拉麵。", img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80", url: "https://dormy-hotels.com/resort/hotels/setsugetsuka/", map: "https://www.google.com/maps/search/?api=1&query=Setsugetsuka+Hakone+Gora" },
-          { name: "箱根水明莊 (Suimeisou)", area: "箱根湯本步行 2 分", price: "約 ¥40,000–¥68,000 / 晚", hi: "緊鄰早川清溪的老字號和風名宿，頂樓展望露天風呂視野開闊、自駕停車便利。", img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80", url: "https://www.suimeisou.com/", map: "https://www.google.com/maps/search/?api=1&query=Hakone+Suimeisou" },
-          { name: "箱根強羅 佳ら久 (Gora Karaku)", area: "強羅", price: "約 ¥95,000–¥165,000 / 晚", hi: "現代奢華溫泉宿，全室附設露天溫泉露台，並設雙景觀大浴場與專屬免費酒廊。", img: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80", url: "https://www.gora-karaku.jp/", map: "https://www.google.com/maps/search/?api=1&query=Gora+Karaku+Hakone" },
-          { name: "箱根湯本 天成園 (Tenseien)", area: "箱根湯本", price: "約 ¥38,000–¥65,000 / 晚", hi: "招牌 17 公尺「天空大露天風呂」與玉簾瀑布庭園，設施完善極適合 6 人同行。", img: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80", url: "https://www.tenseien.co.jp/", map: "https://www.google.com/maps/search/?api=1&query=Tenseien+Hakone+Yumoto" }
-        ];
-
-        /* 美食名單 29 間 */
-        var DINING_CATS = [
-          { id: "all", label: "全部 (29)" },
-          { id: "must", label: "★ 必食首選 (1)" },
-          { id: "yakitori", label: "燒鳥 (5)" },
-          { id: "tempura", label: "天婦羅 (3)" },
-          { id: "sushi", label: "壽司 (7)" },
-          { id: "unagi", label: "鰻魚飯 (2)" },
-          { id: "kappo", label: "豚排·割烹 (3)" },
-          { id: "cafe", label: "精品甜點·Cafe (8)" }
-        ];
-
-        var DINING = [
-          { cat: "must", badge: "★ 全員必食首選 #1 · 創作烏冬", name: "Tsurutontan（つるとんたん 六本木店/新宿店）", area: "六本木・新宿", img: "https://images.unsplash.com/photo-1618841557871-b4664fbf0cb3?auto=format&fit=crop&w=900&q=80", desc: "東京人氣第一創作烏冬名店！必點招牌巨碗明太子奶油烏冬與各式季節前菜，空間時尚大氣極適合 6 人聚餐。", note: "官網 / TableCheck 線上預約", book: "https://www.tsurutontan.co.jp/shop/roppongi-udon/", map: "https://www.google.com/maps/search/?api=1&query=Tsurutontan+Roppongi+Tokyo" },
-          { cat: "yakitori", badge: "燒鳥", name: "Toriyoshi（鳥よし）", area: "中目黑・銀座", desc: "東京炭火燒鳥指標名門，備長炭火候精準，伊達雞稀有部位肉汁飽滿。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1317/A131701/13003190/", map: "https://www.google.com/maps/search/?api=1&query=Toriyoshi+Nakameguro+Tokyo" },
-          { cat: "yakitori", badge: "燒鳥 · 米其林一星", name: "Torishiki（鳥しき）", area: "目黑", desc: "日本燒鳥最高殿堂，近火強炭鎖住頂級鮮味，東京最具傳奇色彩的預約名店。", note: "OMAKASE 線上預約", book: "https://omakase.in/en/r/ic892510", map: "https://www.google.com/maps/search/?api=1&query=Torishiki+Meguro+Tokyo" },
-          { cat: "yakitori", badge: "燒鳥 · 鳥しき名門", name: "Omiro（おみ乃）", area: "押上", desc: "承襲鳥しき血統的實力名店，鄰近晴空塔，炭火串燒與壓軸親子丼極受推崇。", note: "OMAKASE 線上預約", book: "https://omakase.in/en/r/om331284", map: "https://www.google.com/maps/search/?api=1&query=Omino+Oshiage+Tokyo" },
-          { cat: "yakitori", badge: "燒鳥", name: "Torisawa（鳥さわ）", area: "龜戶・西麻布", desc: "出身鳥しき體系的人氣名店，火候俐落明快，收尾雞白湯拉麵令人驚豔。", note: "Tabelog ／ OMAKASE", book: "https://tabelog.com/tokyo/A1312/A131202/13135584/", map: "https://www.google.com/maps/search/?api=1&query=Torisawa+Kameido+Tokyo" },
-          { cat: "yakitori", badge: "燒鳥", name: "Nagami（永見）", area: "東京", desc: "低調高水準炭火燒鳥名店，講究稀有部位處理與精準鹽味火候。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/rstLst/yakitori/", map: "https://www.google.com/maps/search/?api=1&query=Yakitori+Nagami+Tokyo" },
-          { cat: "tempura", badge: "天婦羅 · 傳奇名店", name: "新留（Niitome）", area: "南青山", desc: "進駐南青山的殿堂級天婦羅「天風良 にい留」，極致薄脆麵衣鎖住頂級海味。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1307/A130702/13290785/", map: "https://www.google.com/maps/search/?api=1&query=Tempura+Niitome+Minami+Aoyama+Tokyo" },
-          { cat: "tempura", badge: "天婦羅 · 米其林一星", name: "元吉（天ぷら 元吉）", area: "南青山", desc: "科學溫控結合職人技法，招牌海膽紫蘇與香甜慢炸地瓜堪稱一絕。", note: "OMAKASE 線上預約", book: "https://omakase.in/en/r/my482910", map: "https://www.google.com/maps/search/?api=1&query=Tempura+Motoyoshi+Minami+Aoyama+Tokyo" },
-          { cat: "tempura", badge: "天婦羅 · 殿堂名門", name: "美川是山居（みかわ 是山居）", area: "門前仲町", desc: "天婦羅之神早乙女哲哉坐鎮，招牌星鰻、車蝦與紫蘇海膽展現江戶前巔峰。", note: "Tabelog ／ Pocket Concierge", book: "https://tabelog.com/tokyo/A1313/A131303/13090866/", map: "https://www.google.com/maps/search/?api=1&query=Mikawa+Zezankyo+Tokyo" },
-          { cat: "sushi", badge: "壽司 · Tabelog 榜首", name: "日本橋蛎殻町 すぎた", area: "日本橋", desc: "長年穩居日本 Tabelog 綜合排名第一的江戶前壽司聖地，赤醋飯與熟成魚料無懈可擊。", note: "OMAKASE 線上預約", book: "https://omakase.in/en/r/sg192837", map: "https://www.google.com/maps/search/?api=1&query=Nihonbashi+Kakigaracho+Sugita+Tokyo" },
-          { cat: "sushi", badge: "壽司 · 米其林二星", name: "すきやばし次郎 六本木店", area: "六本木 Hills", desc: "小野二郎次子小野隆士主理，位於六本木 Hills，氣氛從容且傳承正統江戶前手藝。", note: "Tabelog ／ 電話預約", book: "https://tabelog.com/tokyo/A1307/A130701/13004269/", map: "https://www.google.com/maps/search/?api=1&query=Sukiyabashi+Jiro+Roppongi+Hills" },
-          { cat: "sushi", badge: "壽司 · 銀座名店", name: "鮨一幸", area: "銀座", desc: "札幌傳奇名廚工藤順也進駐銀座之頂級板前，每道酒肴與握壽司皆如藝術品。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1301/A130101/13294418/", map: "https://www.google.com/maps/search/?api=1&query=Sushi+Ikko+Ginza+Tokyo" },
-          { cat: "sushi", badge: "壽司 · 預約困難店", name: "東麻布 天本", area: "東麻布", desc: "天本正通大將主理的頂級江戶前壽司，選魚嚴苛、溫度與酸度精準無瑕。", note: "OMAKASE 線上預約", book: "https://omakase.in/en/r/am102938", map: "https://www.google.com/maps/search/?api=1&query=Higashiazabu+Amamoto+Tokyo" },
-          { cat: "sushi", badge: "壽司 · 世界級聖殿", name: "寿司匠 齋藤（鮨 さいとう）", area: "六本木一丁目", desc: "齊藤孝司大將打造的傳奇壽司聖殿，入口即化的熟成鮪魚與溫潤醋飯舉世聞名。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1307/A130701/13015251/", map: "https://www.google.com/maps/search/?api=1&query=Sushi+Saito+Roppongi+Tokyo" },
-          { cat: "sushi", badge: "壽司 · 四谷名門", name: "すし匠", area: "四谷", desc: "開創「酒肴與握壽司交錯上桌」風格的四谷名門，數十品熟成壽司節奏精彩絕倫。", note: "Tabelog ／ 電話預約", book: "https://tabelog.com/tokyo/A1309/A130902/13000852/", map: "https://www.google.com/maps/search/?api=1&query=Sushi+Sho+Yotsuya+Tokyo" },
-          { cat: "sushi", badge: "壽司 · 中目黑人氣", name: "鮨尚充", area: "中目黑", desc: "以豪邁頂級海膽山與華麗季節酒肴聞名的中目黑名店，板前氛圍摩登歡快。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1317/A131701/13125166/", map: "https://www.google.com/maps/search/?api=1&query=Sushi+Takamitsu+Nakameguro+Tokyo" },
-          { cat: "unagi", badge: "鰻魚飯 · 百名店", name: "Watabe（うなぎ わたべ）", area: "本鄉三丁目", desc: "關東風炭烤鰻魚名店，外皮焦香微酥、魚肉細嫩化口，秘製醬汁優雅不膩。", note: "Tabelog ／ 電話預約", book: "https://tabelog.com/tokyo/A1310/A131004/13114578/", map: "https://www.google.com/maps/search/?api=1&query=Unagi+Watabe+Hongo+Tokyo" },
-          { cat: "unagi", badge: "鰻魚飯 · 兩百年老舖", name: "野田岩 麻布飯倉本店", area: "東麻布", desc: "創業逾兩百年的江戶傳奇鰻魚名門，招牌白燒（志ら焼）佐現磨山葵為必點一絕。", note: "Tabelog ／ 電話預約", book: "https://tabelog.com/tokyo/A1314/A131401/13002789/", map: "https://www.google.com/maps/search/?api=1&query=Nodaiwa+Azabu+Iikura+Tokyo" },
-          { cat: "kappo", badge: "頂級豚排", name: "東京豚排 gabuu", area: "東京", desc: "嚴選銘柄豬低溫慢炸，金黃麵衣酥香輕盈、肉質粉嫩多汁，佐岩鹽盡顯甘甜脂香。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/rstLst/tonkatsu/", map: "https://www.google.com/maps/search/?api=1&query=Tokyo+Tonkatsu+gabuu" },
-          { cat: "kappo", badge: "割烹懷石 · 米其林三星", name: "晴山（割烹懷石）", area: "三田", desc: "米其林三星日本料理，冬季松葉蟹與極致出汁展現四季旬味，設有精緻包廂。", note: "Pocket Concierge ／ Tabelog", book: "https://tabelog.com/tokyo/A1314/A131402/13127149/", map: "https://www.google.com/maps/search/?api=1&query=Nihonryori+Seizan+Mita+Tokyo" },
-          { cat: "kappo", badge: "割烹 · 米其林一星", name: "山崎（割烹）", area: "西麻布", desc: "鄰近六本木的實力派割烹，炭火海味料理與壓軸季節土鍋飯廣受饕客推崇。", note: "OMAKASE 線上預約", book: "https://omakase.in/en/r/ym548291", map: "https://www.google.com/maps/search/?api=1&query=Nihon+Ryori+Yamazaki+Nishiazabu+Tokyo" },
-          { cat: "cafe", badge: "精品甜點 · 水果千層", name: "HARBS 六本木 Hills 店", area: "六本木 Hills", desc: "人氣手工鮮奶油水果千層蛋糕，必點綜合水果千層與 12 月冬季限定草莓蛋糕。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1307/A130701/13019803/", map: "https://www.google.com/maps/search/?api=1&query=HARBS+Roppongi+Hills+Tokyo" },
-          { cat: "cafe", badge: "法式頂級甜點沙龍", name: "Pierre Hermé Paris 青山旗艦店", area: "青山・表參道", desc: "二樓沙龍可優雅品嚐招牌 Ispahan 玫瑰覆盆子荔枝甜點與精緻法式馬卡龍。", note: "Tabelog ／ 沙龍預約", book: "https://tabelog.com/tokyo/A1306/A130602/13014316/", map: "https://www.google.com/maps/search/?api=1&query=Pierre+Herme+Paris+Aoyama+Tokyo" },
-          { cat: "cafe", badge: "百年義式皇家咖啡", name: "Bicerin GINZA SIX 店", area: "銀座", desc: "創業於 1763 年的義大利都靈傳奇咖啡廳，三層巧克力義式皇家咖啡配點心極具格調。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1301/A130101/13245697/", map: "https://www.google.com/maps/search/?api=1&query=Bicerin+GINZA+SIX+Tokyo" },
-          { cat: "cafe", badge: "頂級咖啡 Omakase", name: "Koffee Mameya -Kakeru-", area: "清澄白河", desc: "東京最具話題的精品咖啡 Omakase 體驗，於極簡吧台細品手沖、冷萃與咖啡調酒。", note: "TableCheck 完全預約制", book: "https://www.tablecheck.com/en/shops/koffee-mameya-kakeru/reserve", map: "https://www.google.com/maps/search/?api=1&query=Koffee+Mameya+Kakeru+Tokyo" },
-          { cat: "cafe", badge: "極簡玻璃屋咖啡", name: "Blue Bottle Coffee 青山店", area: "南青山", desc: "隱身南青山綠意二樓的陽光玻璃屋，單品手沖與現烤鬆餅水準極高、氛圍優雅。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1306/A130602/13179396/", map: "https://www.google.com/maps/search/?api=1&query=Blue+Bottle+Coffee+Aoyama+Tokyo" },
-          { cat: "cafe", badge: "法式星級甜點", name: "L'Atelier de Joël Robuchon 精品甜點", area: "六本木 Hills", desc: "星級名廚旗下法式餐廳與精品甜點烘焙坊，紅黑質感美學與季節水果塔極為出色。", note: "Tabelog 預約", book: "https://tabelog.com/tokyo/A1307/A130701/13004261/", map: "https://www.google.com/maps/search/?api=1&query=L+Atelier+de+Joel+Robuchon+Roppongi+Hills" },
-          { cat: "cafe", badge: "極簡打卡咖啡", name: "% ARABICA 麻布台 Hills 店", area: "麻布台 Hills", desc: "京都人氣極簡純白咖啡名店進駐麻布台 Hills，幾何空間極具設計感，必點京都拿鐵。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1307/A130704/13291367/", map: "https://www.google.com/maps/search/?api=1&query=ARABICA+Tokyo+Azabudai+Hills" },
-          { cat: "cafe", badge: "百年經典草莓聖代", name: "資生堂 Parlour 銀座本店 Salon de Café", area: "銀座 8 丁目", desc: "銀座百年典雅甜點沙龍，12 月冬季限定日本產地草莓聖代儀式感滿分。", note: "Tabelog 查詢", book: "https://tabelog.com/tokyo/A1301/A130103/13004938/", map: "https://www.google.com/maps/search/?api=1&query=Shiseido+Parlour+Salon+de+Cafe+Ginza" }
-        ];
-
-        /* 2026 冬日限定聖誕活動（6 選，完整對應海報資訊） */
-        var CHRISTMAS = [
-          { img: "https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?auto=format&fit=crop&w=900&q=80", fb: "台場彩虹煙火 2026", date: "12/5、12/12、12/19 音樂煙火特別場、12/26｜19:00–19:05", fee: "免費觀賞", name: "🎆 台場彩虹煙火 2026", hi: "冬日夜空於彩虹大橋上空綻放璀璨煙火，12/19 為音樂煙火特別場。", place: "台場海濱公園、AQUA CiTY、DECKS", trans: "百合海鷗線「台場站／台場海濱公園站」、臨海線「東京電訊站」", map: "https://www.google.com/maps/search/?api=1&query=Odaiba+Marine+Park+Tokyo" },
-          { img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80", fb: "TokyoBay Light Wish 2026", date: "12/10–12/31｜17:00–22:00（12/18 中央廣場 19:00 全區開放）", fee: "免費入場（餐飲另計）", name: "🌟 TokyoBay Light Wish 2026 東京灣燈光節", hi: "約 40 公尺高燈光樹、互動光影、冬季市集與星空電影院。", place: "臨海副都心・象徵步道公園", trans: "百合海鷗線「台場站」步行 6 分鐘 ／ 臨海線「東京電訊站」步行 10 分鐘", map: "https://www.google.com/maps/search/?api=1&query=Symbol+Promenade+Park+Odaiba+Tokyo" },
-          { img: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80", fb: "六本木櫸樹坂燈飾 2026", date: "11/5–12/25｜17:00–22:00", fee: "免費觀賞", name: "✨ 六本木櫸樹坂燈飾 2026 Keyakizaka Illumination", hi: "約 400 公尺白藍夢幻燈廊與東京鐵塔同框，東京聖誕最具代表性夜景。", place: "六本木櫸樹坂通・六本木之丘周邊", trans: "日比谷線「六本木站」1C 出口 ／ 都營大江戶線 3 號出口", map: "https://www.google.com/maps/search/?api=1&query=Roppongi+Keyakizaka+Dori+Tokyo" },
-          { img: "https://images.unsplash.com/photo-1544273677-c433136021d4?auto=format&fit=crop&w=900&q=80", fb: "芝公園聖誕市集 2026", date: "12/4–12/25｜11:00–22:00", fee: "平日 ¥1,000 / 週末 ¥1,500 / 12.24-25 ¥2,000", name: "🎄 芝公園聖誕市集 2026", hi: "東京鐵塔夜景下逛歐風木屋市集，盡享熱紅酒、德式香腸與聖誕甜點。", place: "都立芝公園 4 號地（御成門站前廣場）", trans: "都營三田線「御成門站」A6 出口步行 1 分鐘", map: "https://www.google.com/maps/search/?api=1&query=Shiba+Park+Onarimon+Station+Tokyo" },
-          { img: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80", fb: "澀谷青之洞窟 2026", date: "12/11–12/27｜17:00–22:00", fee: "免費觀賞", name: "💙 澀谷青之洞窟 2026 (青の洞窟 SHIBUYA)", hi: "約 50 萬盞藍燈打造夢幻藍色光廊，搭配 THE BLUE TREE 數位聖誕樹。", place: "澀谷公園通至代代木公園櫸樹步道", trans: "JR 原宿站 ／ 明治神宮前站步行約 10 分鐘，或從澀谷站沿公園通步行", map: "https://www.google.com/maps/search/?api=1&query=Yoyogi+Park+Keyaki+Namiki+Tokyo" },
-          { img: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80", fb: "世田谷跳蚤市集", date: "2026/12/15–12/16｜09:00–20:00", fee: "免費入場（抵達首日最後一天）", name: "🏮 世田谷跳蚤市集 世田谷ボロ市", hi: "400 多年歷史傳統市集，挖寶古董器皿、復古和服與人氣小吃「代官餅」。", place: "世田谷ボロ市通り及周邊", trans: "東急世田谷線「世田谷站」或「上町站」下車", map: "https://www.google.com/maps/search/?api=1&query=Setagaya+Boroichi+Street+Tokyo" }
-        ];
-
-        /* 質感手信 9 選（精品包裝色塊卡＋專屬極簡線條 SVG） */
-        var SVGS = {
-          tin: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>',
-          monaka: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><rect x="5" y="4" width="14" height="16" rx="7"/><path d="M5 12h14"/><path d="M12 4v16"/></svg>',
-          basket: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M4 10h16l-2 9H6l-2-9z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
-          perfume: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><rect x="7" y="8" width="10" height="13" rx="2"/><path d="M10 8V5h4v3"/><path d="M9 3h6"/></svg>',
-          hinoki: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z"/><path d="M12 17v4"/></svg>',
-          glass: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M5 4h14l-1.5 15a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8L5 4z"/><path d="M8 19l4-6 4 6"/></svg>',
-          tea: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M8 6V4h8v2"/><circle cx="12" cy="13" r="2.2"/></svg>',
-          cake: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><rect x="3" y="9" width="18" height="10" rx="2"/><path d="M3 13h18"/><path d="M8 9l4-4 4 4"/></svg>',
-          yokan: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M4 15l8-6 8 6-8 5-8-5z"/><path d="M4 11l8-6 8 6"/></svg>'
-        };
-
-        var SOUVENIRS = [
-          { theme: "pkg-indigo", svg: "tin", en: "ÉCHIRÉ", sub: "AZABUDAI HILLS LIMITED", name: "ÉCHIRÉ 麻布台限定艾許奶油鐵盒", where: "麻布台 Hills", desc: "法國頂級 AOP 艾許發酵奶油烘焙，限定藍白鐵盒酥香濃郁、稀缺感極高。", imgQ: "https://www.google.com/search?tbm=isch&q=ECHIRE+Azabudai+Hills+cookie+tin", map: "https://www.google.com/maps/search/?api=1&query=Echire+L+Atelier+du+Beurre+Azabudai+Hills" },
-          { theme: "pkg-lacquer", svg: "monaka", en: "KUYA MONAKA", sub: "GINZA · 須提前電話預訂", name: "銀座空也最中", where: "銀座 6 丁目並木通", desc: "創業逾百年的銀座名門手作最中，炭焙焦香外殼包裹溫潤紅豆餡，須提前電話預訂。", imgQ: "https://www.google.com/search?tbm=isch&q=%E9%8A%80%E5%BA%A7+%E7%A9%BA%E4%B9%9F%E6%9C%80%E4%B8%AD", map: "https://www.google.com/maps/search/?api=1&query=Kuya+Monaka+Ginza+Tokyo" },
-          { theme: "pkg-obsidian", svg: "basket", en: "SUZUKAKE", sub: "SHINJUKU ISETAN B1", name: "博多鈴懸 黑竹籠和菓子", where: "伊勢丹新宿 B1 ／ 麻布台 Hills", desc: "東京品味圈人氣名舖，典雅黑竹籠盛裝冬季草莓大福與鈴乃最中，送禮大方脫俗。", imgQ: "https://www.google.com/search?tbm=isch&q=%E9%88%B4%E6%87%B8+%E9%BB%92%E7%AB%B9%E7%B1%A0", map: "https://www.google.com/maps/search/?api=1&query=Suzukake+Isetan+Shinjuku" },
-          { theme: "pkg-obsidian", svg: "perfume", en: "LE LABO", sub: "CITY EXCLUSIVE · TOKYO", name: "Le Labo 東京限定 GAIAC 10", where: "代官山本店 ／ 青山旗艦店", desc: "僅於東京常年販售的傳奇木質麝香淡香精，可現場客製化印製專屬英文姓名與日期。", imgQ: "https://www.google.com/search?tbm=isch&q=Le+Labo+Gaiac+10+Tokyo", map: "https://www.google.com/maps/search/?api=1&query=Le+Labo+Daikanyama+Tokyo" },
-          { theme: "pkg-hinoki", svg: "hinoki", en: "KITOWA", sub: "HINOKI · 檜木香氛美學", name: "KITOWA 檜木香氛沐浴露/線香", where: "伊勢丹新宿店 ／ 銀座", desc: "450 年製香世家打造的現代奢華香氛，以天然檜木調和清冷木質禪意，沐浴露與線香皆為逸品。", imgQ: "https://www.google.com/search?tbm=isch&q=KITOWA+HINOKI+bath+essence+incense", map: "https://www.google.com/maps/search/?api=1&query=KITOWA+Isetan+Shinjuku" },
-          { theme: "pkg-indigo", svg: "glass", en: "TAJIMA GLASS", sub: "EDO KIRIKO · 江戶切子工藝", name: "田島硝子 江戶切子富士山威士忌杯", where: "銀座 ／ 東京車站", desc: "職人手工吹製切雕，注入威士忌或茶飲時杯底富士山即折射琥珀光澤，附桐木盒收藏。", imgQ: "https://www.google.com/search?tbm=isch&q=%E7%94%B0%E5%B3%B6%E7%A1%9D%E5%AD%90+%E6%B1%9F%E6%88%B8%E5%88%87%E5%AD%90+%E5%AF%8C%E5%A3%AB%E5%B1%B1", map: "https://www.google.com/maps/search/?api=1&query=Tokyu+Plaza+Ginza+Tokyo" },
-          { theme: "pkg-hinoki", svg: "tea", en: "SAKURAI TEA", sub: "MINAMI-AOYAMA SPIRAL 5F", name: "櫻井焙茶研究所 烘焙茶禮盒", where: "南青山 Spiral 大樓 5F", desc: "極具設計美學的現代日本茶室，依烘焙度慢焙的極品焙茶與調飲茶罐，極簡包裝極富質感。", imgQ: "https://www.google.com/search?tbm=isch&q=%E6%AB%BB%E4%BA%95%E7%84%99%E8%8C%B6%E7%A0%94%E7%A9%B6%E6%89%80+%E7%A6%AE%E7%9B%92", map: "https://www.google.com/maps/search/?api=1&query=Sakurai+Japanese+Tea+Experience+Minami+Aoyama" },
-          { theme: "pkg-brick", svg: "cake", en: "Mr. CHEESECAKE", sub: "GINZA SIX / TOKYO STATION", name: "Mr. CHEESECAKE 常溫紅磚禮盒", where: "GINZA SIX ／ 東京車站 GRANSTA", desc: "名廚田村浩二打造的話題頂級起司甜點，實體店限定常溫紅磚禮盒方便攜帶回澳送禮。", imgQ: "https://www.google.com/search?tbm=isch&q=Mr.+CHEESECAKE+TOKYO+STATION+gift", map: "https://www.google.com/maps/search/?api=1&query=Mr.+CHEESECAKE+GINZA+SIX" },
-          { theme: "pkg-gold", svg: "yokan", en: "TORAYA", sub: "TOKYO STATION LIMITED", name: "虎屋 東京車站限定夜之梅羊羹", where: "東京車站丸之內南口", desc: "五百年皇室御用和菓子老舖，以東京車站紅磚建築手繪外盒盛裝招牌小倉羊羹。", imgQ: "https://www.google.com/search?tbm=isch&q=%E8%99%8E%E5%B1%8B+%E6%9D%B1%E4%BA%AC%E8%BB%8A%E7%AB%99%E9%99%90%E5%AE%9A+%E5%A4%9C%E4%B9%8B%E6%A2%85", map: "https://www.google.com/maps/search/?api=1&query=Toraya+Tokyo+Station" }
-        ];
-
-        /* 保養·服飾·購物 */
-        var SKINCARE = [
-          { tag: "2026/11/25 伊勢丹新宿 1F 新開幕", name: "THE GINZA", where: "伊勢丹新宿 1F ／ 銀座旗艦店", desc: "資生堂集團最高端極簡護膚線，清雅菩提樹花香男女皆宜，能量化妝水與粉精萃修護力卓越。", imgQ: "https://www.google.com/search?tbm=isch&q=THE+GINZA+skincare", map: "https://www.google.com/maps/search/?api=1&query=THE+GINZA+Isetan+Shinjuku" },
-          { tag: "再生醫學頂級抗老", name: "episteme 幹細胞精華＆抗糖飲", where: "伊勢丹新宿 ／ 銀座三越", desc: "樂敦製藥最高階抗老支線，STEM SCIENCE 幹細胞精華與口服抗糖飲口碑極高。", imgQ: "https://www.google.com/search?tbm=isch&q=episteme+STEM+SCIENCE", map: "https://www.google.com/maps/search/?api=1&query=episteme+Isetan+Shinjuku" },
-          { tag: "極致修護精華", name: "SHISEIDO MEN 男士小紅瓶", where: "伊勢丹新宿 MEN'S 館 ／ GINZA SIX", desc: "清爽瞬吸零黏膩感，高效舒緩熬夜、飛行乾燥與疲態，打造俐落健康肌底。", imgQ: "https://www.google.com/search?tbm=isch&q=SHISEIDO+MEN+Ultimune", map: "https://www.google.com/maps/search/?api=1&query=Isetan+Shinjuku+Mens+Building" },
-          { tag: "日本機能抗老大獎", name: "Obagi X 黑金面霜＆C25 Neo", where: "@cosme TOKYO ／ 百貨與藥妝旗艦店", desc: "黑金輪廓面霜緊緻拉提極有感，搭配高濃度 C25 Neo 維他命 C 精華提亮細緻。", imgQ: "https://www.google.com/search?tbm=isch&q=Obagi+X+cream+C25+Neo", map: "https://www.google.com/maps/search/?api=1&query=cosme+TOKYO+Harajuku" },
-          { tag: "抗糖化護膚殿堂", name: "POLA B.A", where: "POLA THE BEAUTY 銀座 ／ 伊勢丹新宿", desc: "日本抗糖化頂級護膚代表，B.A 極光精華、眼霜與水乳深層修護極具口碑。", imgQ: "https://www.google.com/search?tbm=isch&q=POLA+BA+Grandluxe", map: "https://www.google.com/maps/search/?api=1&query=POLA+THE+BEAUTY+Ginza" },
-          { tag: "高純度機能保健", name: "日本高純度 NMN", where: "銀座三越 ／ 伊勢丹新宿保健專櫃", desc: "日本國產高純度製程品質穩定，有助維持日常精力專注與深層睡眠。", imgQ: "https://www.google.com/search?tbm=isch&q=Japan+NMN+supplement", map: "https://www.google.com/maps/search/?api=1&query=Ginza+Mitsukoshi+Tokyo" },
-          { tag: "日本必備機能藥品", name: "Hepalyse EX 應酬護肝＆樂敦紅鑽眼藥水＆LOXONIN EX", where: "松本清 ／ 唐吉訶德各大藥局", desc: "聚餐護肝 Hepalyse EX、頂級抗疲勞樂敦紅鑽 V 眼藥水與強效舒緩 LOXONIN EX 貼布。", imgQ: "https://www.google.com/search?tbm=isch&q=%E3%83%98%E3%83%91%E3%83%AA%E3%83%BC%E3%82%BCEX+LOXONIN+EX", map: "https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Ginza+Flagship" },
-          { tag: "2026/12/10 表參道概念店開幕", name: "P.Seven 台灣茶香水", where: "表參道概念店 ／ 誠品生活日本橋", desc: "2026 年 12 月 10 日表參道全新開幕！以金萱茶與檜木調和清雅茶韻，香氛圈極具人氣。", imgQ: "https://www.google.com/search?tbm=isch&q=P.Seven+Tea+Perfume+Omotesando", map: "https://www.google.com/maps/search/?api=1&query=Omotesando+Tokyo" },
-          { tag: "免費客製化燙金", name: "Buly 1803 客製燙金護唇膏", where: "代官山 ／ 青山骨董通 ／ 麻布台 Hills", desc: "法國百年復古香氛藥房，現場選購護唇膏或醋酸梳可享免費客製英文燙金刻字。", imgQ: "https://www.google.com/search?tbm=isch&q=Buly+1803+lip+balm+Tokyo", map: "https://www.google.com/maps/search/?api=1&query=Officine+Universelle+Buly+Daikanyama" }
-        ];
-
-        var FASHION = [
-          { name: "Issey Miyake 青山旗艦店", area: "南青山", desc: "南青山旗艦聚落，建築美學出眾，BAO BAO 幾何包與 PLEATS PLEASE 經典皺褶款式最齊全。", map: "https://www.google.com/maps/search/?api=1&query=ISSEY+MIYAKE+AOYAMA+Tokyo" },
-          { name: "COMME des GARÇONS 青山旗艦店", area: "南青山", desc: "川久保玲前衛時裝聖地，玻璃帷幕空間完整陳列 CDG 主線、PLAY 與限量聯名。", map: "https://www.google.com/maps/search/?api=1&query=COMME+des+GARCONS+Aoyama+Tokyo" },
-          { name: "Dover Street Market Ginza", area: "銀座 6 丁目", desc: "銀座時尚與藝術概念殿堂，7 層空間網羅國際一線大牌限定聯名與頂樓 Rose Bakery。", map: "https://www.google.com/maps/search/?api=1&query=Dover+Street+Market+Ginza" },
-          { name: "UNITED ARROWS & SONS 原宿本店", area: "原宿", desc: "東京指標高端選物店，融合正裝剪裁與街頭工藝，限量聯名鞋履與服飾豐富。", map: "https://www.google.com/maps/search/?api=1&query=UNITED+ARROWS+AND+SONS+Harajuku" },
-          { name: "BEAMS JAPAN 新宿", area: "新宿三丁目", desc: "日本潮流選物總本山，完整匯集日系人氣服飾、生活器物與日本地方職人限定選品。", map: "https://www.google.com/maps/search/?api=1&query=BEAMS+JAPAN+Shinjuku" },
-          { name: "STUDIOUS TOKYO 表參道", area: "表參道", desc: "精選超過 50 個日本本土新銳與人氣設計師品牌，剪裁俐落極具東京都會時髦感。", map: "https://www.google.com/maps/search/?api=1&query=STUDIOUS+TOKYO+Omotesando" },
-          { name: "Human Made Offline Store", area: "中目黑・原宿", desc: "NIGO 主理的美式復古街頭話題品牌，標誌性愛心與動物圖騰服飾與小物人氣極高。", map: "https://www.google.com/maps/search/?api=1&query=HUMAN+MADE+OFFLINE+STORE+Tokyo" },
-          { name: "sacai 青山旗艦店", area: "南青山", desc: "阿部千登勢主理之國際級日本設計師品牌，異材質解構大衣與冬季針織堪稱必收經典。", map: "https://www.google.com/maps/search/?api=1&query=sacai+Aoyama+Tokyo" }
-        ];
-
-        var MALLS = [
-          { cat: "mall", type: "大型商場·百貨", name: "GINZA SIX", area: "銀座 6 丁目", hrs: "10:30–20:30", desc: "銀座指標精品商場，匯集國際名牌、蔦屋書店、Bicerin 與頂樓空中花園。", map: "https://www.google.com/maps/search/?api=1&query=GINZA+SIX+Tokyo" },
-          { cat: "mall", type: "大型商場·百貨", name: "伊勢丹新宿", area: "新宿三丁目", hrs: "10:00–20:00", desc: "東京時尚與奢華保養總本山，THE GINZA 新櫃、episteme、KITOWA 與鈴懸一站買齊。", map: "https://www.google.com/maps/search/?api=1&query=Isetan+Shinjuku+Tokyo" },
-          { cat: "mall", type: "大型商場·百貨", name: "澀谷 SCRAMBLE SQUARE", area: "澀谷站直結", hrs: "10:00–21:00", desc: "頂樓坐擁 SHIBUYA SKY，館內精品、日系服飾與 B2 美食手信極為齊全。", map: "https://www.google.com/maps/search/?api=1&query=Shibuya+Scramble+Square" },
-          { cat: "mall", type: "大型商場·百貨", name: "六本木 Hills", area: "六本木", hrs: "11:00–20:00", desc: "結合精品購物、HARBS、森美術館展望台與 400 公尺櫸樹坂聖誕燈海。", map: "https://www.google.com/maps/search/?api=1&query=Roppongi+Hills+Tokyo" },
-          { cat: "mall", type: "大型商場·百貨", name: "麻布台 Hills", area: "神谷町・六本木一丁目", hrs: "11:00–20:00", desc: "東京最新奢華綠意聚落，ÉCHIRÉ 艾許奶油、% ARABICA、鈴懸與 Buly 1803 必逛。", map: "https://www.google.com/maps/search/?api=1&query=Azabudai+Hills+Tokyo" },
-          { cat: "mall", type: "大型商場·百貨", name: "東京中城日比谷", area: "日比谷・銀座周邊", hrs: "11:00–20:00", desc: "日比谷優雅質感商場，匯集選物店、精緻餐飲與冬日燈飾廣場。", map: "https://www.google.com/maps/search/?api=1&query=Tokyo+Midtown+Hibiya" },
-          { cat: "mall", type: "大型商場·百貨", name: "東京晴空街道", area: "押上・晴空塔", hrs: "10:00–21:00", desc: "超過 300 間職人雜貨、和風禮品與美食餐廳，緊鄰晴空塔展望台。", map: "https://www.google.com/maps/search/?api=1&query=Tokyo+Solamachi" },
-          { cat: "mall", type: "大型商場·百貨", name: "御殿場 Outlets", area: "靜岡御殿場", hrs: "10:00–19:00", desc: "日本最大富士山景 Outlets，匯集逾 290 間國際精品與潮流品牌。", map: "https://www.google.com/maps/search/?api=1&query=Gotemba+Premium+Outlets" },
-          { cat: "donki", type: "唐吉訶德 Donki", name: "MEGA 唐吉訶德澀谷本店", area: "澀谷", hrs: "24 小時營業", desc: "東京市區規模最大、貨品最齊全的 MEGA 旗艦店，免稅櫃檯效率高。", map: "https://www.google.com/maps/search/?api=1&query=MEGA+Don+Quijote+Shibuya" },
-          { cat: "donki", type: "唐吉訶德 Donki", name: "新宿歌舞伎町", area: "新宿", hrs: "24 小時營業", desc: "新宿核心位置唐吉訶德，宵夜逛街補貨零食、伴手禮與日用品最方便。", map: "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Shinjuku+Kabukicho" },
-          { cat: "donki", type: "唐吉訶德 Donki", name: "銀座本館", area: "銀座 8 丁目", hrs: "24 小時營業", desc: "唐吉訶德銀座本館，走道較寬敞好逛，名牌二手精品與高階藥妝品項豐富。", map: "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Ginza+Honkan" },
-          { cat: "donki", type: "唐吉訶德 Donki", name: "六本木", area: "六本木", hrs: "24 小時營業", desc: "唐吉訶德六本木店，逛完六本木聖誕燈海或聚餐後可順路補貨。", map: "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Roppongi" },
-          { cat: "donki", type: "唐吉訶德 Donki", name: "上野", area: "上野・御徒町", hrs: "24 小時營業", desc: "唐吉訶德上野店，鄰近阿美橫丁，品項集中且免稅結帳流暢。", map: "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Ueno" },
-          { cat: "donki", type: "唐吉訶德 Donki", name: "淺草", area: "淺草", hrs: "24 小時營業", desc: "唐吉訶德淺草店，空間明亮寬敞，適合 Day 2 順逛採買。", map: "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Asakusa" },
-          { cat: "super", type: "大型超市·家電", name: "LIFE 落合南長崎店", area: "新宿上落合別墅周邊", hrs: "09:30–24:00", desc: "鄰近新宿上落合別墅的大型在地超市，冬季日本草莓、和牛片與熟食便當極豐富。", map: "https://www.google.com/maps/search/?api=1&query=LIFE+Ochiai+Minami+Nagasaki+Tokyo" },
-          { cat: "super", type: "大型超市·家電", name: "成城石井", area: "新宿・六本木・銀座", hrs: "多至 22:00", desc: "日本高端質感超市，自家製起司蛋糕、精選紅酒與松露零食必買。", map: "https://www.google.com/maps/search/?api=1&query=Seijo+Ishii+Shinjuku+Tokyo" },
-          { cat: "super", type: "大型超市·家電", name: "業務超市 新宿大久保店", area: "新宿大久保", hrs: "09:00–21:00", desc: "高性價比在地量販超市，適合補貨別墅大包裝零食、飲品與宵夜食材。", map: "https://www.google.com/maps/search/?api=1&query=Gyomu+Super+Shinjuku+Okubo+Tokyo" },
-          { cat: "super", type: "大型超市·家電", name: "Bic Camera 有樂町本店", area: "有樂町・銀座", hrs: "10:00–22:00", desc: "日本大型旗艦電器百貨，美容儀、吹風機、相機與清酒齊全，搭配優惠券最高享免稅 10% + 7% OFF。", map: "https://www.google.com/maps/search/?api=1&query=Bic+Camera+Yurakucho+Tokyo" }
-        ];
-
-        /* 5 大免稅優惠券 */
-        var COUPONS = [
-          { store: "Donki 唐吉訶德", discount: "最高免稅 10% ＋ 7% OFF", code: "DONKI-TAXFREE-10-7", desc: "未稅滿 ¥10,000 享免稅 10% + 5% OFF；滿 ¥30,000 享免稅 10% + 7% OFF。", note: "結帳時須於有網路環境下點擊「開啟官方即時電子券」出示即時條碼，單純截圖可能無法使用。", url: "https://japanportal.donki-global.com/coupon/?ptcd=0026000103" },
-          { store: "Bic Camera", discount: "最高免稅 10% ＋ 7% OFF", code: "BIC-CAMERA-10-7", desc: "家電與相機享免稅 10% + 7% OFF；藥妝日用品享 10% + 5% OFF；日本酒類享 10% + 3% OFF。", note: "結帳前請出示護照正本與條碼，部分特價品與 Apple 產品不適用額外折扣。", url: "https://www.biccamera.com/bc/c/info/taxfree/index.jsp" },
-          { store: "松本清（Matsumoto Kiyoshi）", discount: "最高免稅 10% ＋ 7% OFF", code: "MATSUKIYO-10-7", desc: "滿 ¥10,000 享 3% OFF；滿 ¥30,000 享 5% OFF；滿 ¥50,000 享 7% OFF（另加免稅 10%）。", note: "部分專櫃美妝與指定醫藥品不適用額外折扣，結帳前可先出示確認。", url: "https://www.matsukiyococokara-online.com/store/" },
-          { store: "御殿場 Premium Outlets", discount: "外國旅客專屬折扣", code: "GOTEMBA-VIP-2026", desc: "出示護照或開啟官方電子券頁面，參與之國際精品與潮流品牌可享額外 5%–20% OFF。", note: "Day 5 抵達御殿場 Outlets 後請點開官方連結領取當日有效電子折扣券。", url: "https://www.premiumoutlets.co.jp/cht/gotemba/" },
-          { store: "大丸・松坂屋百貨", discount: "5% 優惠 ＋ 退稅", code: "DAIMARU-MATSUZAKAYA-5", desc: "持護照正本至服務台領取或出示旅客專屬 5% 購物優惠卡，消費滿額再享退稅服務。", note: "部分頂級精品、食品與特價商品不適用 5% 折扣，退稅手續費依各百貨規定。", url: "https://www.daimaru.co.jp/tokyo/foreign/" }
-        ];
-
-        function loadChecks() {
-          try {
-            return JSON.parse(localStorage.getItem(CHECK_STORAGE_KEY) || "{}");
-          } catch (e) {
-            return {};
+          /* 渲染檢查清單 HTML */
+          function buildChecklistHtml() {
+            var checks = loadChecks();
+            return CHECKLIST.map(function (c) {
+              var done = !!checks[c.id];
+              return (
+                '<div class="check-item' + (c.urgent ? " urgent" : "") + (done ? " done" : "") + '" data-check="' + esc(c.id) + '">' +
+                  '<div class="check-box">' + (done ? "✓" : "") + "</div>" +
+                  '<div style="flex:1;">' +
+                    '<div class="check-title">' + esc(c.title) + "</div>" +
+                    '<div class="check-sub">' + esc(c.sub) + "</div>" +
+                    (c.url ? '<div style="margin-top:7px;"><a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink" style="padding:6px 12px;font-size:12px;" data-stop="1">' + esc(c.urlLabel) + "</a></div>" : "") +
+                  "</div>" +
+                "</div>"
+              );
+            }).join("");
           }
-        }
-        function saveChecks(data) {
-          try {
-            localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(data));
-          } catch (e) {}
-        }
 
-        function renderTabs() {
-          var nav = document.getElementById("main-tabs");
-          if (!nav) return;
-          nav.innerHTML = TABS.map(function (t) {
-            return '<button type="button" class="tab-btn' + (state.tab === t.id ? " active" : "") + '" data-tab="' + t.id + '">' + t.label + "</button>";
-          }).join("");
-        }
+          /* 保存預渲染的 Tab 1 DOM 結構作為總覽範本，並水合檢查清單 */
+          var overviewTemplate = document.getElementById("app-content").innerHTML;
 
-        /* ==================== TAB 1: 總覽與行前 ==================== */
-        function viewOverview() {
-          var checks = loadChecks();
-          var checkHtml = CHECKLIST.map(function (c) {
-            var done = !!checks[c.id];
+          function renderTabs() {
+            var nav = document.getElementById("main-tabs");
+            if (!nav) return;
+            nav.innerHTML = TABS.map(function (t) {
+              return '<button type="button" class="tab-btn' + (state.tab === t.id ? " active" : "") + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + "</button>";
+            }).join("");
+          }
+
+          /* ==================== TAB 2: 每日行程 ==================== */
+          function viewItinerary() {
+            var cur = DAYS.find(function (d) { return d.id === state.day; }) || DAYS[0];
+            var subTabs = DAYS.map(function (d) {
+              return '<button type="button" class="pill-btn' + (d.id === cur.id ? " active" : "") + '" data-day="' + esc(d.id) + '">' + esc(d.short) + "</button>";
+            }).join("");
+
+            var cards = cur.items.map(function (it) {
+              var tipHtml = it.tip ? '<div class="callout ' + (it.hi ? "c-vermilion" : "c-gold") + '">' + esc(it.tip) + "</div>" : "";
+              var btnHtml = it.extraUrl
+                ? '<div class="btn-row"><a href="' + esc(it.map) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 Google Maps</a><a href="' + esc(it.extraUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">' + esc(it.extraLabel) + "</a></div>"
+                : '<div class="btn-row single"><a href="' + esc(it.map) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 開啟 Google Maps</a></div>';
+              return (
+                '<article class="day-card' + (it.hi ? " highlight" : "") + '">' +
+                  '<div class="time-row"><span class="time-pill">' + esc(it.t) + '</span><span class="badge ' + (it.hi ? "b-vermilion" : "b-gold") + '">' + esc(it.tag) + "</span></div>" +
+                  '<h3 class="item-title">' + esc(it.title) + "</h3>" +
+                  '<p class="item-desc">' + esc(it.desc) + "</p>" +
+                  tipHtml +
+                  btnHtml +
+                "</article>"
+              );
+            }).join("");
+
             return (
-              '<div class="check-item' + (c.urgent ? " urgent" : "") + (done ? " done" : "") + '" data-check="' + c.id + '">' +
-                '<div class="check-box">' + (done ? "✓" : "") + "</div>" +
-                '<div style="flex:1;">' +
-                  '<div class="check-title">' + c.title + "</div>" +
-                  '<div class="check-sub">' + c.sub + "</div>" +
-                  (c.url ? '<div style="margin-top:7px;"><a href="' + c.url + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo" style="padding:6px 12px;font-size:12px;" data-stop="1">' + c.urlLabel + "</a></div>" : "") +
+              '<div class="stack">' +
+                '<div class="card" style="padding:13px 15px;">' +
+                  '<div class="sub-scroll">' + subTabs + "</div>" +
+                  '<div style="margin-top:11px;">' +
+                    '<div class="badge-row"><span class="badge b-ink">' + esc(cur.title) + '</span><span class="badge b-vermilion">' + esc(cur.hc) + "</span></div>" +
+                    '<h2 class="section-title" style="font-size:17px;margin-bottom:0;">' + esc(cur.summary) + "</h2>" +
+                  "</div>" +
                 "</div>" +
+                cards +
               "</div>"
             );
-          }).join("");
+          }
 
-          return (
-            '<div class="stack">' +
-              '<section class="hero-card">' +
-                '<img class="hero-bg" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80" alt="東京冬夜" data-fb="TOKYO WINTER GUIDE 2026" onerror="window.handleImgError(this)" />' +
-                '<div class="hero-overlay"></div>' +
-                '<div class="hero-content">' +
-                  '<span class="hero-tag">TOKYO WINTER GUIDE · 2026</span>' +
-                  '<h1 class="hero-title">東京冬日九日行 2026</h1>' +
-                  '<p class="hero-sub">2026.12.16 (週三) – 12.24 (週四)｜9天8夜</p>' +
-                "</div>" +
-              "</section>" +
+          /* ==================== TAB 3: 溫泉名宿 (26 間) ==================== */
+          function viewOnsen() {
+            var pills = ONSEN_CATS.map(function (c) {
+              return '<button type="button" class="pill-btn' + (state.onsenCat === c.id ? " active" : "") + '" data-ocat="' + esc(c.id) + '">' + esc(c.label) + "</button>";
+            }).join("");
 
-              /* 航班資訊 */
-              '<section class="card">' +
-                '<span class="kicker">AIR MACAU FLIGHTS</span>' +
-                '<h2 class="section-title">✈️ 航班資訊（澳門航空）</h2>' +
-                '<div class="grid-2" style="margin-top:9px;">' +
-                  '<div class="flight-box">' +
-                    '<span class="badge b-indigo">去程 · 12/16 週三</span>' +
-                    '<div class="flight-route">09:30 MFM ➔ 14:30 NRT T2</div>' +
-                    '<div class="meta-line"><span class="meta-strong">澳門航空 NX862</span>｜A320｜4小時</div>' +
-                    '<div class="meta-line">澳門國際機場 ➔ 東京成田國際機場 T2</div>' +
-                    '<div class="meta-line"><span class="meta-strong">託運行李：</span>23kg（Jack &amp; Gigi 商務艙每人 2 件）</div>' +
-                  "</div>" +
-                  '<div class="flight-box">' +
-                    '<span class="badge b-vermilion">回程 · 12/24 週四</span>' +
-                    '<div class="flight-route">15:30 NRT T2 ➔ 20:05 MFM</div>' +
-                    '<div class="meta-line"><span class="meta-strong">澳門航空 NX861</span>｜A321neo｜5小時35分</div>' +
-                    '<div class="meta-line">東京成田國際機場 T2 ➔ 澳門國際機場</div>' +
-                    '<div class="meta-line"><span class="meta-strong">託運行李：</span>23kg（Jack &amp; Gigi 商務艙每人 2 件）</div>' +
-                  "</div>" +
-                "</div>" +
-              "</section>" +
+            var filtered = ONSEN_LIST.filter(function (o) {
+              return state.onsenCat === "all" || o.cat === state.onsenCat;
+            });
 
-              /* 6位成員與動態人數 */
-              '<section class="card">' +
-                '<span class="kicker">MEMBERS &amp; DYNAMIC TIMELINE</span>' +
-                '<h2 class="section-title">👥 6 位成員動態與行程時間軸</h2>' +
-                '<div class="headcount-bar">' +
-                  '<div class="hc-step"><div class="hc-date">12/16 – 12/17</div><div class="hc-label">5人先遣</div><div class="hc-sub">首日包車抵達</div></div>' +
-                  '<div class="hc-step peak"><div class="hc-date">12/18 – 12/23</div><div class="hc-label">6人全員到齊</div><div class="hc-sub">龍少 12/18 加入</div></div>' +
-                  '<div class="hc-step"><div class="hc-date">12/23</div><div class="hc-label">濠師傅返程</div><div class="hc-sub">提早一天離境</div></div>' +
-                  '<div class="hc-step"><div class="hc-date">12/24</div><div class="hc-label">5人返澳門</div><div class="hc-sub">NX861 一同返程</div></div>' +
-                "</div>" +
-                '<div class="grid-2">' +
-                  '<div class="member-box"><div class="meta-strong" style="font-size:14.5px;">Jack &amp; Gigi</div><div class="meta-line">商務艙｜12/16–12/24｜每人 2 件託運行李</div></div>' +
-                  '<div class="member-box"><div class="meta-strong" style="font-size:14.5px;">Bosco &amp; Elsa</div><div class="meta-line">12/16–12/24｜全程 9 天同行</div></div>' +
-                  '<div class="member-box"><div class="meta-strong" style="font-size:14.5px;">濠師傅</div><div class="meta-line">12/16–12/23｜12/23 提早返程</div></div>' +
-                  '<div class="member-box"><div class="meta-strong" style="font-size:14.5px;">龍少</div><div class="meta-line">12/18–12/24｜12/18 加入會合</div></div>' +
-                "</div>" +
-              "</section>" +
-
-              /* 東京別墅完整資料與房規 */
-              '<section class="card">' +
-                '<span class="kicker vermilion">TOKYO VILLA · HOST: MARI &amp; MIKI</span>' +
-                '<h2 class="section-title">🏠 東京新宿上落合現代日式別墅</h2>' +
-                '<div class="meta-line"><span class="meta-strong">👤 房東：</span>Mari 和 Miki</div>' +
-                '<div class="meta-line"><span class="meta-strong">📍 地址：</span>3-chōme-32-8 Kamiochiai, Shinjuku City, Tokyo 161-0034, 日本（東京都新宿區上落合 3-32-8）</div>' +
-                '<div class="meta-line"><span class="meta-strong">🧭 GPS：</span>35°42\'52.5"N 139°40\'53.8"E（35.714583, 139.681611）</div>' +
-
-                '<div class="villa-time-grid">' +
-                  '<div class="villa-time-box"><div class="villa-time-label">CHECK-IN 入住時間</div><div class="villa-time-val">16:00 起</div><div class="villa-time-sub">Day 1 成田 T2 包車直達</div></div>' +
-                  '<div class="villa-time-box"><div class="villa-time-label">CHECK-OUT 退房時間</div><div class="villa-time-val">10:00 前</div><div class="villa-time-sub">清潔團隊 10:00 準時抵達</div></div>' +
-                "</div>" +
-
-                '<div class="btn-row">' +
-                  '<a href="' + VILLA_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 Google Maps 導航</a>' +
-                  '<a href="' + VILLA_PDF_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">📄 入住須知 PDF ↗</a>' +
-                "</div>" +
-                '<div class="btn-row single" style="margin-top:8px;">' +
-                  '<a href="' + VILLA_LAW_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">⚖️ 日本旅館業法說明 ↗</a>' +
-                "</div>" +
-
-                '<div class="callout c-gold">' +
-                  '<span class="callout-title">⏰ 提前入住與延遲退房政策</span>' +
-                  "<strong>・提前入住：</strong>¥8,800/小時（視房況前一晚確認），或前一晚房價 50% 折扣保證入住（可提前 3 天預訂）。<br />" +
-                  "<strong>・延遲退房：</strong>需於退房前 2 天 12:00 前申請，費用 ¥8,800/小時；<strong>未經批准延遲產生 ¥12,000/小時等待費並通報 Airbnb</strong>。" +
-                "</div>" +
-
-                '<div class="rules-grid">' +
-                  '<div class="rule-card warn"><span class="rule-head">🛂 (1) 日本《旅館營業法》房客護照登記</span>全體房客必須透過房東安全連結提交<strong>護照驗證（不接受駕照等其他證件）</strong>，嚴禁未登記訪客進入（違者罰款 <strong>¥50,000</strong>）。</div>' +
-                  '<div class="rule-card warn"><span class="rule-head">🚭 (2) 全棟建築、陽台及周邊嚴禁吸菸</span>室內吸菸罰款 <strong>¥50,000</strong>，僅限指定入口區吸菸，嚴禁亂扔菸蒂。</div>' +
-                  '<div class="rule-card"><span class="rule-head">🤫 (3) 安靜時段（20:00–08:00）</span>嚴禁陽台／室外喧嘩及舉辦派對，請共同維護高檔住宅區寧靜。</div>' +
-                  '<div class="rule-card"><span class="rule-head">🪜 (4) 大樓僅有樓梯無電梯</span>整棟別墅僅設有樓梯，搬運大件行李請留意安全。</div>' +
-                  '<div class="rule-card"><span class="rule-head">🧳 (5) 無現場行李寄存服務</span>如需寄存行李，請使用車站投幣儲物櫃。</div>' +
-                "</div>" +
-              "</section>" +
-
-              /* 行前互動檢查清單 */
-              '<section class="card">' +
-                '<span class="kicker vermilion">INTERACTIVE PRE-TRIP CHECKLIST</span>' +
-                '<h2 class="section-title">✅ 出發前必備檢查清單</h2>' +
-                '<p class="section-desc">點擊項目即可打勾，勾選狀態將自動儲存於手機瀏覽器。</p>' +
-                '<div class="checklist">' + checkHtml + "</div>" +
-              "</section>" +
-
-              /* 12月洋蔥式穿搭 */
-              '<section class="card">' +
-                '<span class="kicker">DECEMBER DRESS CODE TIP</span>' +
-                '<h2 class="section-title">🧥 12 月冬季穿搭提示</h2>' +
-                '<div class="callout c-indigo">' +
-                  '<span class="callout-title">🌡️ 東京市區 5–12°C，箱根早晚可低至 0–4°C</span>' +
-                  "日本室內暖氣強，建議採「<strong>洋蔥式穿搭</strong>」（發熱內衣 ＋ 針織毛衣 ＋ 防風保暖大衣／羽絨外套），並備妥圍巾、手套與保濕用品。" +
-                "</div>" +
-              "</section>" +
-
-              /* 獨立緊急聯絡專區（僅出現於總覽頁底部） */
-              '<section class="emergency-card" id="emergency-section">' +
-                '<span class="kicker vermilion">EMERGENCY CONTACTS</span>' +
-                '<h2 class="section-title">🆘 緊急聯絡電話</h2>' +
-                '<p class="section-desc">本專區僅獨立收納於總覽頁底部，點擊號碼即可一鍵撥號。</p>' +
-                '<div class="sos-grid">' +
-                  '<a href="tel:110" class="sos-tile"><span class="sos-label">日本報警</span><span class="sos-num">110</span></a>' +
-                  '<a href="tel:119" class="sos-tile"><span class="sos-label">日本救護車 / 火警</span><span class="sos-num">119</span></a>' +
-                  '<a href="tel:+85328333000" class="sos-tile"><span class="sos-label">澳門旅遊危機協助 24小時熱線</span><span class="sos-num" style="font-size:15px;">+853 2833 3000</span></a>' +
-                "</div>" +
-              "</section>" +
-            "</div>"
-          );
-        }
-
-        /* ==================== TAB 2: 每日行程 (Day 1 – Day 9) ==================== */
-        function viewItinerary() {
-          var cur = DAYS.find(function (d) { return d.id === state.day; }) || DAYS[0];
-          var dayTabs = DAYS.map(function (d) {
-            return '<button type="button" class="pill-btn' + (d.id === cur.id ? " active" : "") + '" data-day="' + d.id + '">' + d.short + "</button>";
-          }).join("");
-
-          var cards = cur.items.map(function (it) {
-            var tipHtml = it.tip ? '<div class="callout ' + (it.hi ? "c-vermilion" : "c-gold") + '">' + it.tip + "</div>" : "";
-            var btnHtml = it.extraUrl
-              ? '<div class="btn-row"><a href="' + it.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 開啟 Google Maps</a><a href="' + it.extraUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">' + it.extraLabel + "</a></div>"
-              : '<div class="btn-row single"><a href="' + it.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 開啟 Google Maps</a></div>';
-
-            return (
-              '<article class="day-card' + (it.hi ? " highlight" : "") + '">' +
-                '<div class="media-box"><img src="' + it.img + '" alt="' + it.fb + '" data-fb="' + it.fb + '" onerror="window.handleImgError(this)" /></div>' +
-                '<div class="time-row"><span class="time-pill">' + it.t + '</span><span class="badge ' + (it.hi ? "b-vermilion" : "b-gold") + '">' + it.tag + "</span></div>" +
-                '<h3 class="item-title">' + it.title + "</h3>" +
-                '<p class="item-desc">' + it.desc + "</p>" +
-                tipHtml +
-                btnHtml +
-              "</article>"
-            );
-          }).join("");
-
-          return (
-            '<div class="stack">' +
-              '<div class="card" style="padding:13px 15px;">' +
-                '<div class="sub-scroll">' + dayTabs + "</div>" +
-                '<div style="margin-top:11px;">' +
-                  '<div class="badge-row"><span class="badge b-indigo">' + cur.title + '</span><span class="badge b-vermilion">' + cur.hc + "</span></div>" +
-                  '<h2 class="section-title" style="font-size:17.5px;margin-bottom:0;">' + cur.summary + "</h2>" +
-                "</div>" +
-              "</div>" +
-              cards +
-            "</div>"
-          );
-        }
-
-        /* ==================== TAB 3: 箱根溫泉 10 選 ==================== */
-        function viewHakone() {
-          var cards = HAKONE.map(function (h, i) {
-            return (
-              '<article class="info-card">' +
-                "<div>" +
-                  '<div class="media-box"><img src="' + h.img + '" alt="' + h.name + '" data-fb="' + h.area + ' · 箱根溫泉" onerror="window.handleImgError(this)" /></div>' +
-                  '<div class="badge-row"><span class="badge b-indigo">NO.' + String(i + 1).padStart(2, "0") + '</span><span class="badge b-soft">📍 ' + h.area + "</span></div>" +
-                  '<h3 class="item-title">' + h.name + "</h3>" +
-                  '<div class="meta-line"><span class="meta-strong">參考預算：</span>' + h.price + "</div>" +
-                  '<p class="item-desc" style="margin-top:5px;">' + h.hi + "</p>" +
-                "</div>" +
-                '<div class="btn-row">' +
-                  '<a href="' + h.url + '" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">官網 / 訂房 ↗</a>' +
-                  '<a href="' + h.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 Google Maps</a>' +
-                "</div>" +
-              "</article>"
-            );
-          }).join("");
-
-          return (
-            '<div class="stack">' +
-              '<div class="card">' +
-                '<span class="kicker">HAKONE ONSEN RYOKAN · 10 PICKS</span>' +
-                '<h2 class="section-title">♨️ 箱根溫泉 10 選</h2>' +
-                '<p class="section-desc">精選 10 間適合 Day 4（12/19）6 人同行與一泊二食懷石饗宴的箱根溫泉名宿。</p>' +
-              "</div>" +
-              '<div class="grid-2">' + cards + "</div>" +
-            "</div>"
-          );
-        }
-
-        /* ==================== TAB 4: 美食名單 (29 間) ==================== */
-        function viewDining() {
-          var pills = DINING_CATS.map(function (c) {
-            return '<button type="button" class="pill-btn' + (state.diningCat === c.id ? " active" : "") + '" data-dcat="' + c.id + '">' + c.label + "</button>";
-          }).join("");
-
-          var must = DINING[0];
-          var showMust = state.diningCat === "all" || state.diningCat === "must";
-          var mustHtml = showMust
-            ? '<article class="must-eat">' +
-                '<div class="media-box"><img src="' + must.img + '" alt="Tsurutontan" data-fb="Tsurutontan · 全員必食首選" onerror="window.handleImgError(this)" /></div>' +
-                '<div class="badge-row"><span class="badge b-vermilion">' + must.badge + '</span><span class="badge b-soft">📍 ' + must.area + "</span></div>" +
-                '<h3 class="item-title" style="font-size:18.5px;">' + must.name + "</h3>" +
-                '<p class="item-desc">' + must.desc + "</p>" +
-                '<div class="meta-line"><span class="meta-strong">預約管道：</span>' + must.note + "</div>" +
-                '<div class="btn-row">' +
-                  '<a href="' + must.book + '" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">📅 預約 / Tabelog</a>' +
-                  '<a href="' + must.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 Google Maps</a>' +
-                "</div>" +
-              "</article>"
-            : "";
-
-          var rest = DINING.slice(1)
-            .filter(function (r) { return state.diningCat === "all" || state.diningCat === r.cat; })
-            .map(function (r) {
+            var cards = filtered.map(function (o) {
+              var num = ONSEN_LIST.indexOf(o) + 1;
+              var bCls = o.cat === "fuji" ? "b-vermilion" : o.cat === "hakone_lux" ? "b-gold" : "b-ink";
               return (
                 '<article class="info-card">' +
                   "<div>" +
-                    '<div class="badge-row"><span class="badge b-gold">' + r.badge + '</span><span class="badge b-soft">📍 ' + r.area + "</span></div>" +
-                    '<h3 class="item-title">' + r.name + "</h3>" +
-                    '<p class="item-desc">' + r.desc + "</p>" +
-                    '<div class="meta-line"><span class="meta-strong">預約管道：</span>' + r.note + "</div>" +
+                    '<div class="badge-row"><span class="badge ' + bCls + '">NO.' + String(num).padStart(2, "0") + " · " + esc(o.tag) + '</span><span class="badge b-soft">📍 ' + esc(o.region) + "</span></div>" +
+                    '<h3 class="item-title">' + esc(o.name) + "</h3>" +
+                    '<div class="meta-line"><span class="meta-strong">參考預算：</span>' + esc(o.price) + "</div>" +
+                    '<p class="item-desc" style="margin-top:5px;">' + esc(o.hi) + "</p>" +
                   "</div>" +
                   '<div class="btn-row">' +
-                    '<a href="' + r.book + '" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">📅 預約 / Tabelog</a>' +
-                    '<a href="' + r.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 Google Maps</a>' +
+                    '<a href="' + gBook(o.name) + '" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">官網 / 訂房查詢 ↗</a>' +
+                    '<a href="' + esc(o.map) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 Google Maps</a>' +
                   "</div>" +
                 "</article>"
               );
-            })
-            .join("");
+            }).join("");
 
-          return (
-            '<div class="stack">' +
-              '<div class="card">' +
-                '<span class="kicker vermilion">TOKYO DINING &amp; LUXURY CAFES · 29 SPOTS</span>' +
-                '<h2 class="section-title">🍜 東京美食與精品甜點名單（29 間）</h2>' +
-                '<p class="section-desc">置頂必食 Tsurutontan，涵蓋頂級燒鳥、天婦羅、壽司、鰻魚飯、豚排割烹與 8 間人氣甜點 Cafe，全數附預約連結與 Google Maps。</p>' +
-                '<div class="filter-wrap">' + pills + "</div>" +
-              "</div>" +
-              mustHtml +
-              (rest ? '<div class="grid-2">' + rest + "</div>" : "") +
-            "</div>"
-          );
-        }
-
-        /* ==================== TAB 5: 聖誕活動 (6 選) ==================== */
-        function viewChristmas() {
-          var cards = CHRISTMAS.map(function (ev) {
             return (
-              '<article class="info-card">' +
-                "<div>" +
-                  '<div class="media-box"><img src="' + ev.img + '" alt="' + ev.fb + '" data-fb="' + ev.fb + '" onerror="window.handleImgError(this)" /></div>' +
-                  '<div class="badge-row"><span class="badge b-indigo">' + ev.date + '</span><span class="badge b-vermilion">' + ev.fee + "</span></div>" +
-                  '<h3 class="item-title">' + ev.name + "</h3>" +
-                  '<p class="item-desc" style="margin-bottom:7px;">' + ev.hi + "</p>" +
-                  '<div class="meta-line"><span class="meta-strong">📍 地點：</span>' + ev.place + "</div>" +
-                  '<div class="meta-line"><span class="meta-strong">🚇 交通：</span>' + ev.trans + "</div>" +
+              '<div class="stack">' +
+                '<div class="card">' +
+                  '<span class="kicker">ONSEN RYOKAN DIRECTORY · 26 CURATED STAYS</span>' +
+                  '<h2 class="section-title">♨️ 溫泉名宿精選（共 26 間）</h2>' +
+                  '<p class="section-desc">完整收錄 20 間箱根奢華與經典名湯，加上 6 間御殿場與富士山無敵景觀溫泉酒店。</p>' +
+                  '<div class="sub-scroll" style="margin-top:10px;">' + pills + "</div>" +
                 "</div>" +
-                '<div class="btn-row single"><a href="' + ev.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 開啟 Google Maps 導航</a></div>' +
-              "</article>"
+                '<div class="grid-2">' + cards + "</div>" +
+              "</div>"
             );
-          }).join("");
-
-          return (
-            '<div class="stack">' +
-              '<div class="card">' +
-                '<span class="kicker vermilion">TOKYO WINTER LIMITED EVENTS 2026</span>' +
-                '<h2 class="section-title">🎄 2026 東京冬日限定聖誕活動（6 選）</h2>' +
-                '<p class="section-desc">完整收錄 12/16 – 12/24 旅程期間的台場彩虹煙火、TokyoBay Light Wish、六本木櫸樹坂燈飾、芝公園聖誕市集、澀谷青之洞窟與世田谷跳蚤市集。</p>' +
-              "</div>" +
-              '<div class="grid-2">' + cards + "</div>" +
-            "</div>"
-          );
-        }
-
-        /* ==================== TAB 6: 質感手信 (9 選) ==================== */
-        function viewSouvenirs() {
-          var cards = SOUVENIRS.map(function (s) {
-            return (
-              '<article class="info-card">' +
-                "<div>" +
-                  '<div class="pkg-block ' + s.theme + '">' +
-                    '<div><div class="pkg-brand">' + s.en + '</div><div class="pkg-sub">' + s.sub + "</div></div>" +
-                    '<div class="pkg-emblem">' + (SVGS[s.svg] || SVGS.tin) + "</div>" +
-                  "</div>" +
-                  '<h3 class="item-title">' + s.name + "</h3>" +
-                  '<div class="meta-line"><span class="meta-strong">購買地點：</span>' + s.where + "</div>" +
-                  '<p class="item-desc" style="margin-top:5px;">' + s.desc + "</p>" +
-                "</div>" +
-                '<div class="btn-row">' +
-                  '<a href="' + s.imgQ + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold">🔍 查看官方實品圖</a>' +
-                  '<a href="' + s.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 Google Maps 購買點</a>' +
-                "</div>" +
-              "</article>"
-            );
-          }).join("");
-
-          return (
-            '<div class="stack">' +
-              '<div class="card">' +
-                '<span class="kicker">2026–2027 NICHE &amp; LUXURY TOKYO SOUVENIRS</span>' +
-                '<h2 class="section-title">🎁 質感手信精選（9 選）</h2>' +
-                '<p class="section-desc">嚴選 2026–2027 小眾奢華與限定感十足的東京伴手禮，採精品色塊包裝卡呈現，點擊按鈕即可查看官方實品圖與購買點定位。</p>' +
-              "</div>" +
-              '<div class="grid-2">' + cards + "</div>" +
-            "</div>"
-          );
-        }
-
-        /* ==================== TAB 7: 保養·服飾·購物 ==================== */
-        function viewShopping() {
-          var skinHtml = SKINCARE.map(function (k) {
-            return (
-              '<article class="info-card">' +
-                "<div>" +
-                  '<div class="badge-row"><span class="badge b-gold">' + k.tag + "</span></div>" +
-                  '<h3 class="item-title">' + k.name + "</h3>" +
-                  '<div class="meta-line"><span class="meta-strong">購買地點：</span>' + k.where + "</div>" +
-                  '<p class="item-desc" style="margin-top:5px;">' + k.desc + "</p>" +
-                "</div>" +
-                '<div class="btn-row">' +
-                  '<a href="' + k.imgQ + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold">🔍 查看官方實品圖</a>' +
-                  '<a href="' + k.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 Google Maps</a>' +
-                "</div>" +
-              "</article>"
-            );
-          }).join("");
-
-          var fashionHtml = FASHION.map(function (f, i) {
-            return (
-              '<article class="info-card">' +
-                "<div>" +
-                  '<div class="badge-row"><span class="badge b-indigo">NO.0' + (i + 1) + '</span><span class="badge b-soft">📍 ' + f.area + "</span></div>" +
-                  '<h3 class="item-title">' + f.name + "</h3>" +
-                  '<p class="item-desc">' + f.desc + "</p>" +
-                "</div>" +
-                '<div class="btn-row single"><a href="' + f.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 Google Maps 導航</a></div>' +
-              "</article>"
-            );
-          }).join("");
-
-          var mallCats = [
-            { id: "all", label: "全部 (" + MALLS.length + ")" },
-            { id: "mall", label: "大型商場·百貨 (" + MALLS.filter(function (m) { return m.cat === "mall"; }).length + ")" },
-            { id: "donki", label: "唐吉訶德 Donki (" + MALLS.filter(function (m) { return m.cat === "donki"; }).length + ")" },
-            { id: "super", label: "大型超市·家電 (" + MALLS.filter(function (m) { return m.cat === "super"; }).length + ")" }
-          ];
-          var mPills = mallCats.map(function (c) {
-            return '<button type="button" class="pill-btn' + (state.mallCat === c.id ? " active" : "") + '" data-mcat="' + c.id + '">' + c.label + "</button>";
-          }).join("");
-
-          var mHtml = MALLS.filter(function (m) {
-            return state.mallCat === "all" || state.mallCat === m.cat;
-          }).map(function (m) {
-            var bCls = m.cat === "donki" ? "b-vermilion" : m.cat === "super" ? "b-gold" : "b-indigo";
-            return (
-              '<article class="info-card">' +
-                "<div>" +
-                  '<div class="badge-row"><span class="badge ' + bCls + '">' + m.type + '</span><span class="badge b-soft">📍 ' + m.area + "</span></div>" +
-                  '<h3 class="item-title">' + m.name + "</h3>" +
-                  '<div class="meta-line"><span class="meta-strong">🕒 營業：</span>' + m.hrs + "</div>" +
-                  '<p class="item-desc" style="margin-top:5px;">' + m.desc + "</p>" +
-                "</div>" +
-                '<div class="btn-row single"><a href="' + m.map + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">📍 Google Maps 導航</a></div>' +
-              "</article>"
-            );
-          }).join("");
-
-          return (
-            '<div class="stack">' +
-              '<div class="card">' +
-                '<span class="kicker">SECTION A · 2026–2027 LUXURY SKINCARE &amp; NICHE FRAGRANCE</span>' +
-                '<h2 class="section-title">💎 2026–2027 頂級保養與小眾香氛精選（9 選）</h2>' +
-                '<p class="section-desc">聚焦 2026 年底新開幕專櫃、再生醫學抗老護膚、高純度 NMN 與質感香氛。</p>' +
-              "</div>" +
-              '<div class="grid-2">' + skinHtml + "</div>" +
-
-              '<div class="card">' +
-                '<span class="kicker vermilion">SECTION B · JAPANESE DESIGNER FASHION &amp; SELECT SHOPS</span>' +
-                '<h2 class="section-title">👗 東京必逛服飾・設計師選物店（8 選）</h2>' +
-                '<p class="section-desc">精選南青山、表參道、銀座、原宿與新宿最具代表性的日本設計師旗艦店與選物名舖。</p>' +
-              "</div>" +
-              '<div class="grid-2">' + fashionHtml + "</div>" +
-
-              '<div class="card">' +
-                '<span class="kicker">SECTION C · MALLS, DONKI, SUPERMARKETS &amp; ELECTRONICS</span>' +
-                '<h2 class="section-title">🛍️ 大型商場・唐吉訶德・大型超市家電總覽（18 處）</h2>' +
-                '<div class="filter-wrap">' + mPills + "</div>" +
-              "</div>" +
-              '<div class="grid-2">' + mHtml + "</div>" +
-            "</div>"
-          );
-        }
-
-        /* ==================== TAB 8: 優惠券 ==================== */
-        function viewCoupons() {
-          var cards = COUPONS.map(function (c, i) {
-            return (
-              '<article class="info-card">' +
-                "<div>" +
-                  '<div class="badge-row"><span class="badge b-vermilion">' + c.discount + "</span></div>" +
-                  '<h3 class="item-title">' + c.store + "</h3>" +
-                  '<p class="item-desc">' + c.desc + "</p>" +
-                "</div>" +
-                '<div class="btn-row">' +
-                  '<button type="button" class="btn btn-vermilion" data-coupon="' + i + '">🔍 全螢幕條碼檢視</button>' +
-                  '<a href="' + c.url + '" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">官方電子券 ↗</a>' +
-                "</div>" +
-              "</article>"
-            );
-          }).join("");
-
-          return (
-            '<div class="stack">' +
-              '<div class="card">' +
-                '<span class="kicker vermilion">TAX-FREE &amp; SHOPPING COUPONS</span>' +
-                '<h2 class="section-title">🎟️ 旅客專屬免稅優惠券（5 選）</h2>' +
-                '<p class="section-desc">結帳前請備妥<strong>護照正本</strong>，點擊「全螢幕條碼檢視」即可開啟高對比白底條碼視窗供店員掃描。</p>' +
-              "</div>" +
-              '<div class="grid-2">' + cards + "</div>" +
-            "</div>"
-          );
-        }
-
-        function render() {
-          renderTabs();
-          var root = document.getElementById("app-content");
-          if (!root) return;
-          var views = {
-            overview: viewOverview,
-            itinerary: viewItinerary,
-            hakone: viewHakone,
-            dining: viewDining,
-            christmas: viewChristmas,
-            souvenirs: viewSouvenirs,
-            shopping: viewShopping,
-            coupons: viewCoupons
-          };
-          root.innerHTML = (views[state.tab] || viewOverview)();
-        }
-
-        function switchTab(id) {
-          state.tab = id;
-          render();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function openCouponModal(idx) {
-          var c = COUPONS[idx];
-          if (!c) return;
-          document.getElementById("m-store").textContent = c.store;
-          document.getElementById("m-discount").textContent = c.discount;
-          document.getElementById("m-code").textContent = c.code;
-          document.getElementById("m-desc").textContent = c.desc;
-          document.getElementById("m-note").textContent = "💡 使用提醒：" + c.note;
-          document.getElementById("m-link").setAttribute("href", c.url);
-          document.getElementById("coupon-modal").classList.add("open");
-        }
-
-        /* 全域點擊事件委派（掛載於 document.body，完全無行內 onclick） */
-        document.body.addEventListener("click", function (e) {
-          var el = e.target;
-          if (!el || !el.closest) return;
-          if (el.closest("[data-stop]")) return;
-
-          if (el.closest("[data-close-modal]") || el.id === "coupon-modal") {
-            document.getElementById("coupon-modal").classList.remove("open");
-            return;
           }
 
-          if (el.closest("[data-go-sos]")) {
-            if (state.tab !== "overview") {
-              state.tab = "overview";
-              render();
+          /* ==================== TAB 4: 美食圖鑑 (即時搜尋＋分類篩選) ==================== */
+          function renderDiningResultsOnly() {
+            var host = document.getElementById("dining-results");
+            var clearBtn = document.getElementById("dining-clear");
+            if (!host) return;
+
+            var q = (state.diningQuery || "").trim().toLowerCase();
+            if (clearBtn) {
+              if (q) clearBtn.classList.add("show");
+              else clearBtn.classList.remove("show");
             }
-            setTimeout(function () {
-              var sos = document.getElementById("emergency-section");
-              if (sos) sos.scrollIntoView({ behavior: "smooth" });
-            }, 60);
-            return;
+
+            var filtered = DINING_LIST.filter(function (item) {
+              var catOk = state.diningCat === "all" || item.cat === state.diningCat;
+              if (!catOk) return false;
+              if (!q) return true;
+              var hay = (item.name + " " + item.area + " " + item.sub + " " + item.desc + " " + item.q).toLowerCase();
+              return hay.indexOf(q) !== -1;
+            });
+
+            var showPinned = state.diningCat === "all" && (!q || "tsurutontan つるとんたん 六本木 新宿 烏冬 必食".indexOf(q) !== -1);
+            var pinnedHtml = showPinned
+              ? '<article class="must-eat">' +
+                  '<div class="badge-row"><span class="badge b-vermilion">★ 全員必食首選 MUST EAT #1</span><span class="badge b-soft">📍 六本木店／新宿店</span></div>' +
+                  '<h3 class="item-title" style="font-size:19px;">Tsurutontan（つるとんたん 六本木店／新宿店）</h3>' +
+                  '<p class="item-desc">東京最具人氣的創作巨碗烏冬名店！必點明太子奶油烏冬與季節逸品，空間時尚大氣且備有多人包廂，Day 3 全員 6 人齊集聚餐首選。</p>' +
+                  '<div class="btn-row">' +
+                    '<a href="https://www.tsurutontan.co.jp/shop/roppongi-udon/" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">📅 官網 / 預約查詢 ↗</a>' +
+                    '<a href="' + gMap("Tsurutontan Roppongi Tokyo") + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 Google Maps</a>' +
+                  "</div>" +
+                "</article>"
+              : "";
+
+            var cardsHtml = filtered.map(function (r) {
+              return (
+                '<article class="info-card">' +
+                  "<div>" +
+                    '<div class="badge-row"><span class="badge b-gold">' + esc(r.sub) + '</span><span class="badge b-soft">📍 ' + esc(r.area) + "</span></div>" +
+                    '<h3 class="item-title">' + esc(r.name) + "</h3>" +
+                    '<p class="item-desc">' + esc(r.desc) + "</p>" +
+                  "</div>" +
+                  '<div class="btn-row">' +
+                    '<a href="' + gBook(r.q) + '" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion">📅 Tabelog / 預約</a>' +
+                    '<a href="' + gMap(r.q) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 Google Maps</a>' +
+                  "</div>" +
+                "</article>"
+              );
+            }).join("");
+
+            var totalCount = filtered.length + (showPinned ? 1 : 0);
+            var countBar = '<div style="font-size:12px;font-weight:700;color:var(--ink-muted);padding:0 4px;">顯示 ' + totalCount + " 間精選名店" + (q ? '（關鍵字：「' + esc(state.diningQuery) + '」）' : "") + "</div>";
+
+            host.innerHTML =
+              countBar +
+              pinnedHtml +
+              (cardsHtml ? '<div class="grid-2">' + cardsHtml + "</div>" : (!showPinned ? '<div class="card empty-state">找不到符合條件的餐廳，請嘗試其他中英文店名、地區或分類。</div>' : ""));
           }
 
-          var tabBtn = el.closest("[data-tab]");
-          if (tabBtn) { switchTab(tabBtn.getAttribute("data-tab")); return; }
+          function viewDining() {
+            var pills = DINING_CATS.map(function (c) {
+              var cnt = c.id === "all"
+                ? DINING_LIST.length + 1
+                : DINING_LIST.filter(function (x) { return x.cat === c.id; }).length;
+              return '<button type="button" class="pill-btn' + (state.diningCat === c.id ? " active" : "") + '" data-dcat="' + esc(c.id) + '">' + esc(c.label) + " (" + cnt + ")</button>";
+            }).join("");
 
-          var jumpBtn = el.closest("[data-jump-tab]");
-          if (jumpBtn) { switchTab(jumpBtn.getAttribute("data-jump-tab")); return; }
+            return (
+              '<div class="stack">' +
+                '<div class="card">' +
+                  '<span class="kicker vermilion">COMPLETE CURATED DINING &amp; BAR DIRECTORY</span>' +
+                  '<h2 class="section-title">🍜 美食圖鑑（共 ' + (DINING_LIST.length + 1) + " 間名店）</h2>" +
+                  '<p class="section-desc">支援中英文店名、日文名、區域或料理類別即時搜尋，並可透過下方膠囊快速切換 17 大分類。</p>' +
+                  '<div class="search-wrap">' +
+                    '<input type="text" id="dining-search" class="search-input" value="' + esc(state.diningQuery) + '" placeholder="🔍 搜尋店名、區域或料理（如：Sugita、銀座、燒肉、咖啡、酒吧）..." />' +
+                    '<button type="button" id="dining-clear" class="search-clear' + (state.diningQuery ? " show" : "") + '" data-clear-search="1" aria-label="清除搜尋">✕</button>' +
+                  "</div>" +
+                  '<div class="sub-scroll" style="margin-top:10px;">' + pills + "</div>" +
+                "</div>" +
+                '<div class="stack" id="dining-results"></div>' +
+              "</div>"
+            );
+          }
 
-          var dayBtn = el.closest("[data-day]");
-          if (dayBtn) { state.day = dayBtn.getAttribute("data-day"); render(); return; }
+          /* ==================== TAB 5: 聖誕活動 (6 選) ==================== */
+          function viewChristmas() {
+            var cards = CHRISTMAS_LIST.map(function (ev) {
+              return (
+                '<article class="info-card">' +
+                  "<div>" +
+                    '<div class="poster-band ' + esc(ev.cls) + '">' +
+                      '<div><div class="poster-title">' + esc(ev.name) + '</div><div class="poster-sub">' + esc(ev.date) + "</div></div>" +
+                      '<div class="poster-icon">' + ev.icon + "</div>" +
+                    "</div>" +
+                    '<div class="badge-row"><span class="badge b-vermilion">' + esc(ev.fee) + "</span></div>" +
+                    '<p class="item-desc" style="margin-bottom:7px;">' + esc(ev.desc) + "</p>" +
+                    '<div class="meta-line"><span class="meta-strong">📍 地點：</span>' + esc(ev.place) + "</div>" +
+                    '<div class="meta-line"><span class="meta-strong">🚇 交通：</span>' + esc(ev.trans) + "</div>" +
+                  "</div>" +
+                  '<div class="btn-row single"><a href="' + esc(ev.map) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 開啟 Google Maps 導航</a></div>' +
+                "</article>"
+              );
+            }).join("");
 
-          var dcatBtn = el.closest("[data-dcat]");
-          if (dcatBtn) { state.diningCat = dcatBtn.getAttribute("data-dcat"); render(); return; }
+            return (
+              '<div class="stack">' +
+                '<div class="card">' +
+                  '<span class="kicker vermilion">TOKYO WINTER LIMITED EVENTS · 2026</span>' +
+                  '<h2 class="section-title">🎄 2026 東京冬日聖誕限定活動（6 選）</h2>' +
+                  '<p class="section-desc">完整收錄 12/16 – 12/24 旅程期間的 6 大東京限定煙火、燈光節、藍燈光廊與聖誕市集。</p>' +
+                "</div>" +
+                '<div class="grid-2">' + cards + "</div>" +
+              "</div>"
+            );
+          }
 
-          var mcatBtn = el.closest("[data-mcat]");
-          if (mcatBtn) { state.mallCat = mcatBtn.getAttribute("data-mcat"); render(); return; }
+          /* ==================== TAB 6: 質感手信 (9 選) ==================== */
+          function viewSouvenirs() {
+            var cards = SOUVENIRS_LIST.map(function (s) {
+              return (
+                '<article class="info-card">' +
+                  "<div>" +
+                    '<div class="pkg-block ' + esc(s.theme) + '">' +
+                      '<div><div class="pkg-brand">' + esc(s.en) + '</div><div class="pkg-sub">' + esc(s.sub) + "</div></div>" +
+                      '<div class="pkg-emblem">' + s.icon + "</div>" +
+                    "</div>" +
+                    '<h3 class="item-title">' + esc(s.name) + "</h3>" +
+                    '<div class="meta-line"><span class="meta-strong">購買地點：</span>' + esc(s.where) + "</div>" +
+                    '<p class="item-desc" style="margin-top:5px;">' + esc(s.desc) + "</p>" +
+                  "</div>" +
+                  '<div class="btn-row">' +
+                    '<a href="' + gImg(s.q) + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold">🔍 查看官方實品圖</a>' +
+                    '<a href="' + esc(s.map) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 Google Maps</a>' +
+                  "</div>" +
+                "</article>"
+              );
+            }).join("");
 
-          var chk = el.closest("[data-check]");
-          if (chk) {
-            var id = chk.getAttribute("data-check");
-            var map = loadChecks();
-            map[id] = !map[id];
-            saveChecks(map);
+            return (
+              '<div class="stack">' +
+                '<div class="card">' +
+                  '<span class="kicker">CURATED LUXURY TOKYO SOUVENIRS</span>' +
+                  '<h2 class="section-title">🎁 質感手信精選（9 選）</h2>' +
+                  '<p class="section-desc">精選小眾奢華與限定感十足的東京伴手禮，點擊即可快速查看官方實品圖與購買地點導航。</p>' +
+                "</div>" +
+                '<div class="grid-2">' + cards + "</div>" +
+              "</div>"
+            );
+          }
+
+          /* ==================== TAB 7: 保養·服飾·購物 ==================== */
+          function viewShopping() {
+            var skinHtml = SKINCARE_LIST.map(function (k) {
+              return (
+                '<article class="info-card">' +
+                  "<div>" +
+                    '<div class="badge-row"><span class="badge b-gold">' + esc(k.tag) + "</span></div>" +
+                    '<h3 class="item-title">' + esc(k.name) + "</h3>" +
+                    '<div class="meta-line"><span class="meta-strong">購買地點：</span>' + esc(k.where) + "</div>" +
+                    '<p class="item-desc" style="margin-top:5px;">' + esc(k.desc) + "</p>" +
+                  "</div>" +
+                  '<div class="btn-row">' +
+                    '<a href="' + gImg(k.q) + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold">🔍 查看實品圖</a>' +
+                    '<a href="' + esc(k.map) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 Google Maps</a>' +
+                  "</div>" +
+                "</article>"
+              );
+            }).join("");
+
+            var fashionHtml = FASHION_LIST.map(function (f, i) {
+              return (
+                '<article class="info-card">' +
+                  "<div>" +
+                    '<div class="badge-row"><span class="badge b-ink">NO.0' + (i + 1) + '</span><span class="badge b-soft">📍 ' + esc(f.area) + "</span></div>" +
+                    '<h3 class="item-title">' + esc(f.name) + "</h3>" +
+                    '<p class="item-desc">' + esc(f.desc) + "</p>" +
+                  "</div>" +
+                  '<div class="btn-row single"><a href="' + esc(f.map) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 Google Maps 導航</a></div>' +
+                "</article>"
+              );
+            }).join("");
+
+            var mCats = [
+              { id: "all", label: "全部 (" + MALLS_LIST.length + ")" },
+              { id: "mall", label: "百貨商場 (" + MALLS_LIST.filter(function (m) { return m.cat === "mall"; }).length + ")" },
+              { id: "donki", label: "唐吉訶德 (" + MALLS_LIST.filter(function (m) { return m.cat === "donki"; }).length + ")" },
+              { id: "super", label: "超市家電 (" + MALLS_LIST.filter(function (m) { return m.cat === "super"; }).length + ")" }
+            ];
+            var mPills = mCats.map(function (c) {
+              return '<button type="button" class="pill-btn' + (state.mallCat === c.id ? " active" : "") + '" data-mcat="' + esc(c.id) + '">' + esc(c.label) + "</button>";
+            }).join("");
+
+            var mHtml = MALLS_LIST.filter(function (m) {
+              return state.mallCat === "all" || m.cat === state.mallCat;
+            }).map(function (m) {
+              var bCls = m.cat === "donki" ? "b-vermilion" : m.cat === "super" ? "b-gold" : "b-ink";
+              return (
+                '<article class="info-card">' +
+                  "<div>" +
+                    '<div class="badge-row"><span class="badge ' + bCls + '">' + esc(m.type) + '</span><span class="badge b-soft">📍 ' + esc(m.area) + "</span></div>" +
+                    '<h3 class="item-title">' + esc(m.name) + "</h3>" +
+                    '<div class="meta-line"><span class="meta-strong">🕒 營業：</span>' + esc(m.hrs) + "</div>" +
+                    '<p class="item-desc" style="margin-top:5px;">' + esc(m.desc) + "</p>" +
+                  "</div>" +
+                  '<div class="btn-row single"><a href="' + esc(m.map) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">📍 Google Maps 導航</a></div>' +
+                "</article>"
+              );
+            }).join("");
+
+            return (
+              '<div class="stack">' +
+                '<div class="card">' +
+                  '<span class="kicker">SECTION 1 · LUXURY SKINCARE &amp; FRAGRANCE</span>' +
+                  '<h2 class="section-title">💎 頂級保養與香氛精選（9 選）</h2>' +
+                  '<p class="section-desc">精選頂級護膚專櫃、再生醫學抗老、高純度 NMN 與小眾香氛。</p>' +
+                "</div>" +
+                '<div class="grid-2">' + skinHtml + "</div>" +
+
+                '<div class="card">' +
+                  '<span class="kicker vermilion">SECTION 2 · JAPANESE DESIGNER FASHION</span>' +
+                  '<h2 class="section-title">👗 東京必逛服飾與設計師選物（8 選）</h2>' +
+                  '<p class="section-desc">涵蓋南青山、表參道、銀座、原宿與新宿指標設計師旗艦店與選物名舖。</p>' +
+                "</div>" +
+                '<div class="grid-2">' + fashionHtml + "</div>" +
+
+                '<div class="card">' +
+                  '<span class="kicker">SECTION 3 · MALLS, DONKI &amp; SUPERMARKETS</span>' +
+                  '<h2 class="section-title">🛍️ 大型商場、唐吉訶德與超市家電（16 處）</h2>' +
+                  '<div class="sub-scroll" style="margin-top:10px;">' + mPills + "</div>" +
+                "</div>" +
+                '<div class="grid-2">' + mHtml + "</div>" +
+              "</div>"
+            );
+          }
+
+          /* ==================== TAB 8: 優惠券 ==================== */
+          function viewCoupons() {
+            var cards = COUPONS_LIST.map(function (c, i) {
+              return (
+                '<article class="info-card">' +
+                  "<div>" +
+                    '<div class="badge-row"><span class="badge b-vermilion">' + esc(c.discount) + "</span></div>" +
+                    '<h3 class="item-title">' + esc(c.store) + "</h3>" +
+                    '<p class="item-desc">' + esc(c.desc) + "</p>" +
+                  "</div>" +
+                  '<div class="btn-row">' +
+                    '<button type="button" class="btn btn-vermilion" data-coupon="' + i + '">🔍 全螢幕白底條碼</button>' +
+                    '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-ink">官方電子券 ↗</a>' +
+                  "</div>" +
+                "</article>"
+              );
+            }).join("");
+
+            return (
+              '<div class="stack">' +
+                '<div class="card">' +
+                  '<span class="kicker vermilion">TAX-FREE &amp; SHOPPING COUPONS</span>' +
+                  '<h2 class="section-title">🎟️ 旅客專屬免稅優惠券（5 選）</h2>' +
+                  '<p class="section-desc">結帳時請出示<strong>護照正本</strong>，點擊「全螢幕白底條碼」即可開啟高對比白底視窗供掃描。</p>' +
+                "</div>" +
+                '<div class="grid-2">' + cards + "</div>" +
+              "</div>"
+            );
+          }
+
+          /* ==================== 主渲染控制器 ==================== */
+          function render() {
+            renderTabs();
+            var root = document.getElementById("app-content");
+            if (!root) return;
+
+            if (state.tab === "overview") {
+              root.innerHTML = overviewTemplate;
+              var ckRoot = document.getElementById("checklist-root");
+              if (ckRoot) ckRoot.innerHTML = buildChecklistHtml();
+              return;
+            }
+
+            var views = {
+              itinerary: viewItinerary,
+              onsen: viewOnsen,
+              dining: viewDining,
+              christmas: viewChristmas,
+              souvenirs: viewSouvenirs,
+              shopping: viewShopping,
+              coupons: viewCoupons
+            };
+
+            root.innerHTML = (views[state.tab] || viewItinerary)();
+            if (state.tab === "dining") {
+              renderDiningResultsOnly();
+            }
+          }
+
+          function switchTab(id) {
+            state.tab = id;
             render();
-            return;
+            window.scrollTo({ top: 0, behavior: "smooth" });
           }
 
-          var cpBtn = el.closest("[data-coupon]");
-          if (cpBtn) { openCouponModal(Number(cpBtn.getAttribute("data-coupon"))); return; }
-        });
+          function openCouponModal(idx) {
+            var c = COUPONS_LIST[idx];
+            if (!c) return;
+            document.getElementById("m-store").textContent = c.store;
+            document.getElementById("m-discount").textContent = c.discount;
+            document.getElementById("m-code").textContent = c.code;
+            document.getElementById("m-desc").textContent = c.desc;
+            document.getElementById("m-note").textContent = "💡 使用提醒：" + c.note;
+            document.getElementById("m-link").setAttribute("href", c.url);
+            document.getElementById("coupon-modal").classList.add("open");
+          }
 
-        /* 初始化首次渲染 */
-        render();
-      } catch (err) {
-        console.error("App initialization error:", err);
-      }
-    });
+          /* 全域安全事件委派（點擊） */
+          document.body.addEventListener("click", function (e) {
+            try {
+              var el = e.target;
+              if (!el || !el.closest) return;
+              if (el.closest("[data-stop]")) return;
+
+              if (el.closest("[data-close-modal]") || el.id === "coupon-modal") {
+                document.getElementById("coupon-modal").classList.remove("open");
+                return;
+              }
+
+              if (el.closest("[data-go-sos]")) {
+                if (state.tab !== "overview") {
+                  state.tab = "overview";
+                  render();
+                }
+                setTimeout(function () {
+                  var sos = document.getElementById("emergency-section");
+                  if (sos) sos.scrollIntoView({ behavior: "smooth" });
+                }, 60);
+                return;
+              }
+
+              var tabBtn = el.closest("[data-tab]");
+              if (tabBtn) { switchTab(tabBtn.getAttribute("data-tab")); return; }
+
+              var jumpBtn = el.closest("[data-jump-tab]");
+              if (jumpBtn) { switchTab(jumpBtn.getAttribute("data-jump-tab")); return; }
+
+              var dayBtn = el.closest("[data-day]");
+              if (dayBtn) { state.day = dayBtn.getAttribute("data-day"); render(); return; }
+
+              var ocatBtn = el.closest("[data-ocat]");
+              if (ocatBtn) { state.onsenCat = ocatBtn.getAttribute("data-ocat"); render(); return; }
+
+              var dcatBtn = el.closest("[data-dcat]");
+              if (dcatBtn) { state.diningCat = dcatBtn.getAttribute("data-dcat"); render(); return; }
+
+              if (el.closest("[data-clear-search]")) {
+                state.diningQuery = "";
+                var inp = document.getElementById("dining-search");
+                if (inp) { inp.value = ""; inp.focus(); }
+                renderDiningResultsOnly();
+                return;
+              }
+
+              var mcatBtn = el.closest("[data-mcat]");
+              if (mcatBtn) { state.mallCat = mcatBtn.getAttribute("data-mcat"); render(); return; }
+
+              var chk = el.closest("[data-check]");
+              if (chk) {
+                var id = chk.getAttribute("data-check");
+                var map = loadChecks();
+                map[id] = !map[id];
+                saveChecks(map);
+                var ckRoot = document.getElementById("checklist-root");
+                if (ckRoot) ckRoot.innerHTML = buildChecklistHtml();
+                return;
+              }
+
+              var cpBtn = el.closest("[data-coupon]");
+              if (cpBtn) { openCouponModal(Number(cpBtn.getAttribute("data-coupon"))); return; }
+            } catch (err) {
+              console.error("Click handler error:", err);
+            }
+          });
+
+          /* 全域事件委派（美食圖鑑即時搜尋輸入） */
+          document.body.addEventListener("input", function (e) {
+            try {
+              if (e.target && e.target.id === "dining-search") {
+                state.diningQuery = e.target.value;
+                renderDiningResultsOnly();
+              }
+            } catch (err) {
+              console.error("Input handler error:", err);
+            }
+          });
+
+          /* 首次水合 Tab 1 行前檢查清單 */
+          var initialChecklist = document.getElementById("checklist-root");
+          if (initialChecklist) {
+            initialChecklist.innerHTML = buildChecklistHtml();
+          }
+        } catch (err) {
+          console.error("App init error:", err);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
