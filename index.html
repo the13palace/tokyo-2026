@@ -132,7 +132,7 @@
     }
     .hero-sub { font-size: 15.5px; color: #EAE2D3; margin-top: 8px; }
 
-    /* ==================== 14 大獨立主分頁（唯一導航列・上下換行） ==================== */
+    /* ==================== 18 大獨立主分頁（唯一導航列・上下換行） ==================== */
     .nav-wrap {
       background: linear-gradient(180deg, #FFFFFF 0%, #FBF8F1 100%);
       border-bottom: 1.5px solid var(--line);
@@ -159,6 +159,11 @@
       background: var(--gold-soft);
       border-color: var(--gold);
       color: #6B4B13;
+    }
+    .tab-btn.highlight-sos {
+      background: var(--red-soft);
+      border-color: #E3A5A0;
+      color: var(--red);
     }
     .tab-btn.active {
       background: linear-gradient(135deg, var(--pine) 0%, #244C38 100%);
@@ -254,6 +259,42 @@
     .alert-red { background: var(--red-soft); border-color: #EBB8B4; color: #7C1D18; }
     .alert-green { background: var(--green-soft); border-color: #B4DBC7; color: #16442E; }
     .alert-blue { background: var(--blue-soft); border-color: #B4D3EC; color: #193D5C; }
+
+    /* ==================== 日文指指卡專屬樣式 ==================== */
+    .jp-card-box {
+      background: #FFFDF9;
+      border: 2px solid var(--pine);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 10px;
+    }
+    .jp-big {
+      font-size: clamp(20px, 4.2vw, 26px);
+      font-weight: 900;
+      color: #111111;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .jp-sub {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .nozzle-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .nozzle-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+    .nozzle-red { background: #C9302C; }
+    .nozzle-yellow { background: #C98A00; }
+    .nozzle-green { background: #1E7E45; }
 
     /* ==================== 詳細登機證風格機票卡片 ==================== */
     .boarding-card {
@@ -551,14 +592,18 @@
     </div>
   </header>
 
-  <!-- ==================== 14 大獨立主分頁（唯一導航列・上下換行） ==================== -->
+  <!-- ==================== 18 大獨立主分頁（唯一導航列・上下換行） ==================== -->
   <nav class="nav-wrap" aria-label="主導航">
     <div class="nav-inner" id="main-nav">
       <button type="button" class="tab-btn active" data-tab="overview">✈️ 總覽＆機票</button>
       <button type="button" class="tab-btn highlight-fx" data-tab="fx">💱 實時匯率</button>
+      <button type="button" class="tab-btn highlight-sos" data-tab="emergency">🆘 緊急聯絡</button>
+      <button type="button" class="tab-btn" data-tab="jpcard">🗣️ 日文指指卡</button>
       <button type="button" class="tab-btn" data-tab="stay">🏡 住宿＆民宿房規</button>
       <button type="button" class="tab-btn" data-tab="itinerary">🗓️ 九日行程</button>
       <button type="button" class="tab-btn" data-tab="dining">🍜 美食餐廳</button>
+      <button type="button" class="tab-btn" data-tab="budget">💰 餐廳預付分帳</button>
+      <button type="button" class="tab-btn" data-tab="parking">🅿️ 自駕停車</button>
       <button type="button" class="tab-btn" data-tab="xmas">🎄 聖誕點燈</button>
       <button type="button" class="tab-btn" data-tab="disney">🌋 迪士尼海洋</button>
       <button type="button" class="tab-btn" data-tab="taxfree">🧾 2026 退稅指南</button>
@@ -591,7 +636,7 @@
         </div>
       </div>
 
-      <!-- 澳門往返東京航班資訊（已刪除 12/18 與 12/23 冗餘卡片） -->
+      <!-- 澳門往返東京航班資訊 -->
       <div class="card accent-blue">
         <div class="card-title">🎫 澳門航空 澳門 ⇄ 東京成田 航班時刻表</div>
 
@@ -681,7 +726,7 @@
             <li><strong>必帶雙證件：</strong>駕駛人務必同時攜帶<strong>國際駕照（IDP）＋ 澳門駕照正本 ＋ 護照</strong>。</li>
             <li><strong>右駕左行口訣：</strong>「左轉轉小彎、右轉轉大彎」，雨刷與方向燈位置與澳門相反。</li>
             <li><strong>高速公路 ETC 卡：</strong>前往御殿場（東名高速）與迪士尼（首都高）必備 ETC 卡免排人工收費道。</li>
-            <li><strong>停車鐵則：</strong>東京市區（尤其新宿歌舞伎町、銀座）嚴禁路邊臨停，請直接導航停入 <strong>Times／三井のリパーク</strong> 或百貨停車場。</li>
+            <li><strong>停車＆加油：</strong>詳情請直接查看上方獨立分頁「<strong>🅿️ 自駕停車</strong>」與「<strong>🗣️ 日文指指卡</strong>」。</li>
           </ul>
         </div>
       </div>
@@ -691,7 +736,7 @@
       <div class="card" id="checklist-box" style="padding:8px 14px;"></div>
     </section>
 
-    <!-- ========== TAB 2：實時匯率換算器（獨立顯眼分頁） ========== -->
+    <!-- ========== TAB 2：實時匯率換算器 ========== -->
     <section id="panel-fx" class="tab-panel">
       <h2 class="section-title">💱 實時匯率換算器（每 60 秒自動連線更新）</h2>
 
@@ -764,40 +809,52 @@
       </div>
     </section>
 
-    <!-- ========== TAB 3：住宿＆上落合民宿完整房規 ========== -->
+    <!-- ========== TAB 3：🆘 緊急聯絡與求助專區（新增獨立分頁） ========== -->
+    <section id="panel-emergency" class="tab-panel"></section>
+
+    <!-- ========== TAB 4：🗣️ 餐廳＆自駕日文指指卡（新增獨立分頁） ========== -->
+    <section id="panel-jpcard" class="tab-panel"></section>
+
+    <!-- ========== TAB 5：🏡 住宿＆上落合民宿完整房規 ========== -->
     <section id="panel-stay" class="tab-panel"></section>
 
-    <!-- ========== TAB 4：九日行程 ========== -->
+    <!-- ========== TAB 6：🗓️ 九日行程 ========== -->
     <section id="panel-itinerary" class="tab-panel"></section>
 
-    <!-- ========== TAB 5：美食餐廳 ========== -->
+    <!-- ========== TAB 7：🍜 美食餐廳 ========== -->
     <section id="panel-dining" class="tab-panel"></section>
 
-    <!-- ========== TAB 6：聖誕點燈 ========== -->
+    <!-- ========== TAB 8：💰 已訂餐廳預付費用＆人均分帳小計（新增獨立分頁） ========== -->
+    <section id="panel-budget" class="tab-panel"></section>
+
+    <!-- ========== TAB 9：🅿️ 自駕停車與收費提醒速查（新增獨立分頁） ========== -->
+    <section id="panel-parking" class="tab-panel"></section>
+
+    <!-- ========== TAB 10：🎄 聖誕點燈 ========== -->
     <section id="panel-xmas" class="tab-panel"></section>
 
-    <!-- ========== TAB 7：迪士尼海洋 ========== -->
+    <!-- ========== TAB 11：🌋 迪士尼海洋 ========== -->
     <section id="panel-disney" class="tab-panel"></section>
 
-    <!-- ========== TAB 8：2026 退稅指南 ========== -->
+    <!-- ========== TAB 12：🧾 2026 退稅指南 ========== -->
     <section id="panel-taxfree" class="tab-panel"></section>
 
-    <!-- ========== TAB 9：寄物回澳門 ========== -->
+    <!-- ========== TAB 13：📦 寄物回澳門 ========== -->
     <section id="panel-post" class="tab-panel"></section>
 
-    <!-- ========== TAB 10：超市・商場・免稅店 ========== -->
+    <!-- ========== TAB 14：🛒 超市・商場・免稅店 ========== -->
     <section id="panel-malls" class="tab-panel"></section>
 
-    <!-- ========== TAB 11：夾公仔＆扭蛋 ========== -->
+    <!-- ========== TAB 15：🧸 夾公仔＆扭蛋 ========== -->
     <section id="panel-arcade" class="tab-panel"></section>
 
-    <!-- ========== TAB 12：服飾＆保養品 ========== -->
+    <!-- ========== TAB 16：👗 服飾＆保養品 ========== -->
     <section id="panel-fashion" class="tab-panel"></section>
 
-    <!-- ========== TAB 13：質感手信 (19) ========== -->
+    <!-- ========== TAB 17：🎁 質感手信 (19) ========== -->
     <section id="panel-souvenir" class="tab-panel"></section>
 
-    <!-- ========== TAB 14：優惠券＆VIP 卡 ========== -->
+    <!-- ========== TAB 18：🎟️ 優惠券＆VIP 卡 ========== -->
     <section id="panel-coupons" class="tab-panel"></section>
 
   </main>
@@ -805,19 +862,19 @@
   <!-- 右下角一鍵回頂部 -->
   <button type="button" class="fab-top" id="fab-top-btn">↑ 頂部導航</button>
 
-  <!-- 高對比白底免稅優惠券彈窗 -->
+  <!-- 高對比白底彈窗（支援優惠券條碼 ＆ 日文指指卡全螢幕放大） -->
   <div class="modal-overlay" id="coupon-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-box">
       <div id="modal-store" style="font-size:14px;font-weight:800;color:var(--gold);letter-spacing:0.08em;">TAX-FREE COUPON</div>
       <h3 id="modal-title" style="font-size:22px;font-weight:800;margin:6px 0;color:#111;"></h3>
       <div id="modal-discount" style="font-size:26px;font-weight:900;color:var(--red);margin:6px 0;"></div>
       <p id="modal-desc" style="font-size:15px;color:#333;line-height:1.6;"></p>
-      <div class="barcode-mock">
+      <div class="barcode-mock" id="modal-barcode-wrap">
         <div class="barcode-bars"></div>
         <div id="modal-code" style="font-family:monospace;font-size:16px;font-weight:800;letter-spacing:0.15em;color:#111;"></div>
       </div>
-      <p style="font-size:13.5px;color:#666;margin-bottom:16px;">結帳時請同時出示實體護照與此優惠畫面（實際折扣以門市現場公告為準）。</p>
-      <button type="button" class="btn btn-dark" id="modal-close-btn" style="width:100%;">關閉優惠券</button>
+      <p id="modal-foot" style="font-size:13.5px;color:#666;margin-bottom:16px;">結帳時請同時出示實體護照與此優惠畫面（實際折扣以門市現場公告為準）。</p>
+      <button type="button" class="btn btn-dark" id="modal-close-btn" style="width:100%;">關閉視窗</button>
     </div>
   </div>
 
@@ -836,7 +893,9 @@
         rateTime: "預設基準",
         taxRate: 10,
         taxFee: 0,
-        taxPrice: 20000
+        taxPrice: 20000,
+        splitJpy: 30000,
+        splitPax: 6
       };
 
       function esc(str) {
@@ -912,6 +971,7 @@
           qTable.innerHTML = rows;
         }
         updateTaxCalc();
+        updateBudgetUI();
       }
 
       function setFxStatus(cls, text) {
@@ -1021,7 +1081,164 @@
         }
       }
 
-      /* ==================== 3. TAB 3：住宿＆上落合民宿完整房規 ==================== */
+      /* ==================== 3. TAB 3：🆘 緊急聯絡與求助專區 ==================== */
+      function renderEmergency() {
+        var panel = document.getElementById("panel-emergency");
+        if (!panel) return;
+        panel.innerHTML =
+          '<h2 class="section-title">🆘 緊急聯絡與求助專區（一鍵直撥）</h2>' +
+          '<div class="alert-box alert-red"><strong>🚨 自駕遇事故鐵則：</strong>哪怕只是輕微擦撞停車場柱子或護欄，<strong>切勿自行私了或駛離現場！</strong>請立即依序：① 確保人員安全並移至安全處 ➔ ② 撥打 <strong>110 報警</strong> 取得事故證明（否則租車保險不理賠！）➔ ③ 聯絡租車公司緊急救援專線。</div>' +
+
+          '<h3 class="sub-heading">📞 日本當地緊急電話（手機點按即可撥號）</h3>' +
+          '<div class="grid-3">' +
+            '<div class="card accent-red">' +
+              '<div class="badge-row"><span class="badge red">報警・車禍・遺失</span></div>' +
+              '<div class="card-title">日本警察局：110</div>' +
+              '<p class="card-text">交通事故、財物遺失或遇險時撥打（日本境內免費直撥，可要求中文翻譯轉接）。</p>' +
+              '<div class="btn-row"><a class="btn btn-red" style="width:100%;" href="tel:110">📞 立即撥打 110</a></div>' +
+            "</div>" +
+            '<div class="card accent-red">' +
+              '<div class="badge-row"><span class="badge red">救護車・火警</span></div>' +
+              '<div class="card-title">日本救護／消防：119</div>' +
+              '<p class="card-text">突發急病、受傷需叫救護車或遇火警時撥打（日本救護車為免費公共服務）。</p>' +
+              '<div class="btn-row"><a class="btn btn-red" style="width:100%;" href="tel:119">🚑 立即撥打 119</a></div>' +
+            "</div>" +
+            '<div class="card accent-blue">' +
+              '<div class="badge-row"><span class="badge blue">24H 全中文支援</span></div>' +
+              '<div class="card-title">日本觀光廳旅遊熱線</div>' +
+              '<p class="card-text"><strong>050-3816-2787</strong><br />全年 24 小時提供中文協助：看醫生找醫院、車禍翻譯、迷路或突發災情皆可撥打！</p>' +
+              '<div class="btn-row"><a class="btn btn-blue" style="width:100%;" href="tel:05038162787">📞 撥打 24H 中文熱線</a></div>' +
+            "</div>" +
+          "</div>" +
+
+          '<h3 class="sub-heading">🇲🇴 澳門＆🇸🇬 新加坡領事與旅遊緊急支援</h3>' +
+          '<div class="grid-3">' +
+            '<div class="card accent-gold">' +
+              '<div class="badge-row"><span class="badge gold">🇲🇴 澳門居民 24H 熱線</span></div>' +
+              '<div class="card-title">澳門旅遊危機協助熱線</div>' +
+              '<p class="card-text"><strong>+853 2833 3000</strong><br />澳門旅遊局 24 小時專線，護照遺失或境外突發緊急事件可即時聯繫求助。</p>' +
+              '<div class="btn-row"><a class="btn btn-gold" style="width:100%;" href="tel:+85328333000">📞 撥打 +853 2833 3000</a></div>' +
+            "</div>" +
+            '<div class="card accent-gold">' +
+              '<div class="badge-row"><span class="badge gold">🇨🇳 中國駐日大使館（東京）</span></div>' +
+              '<div class="card-title">領事保護與協助（24H）</div>' +
+              '<p class="card-text"><strong>+81-3-6450-2195</strong>（東京領保）<br />全球領保熱線：<strong>+86-10-12308</strong><br />地址：港區元麻布 3-4-33（補辦旅行證件用）。</p>' +
+              '<div class="btn-row"><a class="btn btn-dark" style="width:100%;" href="tel:+81364502195">📞 撥打東京領保專線</a></div>' +
+            "</div>" +
+            '<div class="card accent-green">' +
+              '<div class="badge-row"><span class="badge green">🇸🇬 新加坡駐東京大使館（肥Q 備查）</span></div>' +
+              '<div class="card-title">Embassy of Singapore, Tokyo</div>' +
+              '<p class="card-text">館址：港區六本木 5-12-3<br />總機：<strong>+81-3-3586-9111</strong><br />24H 緊急電話：<strong>+81-90-5209-6848</strong></p>' +
+              '<div class="btn-row"><a class="btn btn-dark" style="width:100%;" href="tel:+819052096848">📞 撥打新加坡 24H 急線</a></div>' +
+            "</div>" +
+          "</div>" +
+
+          '<h3 class="sub-heading">🚗 租車救援、民宿房東與重要地址備忘</h3>' +
+          '<div class="card accent-blue">' +
+            '<div class="table-wrap"><table class="info-table"><tbody>' +
+              '<tr><th>租車緊急救援</th><td>請於 12/16 取車時將<strong>租車公司 24H 事故專線、保單號碼與車牌號碼</strong>拍照存於手機群組相簿；道路拖吊救援 JAF 專線：<strong>#8139</strong>。</td></tr>' +
+              '<tr><th>民宿房東聯絡</th><td><strong>Mari &amp; Miki</strong>（請透過預訂平台即時訊息聯絡，入住密碼與緊急電話見《入住須知 PDF》）。</td></tr>' +
+              '<tr><th>報警／叫車地址</th><td><strong>東京都新宿区上落合 3-32-8</strong>（〒161-0034｜Kamiochiai 3-32-8, Shinjuku-ku）</td></tr>' +
+              '<tr><th>御殿場飯店總機</th><td><strong>Fuji Speedway Hotel</strong>：<code>+81-550-20-1234</code>（靜岡縣駿東郡小山町大御神 645）</td></tr>' +
+              '<tr><th>信用卡掛失備忘</th><td>建議出發前把隨身信用卡背面的海外掛失電話拍照留存，若遺失卡片可第一時間鎖卡。</td></tr>' +
+            "</tbody></table></div>" +
+          "</div>";
+      }
+
+      /* ==================== 4. TAB 4：🗣️ 餐廳＆自駕「日文指指卡」 ==================== */
+      var JP_CARDS = [
+        {
+          tag: "🍽️ 專屬忌口卡（Jack ＆ Gigi 餐廳點菜必出示）",
+          title: "不吃牡蠣、紫蘇（大葉）與芹菜",
+          jp: "アレルギーではありませんが、以下の食材が苦手です。抜いていただけますか？\n・牡蠣（かき）\n・大葉（しそ）\n・セロリ",
+          zh: "中文意思：「我們不是過敏，但不太吃以下食材，請問可以幫我們去掉嗎？・牡蠣 ・大葉（紫蘇） ・芹菜」",
+          accent: "accent-red"
+        },
+        {
+          tag: "⛽ 自駕加油必用（人工／自助加油站適用）",
+          title: "請幫我加滿一般無鉛汽油（Regular）",
+          jp: "レギュラー満タンでお願いします。\n（領収書をください）",
+          zh: "中文意思：「請幫我加滿一般汽油（Regular）。（請給我收據 — 還車核對用！）」",
+          accent: "accent-gold"
+        },
+        {
+          tag: "🧾 2026 免稅結帳出示卡",
+          title: "我要辦理免稅手續（附實體護照）",
+          jp: "免税（めんぜい）の手続きをお願いします。",
+          zh: "中文意思：「請問可以幫我辦理免稅手續嗎？」（2026 新制於門市先付含稅價並登記護照資料）",
+          accent: "accent-blue"
+        },
+        {
+          tag: "💳 餐廳／購物結帳常用語",
+          title: "請一起結帳 ／ 分開結帳 ／ 要購物袋",
+          jp: "・お会計をお願いします。（請結帳）\n・別々で払えますか？（請問可以分開付款嗎？）\n・袋をください。（請給我一個袋子）",
+          zh: "中文意思：結帳、詢問可否分帳刷卡、加購購物袋。",
+          accent: "accent-green"
+        },
+        {
+          tag: "🧸 夾公仔店員求助神器",
+          title: "請店員幫忙把公仔擺好夾一點",
+          jp: "すみません、取りやすくしてもらえますか？\n（初期位置に戻してください）",
+          zh: "中文意思：「不好意思，請問可以幫我擺好夾一點嗎？（或：請幫我放回初始位置）」",
+          accent: "accent-purple"
+        }
+      ];
+
+      function renderJpCard() {
+        var panel = document.getElementById("panel-jpcard");
+        if (!panel) return;
+
+        var cardsHtml = "";
+        for (var i = 0; i < JP_CARDS.length; i++) {
+          var c = JP_CARDS[i];
+          cardsHtml +=
+            '<div class="card ' + c.accent + '">' +
+              '<div class="badge-row"><span class="badge gold">' + esc(c.tag) + "</span></div>" +
+              '<div class="card-title">' + esc(c.title) + "</div>" +
+              '<div class="jp-card-box">' +
+                '<div class="jp-big">' + esc(c.jp).replace(/\n/g, "<br />") + "</div>" +
+                '<div class="jp-sub">' + esc(c.zh) + "</div>" +
+              "</div>" +
+              '<div class="btn-row">' +
+                '<button type="button" class="btn btn-dark" data-jp-idx="' + i + '">🔍 全螢幕大字出示給店員看</button>' +
+              "</div>" +
+            "</div>";
+        }
+
+        panel.innerHTML =
+          '<h2 class="section-title">🗣️ 餐廳＆自駕「日文指指卡」（點按可大字全螢幕出示）</h2>' +
+          '<div class="alert-box alert-gold">💡 <strong>使用秘訣：</strong>餐廳點菜、加油站或夾公仔時，直接點「<strong>🔍 全螢幕大字出示</strong>」把手機遞給日本店員看，零語言障礙超優雅！</div>' +
+
+          /* 自助加油油槍顏色圖解 */
+          '<div class="card accent-red">' +
+            '<div class="card-title">⛽ 日本自駕加油站「油槍顏色」速查（千萬別加錯油！）</div>' +
+            '<p class="card-text">日本租賃一般乘用車／7–8 人座休旅車 <strong>99% 都是加「紅色 Regular 一般汽油」</strong>（取車時請務必與租車公司再次確認油蓋貼紙）。</p>' +
+            '<div class="nozzle-row">' +
+              '<div class="nozzle-box nozzle-red">🔴 紅色油槍：レギュラー (Regular)<br /><span style="font-size:13.5px;font-weight:500;">一般無鉛汽油（大多數租車用這個！）</span></div>' +
+              '<div class="nozzle-box nozzle-yellow">🟡 黃色油槍：ハイオク (High-Octane)<br /><span style="font-size:13.5px;font-weight:500;">高級汽油（進口車／跑車專用）</span></div>' +
+              '<div class="nozzle-box nozzle-green">🟢 綠色油槍：軽油 (Diesel)<br /><span style="font-size:13.5px;font-weight:500;">柴油（切勿誤加到汽油車！）</span></div>' +
+            "</div>" +
+          "</div>" +
+          cardsHtml;
+
+        var jpBtns = panel.querySelectorAll("[data-jp-idx]");
+        for (var k = 0; k < jpBtns.length; k++) {
+          jpBtns[k].addEventListener("click", function () {
+            var idx = parseInt(this.getAttribute("data-jp-idx"), 10);
+            var item = JP_CARDS[idx];
+            if (!item) return;
+            document.getElementById("modal-store").textContent = "JAPANESE POINTING CARD";
+            document.getElementById("modal-title").textContent = item.title;
+            document.getElementById("modal-discount").innerHTML = '<div style="font-size:22px;line-height:1.55;color:#111;text-align:left;background:#FCF9F3;padding:16px;border-radius:12px;border:2px solid #1B3B2B;">' + esc(item.jp).replace(/\n/g, "<br />") + "</div>";
+            document.getElementById("modal-desc").textContent = item.zh;
+            document.getElementById("modal-barcode-wrap").style.display = "none";
+            document.getElementById("modal-foot").textContent = "請直接將此畫面出示給日本店員閱讀。";
+            document.getElementById("coupon-modal").className = "modal-overlay open";
+          });
+        }
+      }
+
+      /* ==================== 5. TAB 5：住宿＆上落合民宿完整房規 ==================== */
       function renderStay() {
         var panel = document.getElementById("panel-stay");
         if (!panel) return;
@@ -1073,7 +1290,7 @@
           "</div>";
       }
 
-      /* ==================== 4. TAB 4：九日行程 ==================== */
+      /* ==================== 6. TAB 6：九日行程 ==================== */
       function renderItinerary() {
         var days = [
           {
@@ -1195,16 +1412,16 @@
         }
       }
 
-      /* ==================== 5. TAB 5：美食餐廳（置頂分類＋Tabelog 直達） ==================== */
+      /* ==================== 7. TAB 7：美食餐廳 ==================== */
       var BOOKED_DINING = [
-        { name: "Omino Shizuku（八重洲）", date: "12/16 (D1) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "5 人", code: "2GWTVAMX", fee: "¥1,950", drive: "距民宿 12.6 km・約 32 分", addr: "中央區八重洲 1-6-1 周邊（東京站八重洲口）", note: "丸之內仲通點燈結束後步行即可抵達，人氣高質感燒鳥名店。", q: "Omino Shizuku 八重洲", t: "おみの 雫" },
-        { name: "Tsurutontan 六本木（烏冬）", date: "12/17 (D2) 13:00 午餐", status: "⏳ 待確認 Pending", booked: false, pax: "6 人", code: "—", fee: "—", drive: "距民宿 9.3 km・約 26 分", addr: "港區六本木 7-8-6 アクソール六本木 7F", note: "人氣巨碗創作烏冬，招牌明太子奶油烏冬必點（排定午餐，待確認）。", q: "つるとんたん 六本木", t: "つるとんたん 六本木" },
-        { name: "Sushiriku（すし陸・南青山）", date: "12/17 (D2) 20:15 晚餐", status: "⏳ 待確認 Pending", booked: false, pax: "6 人", code: "—", fee: "—", drive: "表參道點燈旁 5 分", addr: "港區南青山 4-9-30 1F", note: "南青山高評價江戶前壽司（排定晚餐，待確認）。", q: "すし陸 南青山", t: "すし陸" },
-        { name: "駒形前川 新丸ビル店（鰻魚飯）", date: "12/18 (D3) 12:30 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人", code: "FTZLYAKP6C", fee: "¥0", drive: "距民宿 11.7 km・約 27 分", addr: "千代田區丸之內 1-5-1 新丸之內大廈 5F", note: "創業逾 200 年江戶前炭烤鰻魚飯名店，東京站正對面超方便。", q: "駒形前川 新丸ビル店", t: "駒形前川 新丸ビル店" },
-        { name: "USHIGORO S.（烤肉・新宿）", date: "12/18 (D3) 20:30 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 龍少加入請核對）", code: "YCZ4DS", fee: "¥211,200", drive: "距民宿 4.3 km・約 16 分", addr: "新宿區新宿 3-17-10 Hulic & New Shinjuku 11F", note: "✅ 已回覆確認：全員可吃生肉及生蛋。頂級全包廂和牛燒肉。", q: "USHIGORO S. SHINJUKU", t: "USHIGORO S. SHINJUKU" },
-        { name: "Virtue（麻布十番）", date: "12/19 (D4) 12:00 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", code: "NCV3VF", fee: "¥165,000", drive: "距民宿 13.6 km・約 32 分", addr: "港區麻布十番周邊", note: "已預付訂金 ¥165,000 之麻布十番人氣名店，餐後順逛麻布台之丘。", q: "Virtue 麻布十番", t: "Virtue 麻布十番" },
-        { name: "keyakizaka（鐵板燒・六本木）", date: "12/19 (D4) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", code: "SDPJUK", fee: "¥15,120", drive: "距民宿 9.8 km・約 28 分", addr: "港區六本木 6-10-3 東京君悅酒店（Grand Hyatt Tokyo 4F）", note: "君悅酒店招牌高級鐵板燒，緊鄰六本木櫸坂聖誕點燈超順路。", q: "けやき坂 グランドハイアット東京", t: "けやき坂 グランドハイアット東京" },
-        { name: "Japanese cuisine Yamazaki（京橋）", date: "12/22 (D7) 18:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", code: "KALTTN", fee: "¥242,880（已預付 6 × ¥40,480）", drive: "距民宿 13.0 km・約 29 分", addr: "中央區京橋 2-6-7（📞 050-3138-2600）", note: "已確定預約【夜のコース】おまかせコース！已備註忌口：Jack 不吃牡蠣及大葉（紫蘇）、Gigi 不吃芹菜。", q: "Japanese cuisine Yamazaki 2-6-7 Kyobashi, Chuo-ku, Tokyo", t: "Japanese cuisine Yamazaki 京橋" }
+        { name: "Omino Shizuku（八重洲）", date: "12/16 (D1) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "5 人", paxNum: 5, feeNum: 1950, code: "2GWTVAMX", fee: "¥1,950", drive: "距民宿 12.6 km・約 32 分", addr: "中央區八重洲 1-6-1 周邊（東京站八重洲口）", note: "丸之內仲通點燈結束後步行即可抵達，人氣高質感燒鳥名店。", q: "Omino Shizuku 八重洲", t: "おみの 雫" },
+        { name: "Tsurutontan 六本木（烏冬）", date: "12/17 (D2) 13:00 午餐", status: "⏳ 待確認 Pending", booked: false, pax: "6 人", paxNum: 6, feeNum: 0, code: "—", fee: "—", drive: "距民宿 9.3 km・約 26 分", addr: "港區六本木 7-8-6 アクソール六本木 7F", note: "人氣巨碗創作烏冬，招牌明太子奶油烏冬必點（排定午餐，待確認）。", q: "つるとんたん 六本木", t: "つるとんたん 六本木" },
+        { name: "Sushiriku（すし陸・南青山）", date: "12/17 (D2) 20:15 晚餐", status: "⏳ 待確認 Pending", booked: false, pax: "6 人", paxNum: 6, feeNum: 0, code: "—", fee: "—", drive: "表參道點燈旁 5 分", addr: "港區南青山 4-9-30 1F", note: "南青山高評價江戶前壽司（排定晚餐，待確認）。", q: "すし陸 南青山", t: "すし陸" },
+        { name: "駒形前川 新丸ビル店（鰻魚飯）", date: "12/18 (D3) 12:30 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人", paxNum: 6, feeNum: 0, code: "FTZLYAKP6C", fee: "¥0", drive: "距民宿 11.7 km・約 27 分", addr: "千代田區丸之內 1-5-1 新丸之內大廈 5F", note: "創業逾 200 年江戶前炭烤鰻魚飯名店，東京站正對面超方便。", q: "駒形前川 新丸ビル店", t: "駒形前川 新丸ビル店" },
+        { name: "USHIGORO S.（烤肉・新宿）", date: "12/18 (D3) 20:30 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 龍少加入請核對）", paxNum: 6, feeNum: 211200, code: "YCZ4DS", fee: "¥211,200", drive: "距民宿 4.3 km・約 16 分", addr: "新宿區新宿 3-17-10 Hulic & New Shinjuku 11F", note: "✅ 已回覆確認：全員可吃生肉及生蛋。頂級全包廂和牛燒肉。", q: "USHIGORO S. SHINJUKU", t: "USHIGORO S. SHINJUKU" },
+        { name: "Virtue（麻布十番）", date: "12/19 (D4) 12:00 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", paxNum: 6, feeNum: 165000, code: "NCV3VF", fee: "¥165,000", drive: "距民宿 13.6 km・約 32 分", addr: "港區麻布十番周邊", note: "已預付訂金 ¥165,000 之麻布十番人氣名店，餐後順逛麻布台之丘。", q: "Virtue 麻布十番", t: "Virtue 麻布十番" },
+        { name: "keyakizaka（鐵板燒・六本木）", date: "12/19 (D4) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", paxNum: 6, feeNum: 15120, code: "SDPJUK", fee: "¥15,120", drive: "距民宿 9.8 km・約 28 分", addr: "港區六本木 6-10-3 東京君悅酒店（Grand Hyatt Tokyo 4F）", note: "君悅酒店招牌高級鐵板燒，緊鄰六本木櫸坂聖誕點燈超順路。", q: "けやき坂 グランドハイアット東京", t: "けやき坂 グランドハイアット東京" },
+        { name: "Japanese cuisine Yamazaki（京橋）", date: "12/22 (D7) 18:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", paxNum: 6, feeNum: 242880, code: "KALTTN", fee: "¥242,880（已預付 6 × ¥40,480）", drive: "距民宿 13.0 km・約 29 分", addr: "中央區京橋 2-6-7（📞 050-3138-2600）", note: "已確定預約【夜のコース】おまかせコース！已備註忌口：Jack 不吃牡蠣及大葉（紫蘇）、Gigi 不吃芹菜。", q: "Japanese cuisine Yamazaki 2-6-7 Kyobashi, Chuo-ku, Tokyo", t: "Japanese cuisine Yamazaki 京橋" }
       ];
 
       var SUPPER_GROUPS = [
@@ -1240,48 +1457,40 @@
       ];
 
       var DINING_LIST = [
-        /* 御殿場・河口湖名店（不含未預訂之 TROFEO / OYAMA） */
         { cat: "fuji", area: "御殿場 Outlets", name: "さわやか 御殿場 Outlets 店（炭烤漢堡排）", desc: "靜岡神級 100% 牛肉炭烤漢堡排！建議 10:00 前先去抽整理券再開始逛街。", t: "さわやか 御殿場", reg: "shizuoka" },
         { cat: "fuji", area: "御殿場", name: "名鉄菜館（御殿場高端中華）", desc: "靜岡御殿場老字號高級中華名店，空間寬敞雅緻，適合 7 人包廂聚餐。", t: "名鉄菜館", reg: "shizuoka" },
         { cat: "fuji", area: "御殿場", name: "CarneSio 御殿場（熟成和牛義式）", desc: "人氣東京燒烤名店進駐御殿場，炭烤和牛排與季節前菜水準極高。", t: "カルネジーオ 御殿場", reg: "shizuoka" },
         { cat: "fuji", area: "御殿場", name: "魚啓（超豪邁海鮮丼）", desc: "御殿場在地人氣海鮮食堂，超厚切刺身丼與巨無霸炸什錦 CP 值爆表。", t: "魚啓", reg: "shizuoka" },
         { cat: "fuji", area: "山中湖", name: "THE PARK 山中湖店（富士山鬆餅）", desc: "絕美無死角逆富士湖景配現烤厚舒芙蕾鬆餅，12/21 回程必停打卡！", t: "THE PARK 山中湖", reg: "yamanashi" },
         { cat: "fuji", area: "河口湖", name: "山麓園（古民家圍爐裏串燒）", desc: "150 年飛驒合掌古民家，炭火現烤香魚、鴨肉、和牛與餺飥麵，冬日氣氛一流。", t: "山麓園 河口湖", reg: "yamanashi" },
-        /* 壽司 */
         { cat: "sushi", area: "銀座", name: "銀座 久兵衛 本店", desc: "江戶前壽司傳奇名店，午間套餐性價比高且接待外賓親切。" },
         { cat: "sushi", area: "新宿", name: "鮨 ばんど", desc: "新宿區高分江戶前壽司，熟成魚料與紅醋飯平衡極佳。" },
         { cat: "sushi", area: "銀座", name: "立ち食い寿司 根室花まる 銀座店", desc: "北海道根室直送立食壽司，免預約快速品嚐肥美帆立貝與海膽。" },
         { cat: "sushi", area: "澀谷", name: "梅丘寿司の美登利 澀谷店", desc: "排隊名店！整條穴子壽司與豪華拼盤份量驚人。" },
         { cat: "sushi", area: "豐洲/銀座", name: "壽司大（Sushi Dai）", desc: "日本最具代表性市場壽司，新鮮度無可挑剔。" },
-        /* 燒肉・和牛 */
         { cat: "yakiniku", area: "南青山", name: "よろにく（Yoroniku）", desc: "東京預約困難級和牛名店，松露壽喜燒與焙茶刨冰必吃。" },
         { cat: "yakiniku", area: "新宿", name: "焼肉 ジャンボ（Jambo）", desc: "野原燒創始名店，A5 和牛沾濃郁蛋液入口即化。" },
         { cat: "yakiniku", area: "銀座", name: "人形町今半 銀座店（壽喜燒）", desc: "百年壽喜燒老舖，專人桌邊現涮頂級黑毛和牛。" },
         { cat: "yakiniku", area: "六本木", name: "KINTAN 六本木燒肉", desc: "時尚無煙燒肉，熟成牛舌與松露生牛肉極受歡迎。" },
         { cat: "yakiniku", area: "新宿", name: "六歌仙 新宿西口店", desc: "頂級和牛與帝王蟹吃到飽名店，適合大胃王聚餐。" },
-        /* 天婦羅・日料 */
         { cat: "washoku", area: "銀座", name: "てんぷら 近藤（Tempura Kondo）", desc: "米其林二星天婦羅大師，超厚地瓜天婦羅必點。" },
         { cat: "washoku", area: "日本橋", name: "金子半之助 日本橋本店", desc: "超人氣江戶前天丼，胡麻油香氣逼人。" },
         { cat: "washoku", area: "銀座", name: "銀座 篝（Kagari 雞白湯拉麵）", desc: "濃郁如法式濃湯的招牌雞白湯拉麵，配松露油絕配。" },
         { cat: "washoku", area: "新宿", name: "豚珍館（新宿炸豬排）", desc: "新宿西口超人氣老舖，外酥內嫩炸豬排 CP 值超高。" },
         { cat: "washoku", area: "淺草", name: "色川（百年炭烤鰻魚飯）", desc: "淺草備長炭直烤鰻魚飯老店，香氣撲鼻。" },
-        /* 日法・西義 */
         { cat: "western", area: "麻布十番", name: "Pizza Strada（窯烤披薩）", desc: "東京百名店窯烤拿坡里披薩，餅皮焦香 Q 彈。" },
         { cat: "western", area: "六本木", name: "Wolfgang's Steakhouse 六本木", desc: "乾式熟成丁骨牛排，聖誕節聚餐氣氛極佳。" },
         { cat: "western", area: "銀座", name: "煉瓦亭（百年洋食）", desc: "日本蛋包飯與炸豬排發源地，滿滿昭和復古風。" },
         { cat: "western", area: "丸之內", name: "GARB Tokyo", desc: "丸之內仲通點燈第一排歐風餐酒館，邊吃邊看燈海。" },
-        /* 烘焙・甜點 */
         { cat: "bakery", area: "表參道", name: "AMAM DACOTAN 表參道", desc: "福岡爆紅排隊麵包與生甜甜圈，12/17 逛表參道超順路。" },
         { cat: "bakery", area: "麻布台之丘", name: "ÉCHIRÉ L'Atelier du Beurre", desc: "法國頂級艾許奶油專門店，限定可頌與費南雪必搶。" },
         { cat: "bakery", area: "銀座", name: "資生堂 Parlour 銀座本店 Salon de Café", desc: "冬季限定草莓聖代與經典法式甜點，貴婦下午茶首選。" },
         { cat: "bakery", area: "銀座", name: "HARBS 銀座／新宿店", desc: "必吃招牌水果千層蛋糕，奶油輕盈不膩。" },
         { cat: "bakery", area: "新宿", name: "TruffleBAKERY（白松露鹽麵包）", desc: "白松露鹽奶油捲香氣爆棚，買回民宿當隔天早餐超讚。" },
-        /* 咖啡・酒吧 */
         { cat: "cafe", area: "南青山", name: "Café Kitsuné Aoyama（小狐狸咖啡）", desc: "12/17 逛表參道南青山必訪，招牌狐狸餅乾配拿鐵。" },
         { cat: "cafe", area: "麻布台之丘", name: "% Arabica Tokyo Azabudai Hills", desc: "東京首間 % Arabica，極簡白色空間配濃醇拿鐵。" },
         { cat: "cafe", area: "新宿", name: "Bar BenFiddich（亞洲 50 大酒吧）", desc: "新宿西口傳奇草本雞尾酒吧，酒迷必朝聖。" },
         { cat: "cafe", area: "清澄白河", name: "Blue Bottle Coffee 青山／新宿店", desc: "精品手沖咖啡與現烤鬆餅，逛街充電好去處。" },
-        /* 印度咖喱 */
         { cat: "curry", area: "銀座", name: "ナイルレストラン（Nile Restaurant）", desc: "1949 年開業日本最古印度料理，招牌 Murgi Lunch 必吃。" },
         { cat: "curry", area: "神保町", name: "エチオピア 本店（Ethiopia）", desc: "神保町咖喱百名店，香料層次豐富且可選 0–70 倍辣度。" },
         { cat: "curry", area: "新宿", name: "新宿中村屋 Manna", desc: "百年純印度式雞肉咖喱始祖，濃郁辛香令人難忘。" },
@@ -1435,7 +1644,169 @@
         box.innerHTML = html;
       }
 
-      /* ==================== 6. TAB 6：聖誕點燈 ==================== */
+      /* ==================== 8. TAB 8：💰 已訂餐廳預付費用＆人均分帳小計 ==================== */
+      function renderBudget() {
+        var panel = document.getElementById("panel-budget");
+        if (!panel) return;
+        panel.innerHTML =
+          '<h2 class="section-title">💰 已訂餐廳預付總表 ＆ 人均分帳速算</h2>' +
+          '<div class="alert-box alert-gold">💱 <strong>自動連動實時匯率：</strong>以下澳門幣（MOP）與港幣（HKD）皆隨「實時匯率」自動更新，方便大家回程一次結算！</div>' +
+
+          '<div class="card accent-gold" style="padding:12px;">' +
+            '<div class="card-title" style="padding:6px 6px 0;">📋 6 間已確認（Booked）餐廳預付款總表</div>' +
+            '<div class="table-wrap">' +
+              '<table class="info-table">' +
+                '<thead><tr><th>日期＆餐廳</th><th>確認號</th><th>訂位人數</th><th>已付日圓 (JPY)</th><th>每人分攤 (JPY / MOP)</th></tr></thead>' +
+                '<tbody id="budget-table-body"></tbody>' +
+              "</table>" +
+            "</div>" +
+            '<div class="calc-grid" style="padding:8px 6px 6px;">' +
+              '<div class="calc-box"><div class="calc-label">已預付總計 (JPY)</div><div class="calc-val" id="budget-total-jpy">--</div></div>' +
+              '<div class="calc-box"><div class="calc-label">折合澳門幣 (MOP)</div><div class="calc-val highlight" id="budget-total-mop">--</div></div>' +
+              '<div class="calc-box"><div class="calc-label">折合港幣 (HKD)</div><div class="calc-val" id="budget-total-hkd">--</div></div>' +
+              '<div class="calc-box"><div class="calc-label">平均每人預付 (以 6 人計)</div><div class="calc-val green" id="budget-avg6-mop">--</div></div>' +
+            "</div>" +
+          "</div>" +
+
+          /* 現場聚餐 AA 分帳快速計算機 */
+          '<h3 class="sub-heading">🧮 現場吃飯／加油／停車 AA 分帳計算機</h3>' +
+          '<div class="card accent-blue">' +
+            '<div class="calc-input-row">' +
+              '<span style="font-weight:900;font-size:18px;color:var(--pine);">總帳單 ¥</span>' +
+              '<input type="number" id="split-jpy-input" class="calc-num-input" value="' + state.splitJpy + '" min="0" inputmode="numeric" aria-label="總帳單日圓" />' +
+            "</div>" +
+            '<div class="filter-bar" style="margin-bottom:10px;">' +
+              '<button type="button" class="filter-pill" data-sp-pax="5">÷ 5 人</button>' +
+              '<button type="button" class="filter-pill active" data-sp-pax="6">÷ 6 人</button>' +
+              '<button type="button" class="filter-pill" data-sp-pax="7">÷ 7 人（全員）</button>' +
+            "</div>" +
+            '<div class="calc-grid">' +
+              '<div class="calc-box"><div class="calc-label">每人應付 (JPY)</div><div class="calc-val" id="split-per-jpy">--</div></div>' +
+              '<div class="calc-box"><div class="calc-label">每人折合 MOP</div><div class="calc-val highlight" id="split-per-mop">--</div></div>' +
+              '<div class="calc-box"><div class="calc-label">每人折合 HKD</div><div class="calc-val" id="split-per-hkd">--</div></div>' +
+              '<div class="calc-box"><div class="calc-label">每人折合 SGD (肥Q)</div><div class="calc-val green" id="split-per-sgd">--</div></div>' +
+            "</div>" +
+          "</div>";
+
+        var spInput = document.getElementById("split-jpy-input");
+        if (spInput) {
+          spInput.addEventListener("input", function () {
+            state.splitJpy = parseFloat(this.value) || 0;
+            updateBudgetUI();
+          });
+        }
+        var spBtns = panel.querySelectorAll("[data-sp-pax]");
+        for (var i = 0; i < spBtns.length; i++) {
+          spBtns[i].addEventListener("click", function () {
+            state.splitPax = parseInt(this.getAttribute("data-sp-pax"), 10) || 6;
+            for (var k = 0; k < spBtns.length; k++) spBtns[k].className = "filter-pill" + (spBtns[k] === this ? " active" : "");
+            updateBudgetUI();
+          });
+        }
+        updateBudgetUI();
+      }
+
+      function updateBudgetUI() {
+        var tbody = document.getElementById("budget-table-body");
+        if (!tbody) return;
+        var totalJpy = 0;
+        var rows = "";
+        for (var i = 0; i < BOOKED_DINING.length; i++) {
+          var b = BOOKED_DINING[i];
+          if (!b.booked) continue;
+          totalJpy += b.feeNum;
+          var perJpy = b.paxNum > 0 ? Math.round(b.feeNum / b.paxNum) : 0;
+          var perMop = (perJpy * state.rates.MOP).toFixed(1);
+          rows +=
+            "<tr>" +
+              "<td><strong>" + esc(b.name) + "</strong><br /><span style='font-size:13px;color:var(--ink-muted);'>" + esc(b.date) + "</span></td>" +
+              "<td><code>" + esc(b.code) + "</code></td>" +
+              "<td>" + esc(b.paxNum) + " 人</td>" +
+              "<td><strong>¥ " + b.feeNum.toLocaleString() + "</strong></td>" +
+              '<td>¥ ' + perJpy.toLocaleString() + ' <span style="color:var(--red);font-weight:800;">(MOP ' + perMop + ")</span></td>" +
+            "</tr>";
+        }
+        tbody.innerHTML = rows;
+
+        var elTotJpy = document.getElementById("budget-total-jpy");
+        var elTotMop = document.getElementById("budget-total-mop");
+        var elTotHkd = document.getElementById("budget-total-hkd");
+        var elAvg6 = document.getElementById("budget-avg6-mop");
+        if (elTotJpy) elTotJpy.textContent = "¥ " + totalJpy.toLocaleString();
+        if (elTotMop) elTotMop.textContent = "MOP " + Math.round(totalJpy * state.rates.MOP).toLocaleString();
+        if (elTotHkd) elTotHkd.textContent = "HK$ " + Math.round(totalJpy * state.rates.HKD).toLocaleString();
+        if (elAvg6) elAvg6.textContent = "MOP " + Math.round((totalJpy / 6) * state.rates.MOP).toLocaleString();
+
+        var per = state.splitPax > 0 ? state.splitJpy / state.splitPax : 0;
+        var sJpy = document.getElementById("split-per-jpy");
+        var sMop = document.getElementById("split-per-mop");
+        var sHkd = document.getElementById("split-per-hkd");
+        var sSgd = document.getElementById("split-per-sgd");
+        if (sJpy) sJpy.textContent = "¥ " + Math.round(per).toLocaleString();
+        if (sMop) sMop.textContent = "MOP " + (per * state.rates.MOP).toFixed(1);
+        if (sHkd) sHkd.textContent = "HK$ " + (per * state.rates.HKD).toFixed(1);
+        if (sSgd) sSgd.textContent = "S$ " + (per * state.rates.SGD).toFixed(1);
+      }
+
+      /* ==================== 9. TAB 9：🅿️ 自駕停車與收費提醒速查 ==================== */
+      function renderParking() {
+        var panel = document.getElementById("panel-parking");
+        if (!panel) return;
+        panel.innerHTML =
+          '<h2 class="section-title">🅿️ 東京＆御殿場自駕停車與收費避坑指南</h2>' +
+          '<div class="alert-box alert-red"><strong>⚠️ 東京市區停車最大陷阱：</strong>切勿隨便停進新宿歌舞伎町、六本木巷弄內沒有標示「<strong>最大料金（最高上限）</strong>」的小型投幣停車場！這類停車場有時每 15 分鐘收 ¥400–¥600 且無上限，吃一頓飯可能要付 ¥5,000 以上！</div>' +
+
+          '<div class="grid-2">' +
+            '<div class="card accent-gold">' +
+              '<div class="badge-row"><span class="badge gold">🏡 上落合民宿周邊</span></div>' +
+              '<div class="card-title">住宅區過夜＆超市停車</div>' +
+              '<ul class="card-list">' +
+                '<li>確認民宿附屬車位尺寸（大型 7–8 人座如 Alphard／Hiace 進出巷口請慢速並請副駕下車協助指揮）。</li>' +
+                '<li>若需臨時找周邊投幣停車場，優先鎖定 <strong>Times（タイムズ）</strong> 或 <strong>三井のリパーク</strong>，認明牌子上寫「<strong>24時間最大 ¥1,200–¥1,800</strong>」字樣。</li>' +
+              "</ul>" +
+              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap("タイムズ 上落合 3丁目") + '" target="_blank" rel="noopener noreferrer">📍 搜尋上落合周邊 Times</a></div>' +
+            "</div>" +
+            '<div class="card accent-blue">' +
+              '<div class="badge-row"><span class="badge blue">🏙️ 新宿鬧區（USHIGORO S. / 伊勢丹）</span></div>' +
+              '<div class="card-title">避開歌舞伎町！優先停百貨／大型地下場</div>' +
+              '<ul class="card-list">' +
+                '<li><strong>新宿サブナード（SUBNADE）地下停車場：</strong>位置極佳、車道寬敞，離 USHIGORO S. 與伊勢丹近，還有平價夜間／平日上限。</li>' +
+                '<li><strong>伊勢丹新宿店停車場（パークシティイセタン）：</strong>買滿額可折抵免費停車時數。</li>' +
+              "</ul>" +
+              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap("新宿サブナード駐車場") + '" target="_blank" rel="noopener noreferrer">📍 導航 SUBNADE 停車場</a></div>' +
+            "</div>" +
+            '<div class="card accent-green">' +
+              '<div class="badge-row"><span class="badge green">✨ 銀座・東京站・六本木</span></div>' +
+              '<div class="card-title">市區大型地標停車場（好停又安全）</div>' +
+              '<ul class="card-list">' +
+                '<li><strong>銀座・東京站：</strong>推薦 <strong>西銀座停車場</strong> 或 <strong>東京站八重洲地下停車場</strong>（全平面好開，逛銀座／吃 Omino Shizuku、駒形前川超方便）。</li>' +
+                '<li><strong>六本木：</strong>直接停入 <strong>六本木之丘（Roppongi Hills）P2／P10 停車場</strong>（與 Grand Hyatt keyakizaka 連通，用餐可折抵）。</li>' +
+              "</ul>" +
+              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap("西銀座駐車場") + '" target="_blank" rel="noopener noreferrer">📍 西銀座停車場</a><a class="btn btn-outline" href="' + gmap("六本木ヒルズ 駐車場") + '" target="_blank" rel="noopener noreferrer">📍 六本木之丘停車</a></div>' +
+            "</div>" +
+            '<div class="card accent-purple">' +
+              '<div class="badge-row"><span class="badge purple">🏔️ 御殿場 Outlets ＆ 🌋 迪士尼海洋</span></div>' +
+              '<div class="card-title">郊區＆樂園大型停車場攻略</div>' +
+              '<ul class="card-list">' +
+                '<li><strong>御殿場 Outlets：</strong>全區 <strong>免費停車</strong>！建議 10:00 前抵達直接停 <strong>P2／P7 立體停車場</strong> 離主要名牌區最近，免等接駁車。</li>' +
+                '<li><strong>東京迪士尼海洋：</strong>直接導航「Tokyo DisneySea Parking」，大型立體停車場（約 <strong>¥3,000／日</strong>），記得拍下樓層與柱子編號！</li>' +
+              "</ul>" +
+              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap("東京ディズニーシー 駐車場") + '" target="_blank" rel="noopener noreferrer">📍 迪士尼海洋停車場</a></div>' +
+            "</div>" +
+          "</div>" +
+
+          '<div class="card accent-gold" style="margin-top:16px;">' +
+            '<div class="card-title">📖 日本停車場看板必懂 4 個關鍵字</div>' +
+            '<div class="table-wrap"><table class="info-table"><tbody>' +
+              '<tr><th>空 / 満</th><td><strong>「空」</strong>代表有空位可進場；<strong>「満」</strong>代表客滿。</td></tr>' +
+              '<tr><th>最大料金</th><td>指定時間內的<strong>最高收費上限</strong>（如「入庫後 24 時間最大 ¥2,000」），選有這個字的最省錢！</td></tr>' +
+              '<tr><th>最大料金 繰り返し</th><td>「繰り返しあり」＝跨天可重複適用上限；「<strong>1 回限り</strong>」＝僅第一次有效，超過時間會恢復原價累計，務必看清楚！</td></tr>' +
+              '<tr><th>高さ制限 (高限)</th><td>注意大型 7–8 人座車高（通常約 1.95m），機械式立體塔（限高 1.55m）進不去，務必找「<strong>平面</strong>」或「<strong>自走式立體（2.1m 以上）</strong>」！</td></tr>' +
+            "</tbody></table></div>" +
+          "</div>";
+      }
+
+      /* ==================== 10. TAB 10：聖誕點燈 ==================== */
       function renderXmas() {
         var spots = [
           { day: "Day 1 (12/16)", name: "丸之內仲通香檳金點燈", time: "16:00–23:00（17:00 天黑最美）", desc: "1.2 公里約 286 棵行道樹全數點亮香檳金燈海，搭配丸大樓聖誕樹與歐風街景。", q: "丸の内仲通り イルミネーション" },
@@ -1467,7 +1838,7 @@
         }
       }
 
-      /* ==================== 7. TAB 7：迪士尼海洋（購票攻略＋午後＋表演＋公仔地圖） ==================== */
+      /* ==================== 11. TAB 11：迪士尼海洋 ==================== */
       function renderDisney() {
         var panel = document.getElementById("panel-disney");
         if (!panel) return;
@@ -1475,7 +1846,6 @@
           '<h2 class="section-title">🌋 東京迪士尼海洋（12/23 購票攻略・表演＆公仔指南）</h2>' +
           '<div class="alert-box alert-gold">🚗 <strong>12/23 動線：</strong>上午歡送濠師傅 ➔ 午餐後 13:15 自駕出發（約 38 分・25.5 km）➔ 停入迪士尼海洋立體停車場（約 ¥3,000/日）➔ 暢玩至 21:00 閉園！</div>' +
 
-          /* 迪士尼海洋購票攻略與直達連結 */
           '<div class="card accent-red">' +
             '<div class="badge-row"><span class="badge red">🎫 2026/12/23（週三）聖誕週必讀</span><span class="badge gold">6 人同行</span></div>' +
             '<div class="card-title">🎟️ 迪士尼海洋購票攻略 ＆ 直達購票連結</div>' +
@@ -1530,7 +1900,7 @@
           "</div>";
       }
 
-      /* ==================== 8. TAB 8：2026 退稅新制指南＋互動計算機 ==================== */
+      /* ==================== 12. TAB 12：2026 退稅新制指南＋互動計算機 ==================== */
       function renderTaxFree() {
         var panel = document.getElementById("panel-taxfree");
         if (!panel) return;
@@ -1539,7 +1909,6 @@
 
           '<div class="alert-box alert-red"><strong>🚨 2026 年 11 月起正式實施「先付稅・機場退稅」新制！</strong><br />在門市結帳時須<strong>先支付含稅全額（税込）</strong>，離境日託運行李前於機場海關掃描護照與確認商品攜帶出境後，稅金才會退回信用卡或指定帳戶。<strong>切勿將退稅商品透過日本郵局 EMS 寄回澳門</strong>（無法通過海關出境查驗，將無法退稅！）。</div>' +
 
-          /* 互動退稅計算機 */
           '<div class="card accent-gold">' +
             '<div class="card-title">🧮 日本退稅即時計算機（自動連動實時匯率）</div>' +
             '<div class="calc-input-row">' +
@@ -1570,7 +1939,6 @@
             "</div>" +
           "</div>" +
 
-          /* 稅率速查與 4 步驟流程 */
           '<div class="grid-2">' +
             '<div class="card accent-blue"><div class="card-title">📌 稅率與免稅門檻速查</div><ul class="card-list"><li><strong>10% 標準稅率：</strong>精品、服飾、鞋包、藥妝、電器、酒類 ➔ 含稅滿 <strong>¥5,500</strong>（未稅 ¥5,000）即可退稅。</li><li><strong>8% 輕減稅率：</strong>手信餅乾、糖果、茶葉、食品 ➔ 含稅滿 <strong>¥5,400</strong>（未稅 ¥5,000）即可退稅。</li><li><strong>取消塑膠密封袋限制：</strong>2026 新制重點改為出境查驗，但<strong>帶出境前切勿於日本境內消耗完畢</strong>。</li></ul></div>' +
             '<div class="card accent-green"><div class="card-title">📋 2026 機場退稅 4 步驟</div><ol class="card-list"><li><strong>門市購物：</strong>出示實體護照（或 VJW 免稅碼）登記退稅，先付含稅價並保留電子紀錄／收據。</li><li><strong>退稅品集中裝箱：</strong>將高單價或退稅品集中放在行李箱最上層，方便海關抽查。</li><li><strong>託運前過海關：</strong>12/24 抵成田 T2 後，<strong>先到海關 Kiosk／櫃檯掃護照驗證</strong>。</li><li><strong>自動入帳退稅：</strong>驗證通過後再託運行李，退稅款自動退回綁定信用卡／帳戶。</li></ol></div>' +
@@ -1643,7 +2011,7 @@
         document.getElementById("tax-final-mop").textContent = "MOP " + (finalJpy * state.rates.MOP).toFixed(1);
       }
 
-      /* ==================== 9. TAB 9：寄物回澳門 ==================== */
+      /* ==================== 13. TAB 13：寄物回澳門 ==================== */
       function renderPost() {
         var panel = document.getElementById("panel-post");
         if (!panel) return;
@@ -1663,7 +2031,7 @@
           "</div>";
       }
 
-      /* ==================== 10. TAB 10：超市・商場・免稅店 ==================== */
+      /* ==================== 14. TAB 14：超市・商場・免稅店 ==================== */
       var MALLS_DATA = [
         { area: "shinjuku", type: "大型超市", name: "LIFE 東中野店", desc: "離上落合民宿最近大超市（開車 5 分）！和牛、靜岡草莓、零食、酒水一次補齊，營業至 24:00。", q: "ライフ 東中野店" },
         { area: "shinjuku", type: "大型超市", name: "LIFE 落合南長崎站前店", desc: "空間寬敞附大型停車場，熟食與生鮮蔬果極齊全，適合自駕大量採購。", q: "ライフ 落合南長崎駅前店" },
@@ -1724,7 +2092,7 @@
         }
       }
 
-      /* ==================== 11. TAB 11：夾公仔＆扭蛋聖地 ==================== */
+      /* ==================== 15. TAB 15：夾公仔＆扭蛋聖地 ==================== */
       function renderArcade() {
         var claws = [
           { name: "GiGO 總本店（池袋）", dist: "距民宿約 15 分", desc: "東京最大旗艦夾公仔殿堂！多層樓滿滿動漫、Chiikawa、三麗鷗景品，店員親切好溝通。", q: "GiGO 総本店 池袋" },
@@ -1761,13 +2129,13 @@
         if (panel) {
           panel.innerHTML =
             '<h2 class="section-title">🧸 東京夾公仔聖地 (6) ＆ 扭蛋地圖 (6)</h2>' +
-            '<div class="alert-box alert-blue">🗣️ <strong>夾公仔店員求助日文秘訣：</strong>投了幾次快出貨卻卡住時，直接對店員說「<strong>すみません、取りやすくしてもらえますか？</strong>（請問可以幫我擺好夾一點嗎？）」或「<strong>初期位置に戻してください</strong>（請幫我復位）」，大部分日本店員都會大方幫忙喬位置！</div>' +
+            '<div class="alert-box alert-blue">🗣️ <strong>夾公仔店員求助秘訣：</strong>可直接切換至「<strong>🗣️ 日文指指卡</strong>」分頁，用全螢幕大字卡請日本店員幫忙喬公仔位置！</div>' +
             '<h3 class="sub-heading">🕹️ 夾公仔必去 6 大聖地</h3>' + cHtml +
             '<h3 class="sub-heading">🔮 扭蛋狂熱必去 6 大地址</h3>' + gHtml;
         }
       }
 
-      /* ==================== 12. TAB 12：服飾＆保養品地圖 ==================== */
+      /* ==================== 16. TAB 16：服飾＆保養品地圖 ==================== */
       function renderFashion() {
         var beauty = [
           { name: "Clé de Peau Beauté（肌膚之鑰 CPB）", area: "新宿伊勢丹 / 銀座三越", desc: "日本買價差極大！必搶鑽光隔離霜、精萃光采激光晶露與聖誕限定彩妝。", q: "伊勢丹 新宿店 クレ・ド・ポー ボーテ" },
@@ -1811,7 +2179,7 @@
         }
       }
 
-      /* ==================== 13. TAB 13：質感手信 (19) ==================== */
+      /* ==================== 17. TAB 17：質感手信 (19) ==================== */
       var SOUVENIRS = [
         { cat: "tokyo", name: "NEWYORK PERFECT CHEESE", loc: "東京站 / 新宿京王", desc: "東京排隊王者起司奶油脆餅，建議中午前購買免向隅。", q: "NEWYORK PERFECT CHEESE 東京駅" },
         { cat: "tokyo", name: "PRESS BUTTER SAND", loc: "東京站 / 新宿", desc: "焦糖奶油夾心餅乾，外酥內爆漿，送禮體面。", q: "PRESS BUTTER SAND 東京駅" },
@@ -1873,7 +2241,7 @@
         }
       }
 
-      /* ==================== 14. TAB 14：優惠券 (15) ＆ VIP 卡 (6) ==================== */
+      /* ==================== 18. TAB 18：優惠券 (15) ＆ VIP 卡 (6) ==================== */
       var COUPONS = [
         { store: "Bic Camera", title: "電器・美妝・酒類免稅券", disc: "免稅 10% + 最高 7% OFF", desc: "家電相機再折 7%、藥妝零食再折 5%、清酒威士忌再折 3%。", code: "BIC-2026-TOKYO-07" },
         { store: "唐吉訶德 Donki", title: "驚安殿堂外國人專屬券", disc: "免稅 10% + 最高 7% OFF", desc: "未稅滿 ¥10,000 再折 5%，滿 ¥30,000 再折 7%。", code: "DONKI-2026-VIP07" },
@@ -1935,19 +2303,23 @@
             document.getElementById("modal-title").textContent = item.title;
             document.getElementById("modal-discount").textContent = item.disc;
             document.getElementById("modal-desc").textContent = item.desc;
+            document.getElementById("modal-barcode-wrap").style.display = "block";
             document.getElementById("modal-code").textContent = item.code;
+            document.getElementById("modal-foot").textContent = "結帳時請同時出示實體護照與此優惠畫面（實際折扣以門市現場公告為準）。";
             document.getElementById("coupon-modal").className = "modal-overlay open";
           });
         }
       }
 
-      /* ==================== 15. 主分頁切換與互動綁定 ==================== */
+      /* ==================== 19. 主分頁切換與互動綁定 ==================== */
       function switchTab(tabId) {
         state.activeTab = tabId;
         var btns = document.querySelectorAll("#main-nav .tab-btn");
         for (var i = 0; i < btns.length; i++) {
           var isAct = btns[i].getAttribute("data-tab") === tabId;
-          var base = btns[i].classList.contains("highlight-fx") ? "tab-btn highlight-fx" : "tab-btn";
+          var base = "tab-btn";
+          if (btns[i].classList.contains("highlight-fx")) base += " highlight-fx";
+          if (btns[i].classList.contains("highlight-sos")) base += " highlight-sos";
           btns[i].className = base + (isAct ? " active" : "");
         }
         var panels = document.querySelectorAll(".tab-panel");
@@ -2005,9 +2377,13 @@
         var tasks = [
           updateCountdown,
           renderChecklist,
+          renderEmergency,
+          renderJpCard,
           renderStay,
           renderItinerary,
           renderDining,
+          renderBudget,
+          renderParking,
           renderXmas,
           renderDisney,
           renderTaxFree,
