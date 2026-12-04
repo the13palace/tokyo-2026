@@ -1047,8 +1047,9 @@
         { text: "核對全員實體護照效期（6 個月以上）＆ 填寫 Visit Japan Web（入境＋海關 QR Code）", link: "https://services.digital.go.jp/zh-hant/visit-japan-web/", linkText: "前往登記 ↗" },
         { text: "確認所有駕駛人之國際駕照（IDP）與澳門駕照正本隨身攜帶" },
         { text: "提前向民宿房東 Mari & Miki 提交全員護照資料完成日本民宿登記" },
-        { text: "核對 12/19–22 已訂餐廳人數（Virtue、keyakizaka、Yamazaki 目前訂 6 人，龍少 12/18 傍晚加入需確認加位；USHIGORO S. 已確認 7 人）＆ 確認 2 間 Pending 餐廳（Tsurutontan 六本木、すし陸）" },
-        { text: "列印或截圖 Fuji Speedway Hotel 確認號 8TAA36V8（共 4 間富士山景豪華房：2 間特大床＋2 間雙人床・Prepay to hotel）" },
+        { text: "改訂 12/17（D2）晚餐餐廳（原すし陸已取消沒位・6 人）" },
+        { text: "確認 12/18（D3）下午 ReM CLINIC Ginza 銀座診所預約時間與療程（當日請攜帶實體護照）" },
+        { text: "核對已訂餐廳人數（12/17 TsuruTonTan 六本木 6 人 R1 個室、12/18 USHIGORO S. 7 人已確認；12/19–22 Virtue、keyakizaka、Yamazaki 目前訂 6 人，龍少 12/18 傍晚加入需確認加位）" },
         { text: "確認 12/23 濠師傅提前返澳前往機場交通，以及 12/24 返澳門／新加坡送機專車時間" },
         { text: "提前購買 12/23 迪士尼海洋 6 人門票並下載 Tokyo Disney Resort App 綁定群組與信用卡（買 DPA 尊享卡用）" },
         { text: "準備東京（3–11°C）與御殿場（-2–7°C）保暖衣物、圍巾手套、暖暖包與日本上網 eSIM" }
@@ -1211,7 +1212,6 @@
           '<h2 class="section-title">🗣️ 餐廳＆自駕「日文指指卡」（點按可大字全螢幕出示）</h2>' +
           '<div class="alert-box alert-gold">💡 <strong>使用秘訣：</strong>餐廳點菜、加油站或夾公仔時，直接點「<strong>🔍 全螢幕大字出示</strong>」把手機遞給日本店員看，零語言障礙超優雅！</div>' +
 
-          /* 自助加油油槍顏色圖解 */
           '<div class="card accent-red">' +
             '<div class="card-title">⛽ 日本自駕加油站「油槍顏色」速查（千萬別加錯油！）</div>' +
             '<p class="card-text">日本租賃一般乘用車／7–8 人座休旅車 <strong>99% 都是加「紅色 Regular 一般汽油」</strong>（取車時請務必與租車公司再次確認油蓋貼紙）。</p>' +
@@ -1292,33 +1292,33 @@
           "</div>";
       }
 
-      /* ==================== 6. TAB 6：九日行程 ==================== */
+      /* ==================== 6. TAB 6：九日行程（D1–D9 完整排序） ==================== */
       function renderItinerary() {
         var days = [
           {
             id: "d1", short: "D1 12/16", title: "Day 1｜12/16（三）飛抵成田 T2・入住上落合別墅・丸之內點燈・Omino Shizuku", pax: "6 人（澳門 5 人＋肥Q）",
             items: [
-              { t: "09:30–14:30", b: true, title: "✈️ 澳門 5 人搭 NX862 抵成田 T2 ＆ 肥Q 新加坡飛抵會合", desc: "Jack、Gigi、Elsa、Bosco、濠師傅搭澳航抵成田第 2 航廈，刷 Visit Japan Web 通關領行李，與肥Q 會合（共 6 人）。" },
-              { t: "15:30", d: "專車約 75–90 分", title: "🚐 專車接機直達上落合別墅 ➔ 辦理入住＆領取自駕車", desc: "放好行李稍作整頓並核對房東 Mari &amp; Miki 入住須知；取車後出發往東京站方向。" },
-              { t: "17:30", n: true, title: "✨ 丸之內仲通香檳金聖誕點燈（天黑後）", desc: "東京站丸之內口整排 1.2 公里香檳金燈海與丸大樓聖誕樹，散步拍照超浪漫。" },
-              { t: "20:00", b: true, d: "距民宿 12.6 km・約 32 分", title: "🍽️ 【已預訂晚餐】Omino Shizuku（八重洲）｜5 人｜確認號 2GWTVAMX", desc: "已預訂（Booked・Booking Fee ¥1,950）！位於東京站八重洲口，丸之內賞燈後步行即達（⚠️ 提醒：目前訂位 5 人，含肥Q 共 6 人請確認座位）。" }
+              { t: "09:30–14:30", b: true, title: "✈️ 澳門 5 人搭 NX862 飛抵成田 T2 ＆ 肥Q 新加坡出發會合", desc: "Jack、Gigi、Elsa、Bosco、濠師傅搭澳門航空 NX862 抵成田 T2（刷 Visit Japan Web 快速入境），預約專車直達上落合別墅領取自駕車，並與由新加坡飛抵的肥Q會合。" },
+              { t: "16:30", d: "專車接機約 75–90 分", title: "🏡 入住新宿・上落合包棟別墅・整理行李領自駕車", desc: "地址：東京都新宿區上落合 3-32-8。放妥行李、確認停車位後自駕出發往東京站丸之內方向。" },
+              { t: "18:00", n: true, d: "距民宿 12.6 km・約 32 分", title: "✨ 丸之內仲通香檳金聖誕點燈（天黑後）", desc: "1.2 公里行道樹亮起溫暖香檳金燈海，漫步丸大樓打卡聖誕樹，步行即可抵達晚餐餐廳。" },
+              { t: "20:00", b: true, title: "🍢 【已預訂晚餐】Omino Shizuku（八重洲）｜5 人｜確認號 2GWTVAMX", desc: "已確定預約（Booked・Booking Fee ¥1,950）！地址：中央區八重洲 1-6-1 周邊，丸之內賞燈後步行可達的人氣高質感燒鳥名店。" }
             ]
           },
           {
-            id: "d2", short: "D2 12/17", title: "Day 2｜12/17（四）Tsurutontan 六本木・表參道點燈・すし陸", pax: "6 人",
+            id: "d2", short: "D2 12/17", title: "Day 2｜12/17（四）TsuruTonTan 六本木・表參道點燈・晚餐待改訂", pax: "6 人",
             items: [
-              { t: "13:00", b: true, d: "約 26 分 (9.3 km)", title: "🍜 【待確認午餐】Tsurutontan 六本木（烏冬）｜6 人（Pending）", desc: "行程排定午餐（待確認）！招牌巨碗明太子奶油烏冬與季節逸品（地址：港區六本木 7-8-6 アクソール六本木 7F）。" },
+              { t: "13:00", b: true, d: "約 26 分 (9.3 km)", title: "🍜 【已預訂午餐】TsuruTonTan UDON NOODLE Brasserie 六本木｜6 人（R1 個室）｜確認號 PJY77V", desc: "已確定預約（Booked・R1 個室）！地址：港區六本木 7-8-6 アクソール六本木 7F。已留言詢問套餐搭配：<strong>【特選 楽精コース】(¥12,000) × 3人前 ＋ おうどんの会席 (¥5,000) × 3人前</strong>（合計 6 人前）。" },
               { t: "15:00", d: "約 10 分", title: "表參道・南青山精品街＆順路 Cafe 下午茶", desc: "逛表參道之丘、ISSEY MIYAKE、PORTER 總店，推薦順路喝 <strong>Café Kitsuné 青山</strong> 或買 <strong>AMAM DACOTAN</strong> 甜甜圈。" },
               { t: "17:30", n: true, title: "✨ 表參道櫸樹香檳金聖誕點燈（天黑後）", desc: "從神宮橋至青山通整排櫸樹亮起溫暖金光，與南青山精品街氛圍絕配。" },
-              { t: "20:15", b: true, d: "約 5 分", title: "🍣 【待確認晚餐】Sushiriku（すし陸・南青山）｜6 人（Pending）", desc: "行程排定晚餐（待確認）！地址：港區南青山 4-9-30 1F，表參道賞燈後開車 5 分鐘即達。" }
+              { t: "晚餐", title: "🍽️ 【待改訂／彈性晚餐】表參道・南青山・六本木周邊改訂其他餐廳", desc: "原訂「すし陸」已取消（沒位），預留此時段改訂表參道、南青山、六本木或銀座周邊 6 人晚餐（推薦備案：<strong>よろにく 南青山</strong>、<strong>Wolfgang's Steakhouse 六本木</strong>、<strong>KINTAN 六本木</strong> 或另尋壽司／燒鳥名店）。" }
             ]
           },
           {
-            id: "d3", short: "D3 12/18", title: "Day 3｜12/18（五）駒形前川鰻魚飯・日比谷點燈・龍少會合・USHIGORO S.", pax: "6 人 ➔ 傍晚起 7 人",
+            id: "d3", short: "D3 12/18", title: "Day 3｜12/18（五）駒形前川鰻魚飯・ReM 銀座診所・日比谷點燈・龍少會合・USHIGORO S.", pax: "6 人 ➔ 傍晚起 7 人",
             items: [
               { t: "12:30", b: true, d: "距民宿 11.7 km・約 27 分", title: "🍱 【已預訂午餐】駒形前川 新丸ビル店（鰻魚飯）｜6 人｜確認號 FTZLYAKP6C", desc: "已預訂（Booked・Booking Fee ¥0）！創業逾 200 年江戶前炭烤鰻魚飯老舖，位於東京站正對面新丸之內大廈 5F。" },
-              { t: "14:30", title: "銀座精品街・GINZA SIX・樂天免稅店銀座 ＆ 順路下午茶", desc: "飯後順逛銀座核心購物區、Bic Camera 有樂町與樂天免稅店銀座，推薦順路吃 <strong>資生堂 Parlour</strong> 或 <strong>HARBS</strong> 下午茶。" },
-              { t: "17:00", n: true, title: "✨ 東京中城日比谷（HIBIYA Magic Time）聖誕點燈（天黑後）", desc: "緊鄰銀座購物區，天黑後欣賞氣勢磅礴的戶外夢幻聖誕樹群與閃耀燈海。" },
+              { t: "14:30", b: true, d: "距駒形前川 1.8 km・約 6–8 分", title: "🏥 【下午行程】ReM CLINIC Ginza（銀座再生醫療診所）＆ 銀座周邊購物", desc: "地址：中央區銀座 5-10-2 GINZA MISS PARIS 2F / 10F（停 <strong>GINZA SIX 地下停車場</strong>步行僅 2 分，請攜帶實體護照；營業至 18:00）。同行未做療程的旅伴可順逛旁邊 <strong>GINZA SIX</strong>、<strong>樂天免稅店銀座</strong>、<strong>Bic Camera 有樂町</strong>，或到 <strong>資生堂 Parlour / HARBS</strong> 嘆下午茶（療程詳情見「🏥 ReM 銀座診所」分頁）。" },
+              { t: "17:00", n: true, d: "距診所 750 m・步行約 8 分", title: "✨ 東京中城日比谷（HIBIYA Magic Time）聖誕點燈（天黑後）", desc: "離開診所與銀座購物區後步行即達，天黑後欣賞氣勢磅礴的戶外夢幻聖誕樹群與閃耀燈海。" },
               { t: "傍晚", b: true, title: "✈️ 龍少搭澳門航空抵東京・傍晚起正式 7 人合體！", desc: "龍少於 12/18 傍晚起加入會合，12/18 晚至 12/22 期間全團 <strong>7 人</strong>齊聚同遊！" },
               { t: "20:30", b: true, d: "距民宿 4.3 km・約 16 分", title: "🥩 【已預訂晚餐】USHIGORO S.（烤肉・新宿）｜7 人｜確認號 YCZ4DS", desc: "已預訂（Booked・Booking Fee ¥211,200）！已確認 <strong>7 人全員席次</strong>（含龍少）且全員可吃生肉及生蛋。頂級全包廂和牛燒肉。" }
             ]
@@ -1421,9 +1421,9 @@
         panel.innerHTML =
           '<h2 class="section-title">🏥 ReM CLINIC Ginza（銀座再生醫療診所）</h2>' +
 
-          /* 1. 診所基本資訊與地址卡片 */
           '<div class="card accent-gold">' +
             '<div class="badge-row">' +
+              '<span class="badge green">✅ 已排入 Day 3（12/18 週五）14:30</span>' +
               '<span class="badge gold">✨ 銀座 5 丁目核心地段</span>' +
               '<span class="badge red">完全預約／介紹制</span>' +
               '<span class="badge blue">週一–週六 10:00–18:00（週日公休）</span>' +
@@ -1445,27 +1445,26 @@
             "</div>" +
           "</div>" +
 
-          /* 2. 建議搭配行程、距離與車程 */
-          '<h3 class="sub-heading">🚗 最適合順路安排的行程、距離與車程</h3>' +
-          '<div class="alert-box alert-green">💡 <strong>強烈推薦排在「Day 3（12/18 週五）下午」或「Day 7（12/22 週二）下午」：</strong>診所正位於銀座核心（GINZA SIX 旁），剛好與你們原訂的東京站／銀座逛街動線完全重疊，零繞路！<br />※ 註：診所 <strong>18:00 打烊且週日（12/20）公休</strong>，Day 1 抵市區已近傍晚故不建議。</div>' +
+          '<h3 class="sub-heading">🚗 行程安排、距離與車程動線</h3>' +
+          '<div class="alert-box alert-green">✅ <strong>已正式排入「Day 3（12/18 週五）14:30 下午行程」：</strong>吃完 12:30 駒形前川鰻魚飯後開車 6–8 分鐘直達，就在 GINZA SIX 旁零繞路，結束後步行 8 分鐘即可接續 17:00 日比谷聖誕點燈！<br />※ 註：診所 <strong>18:00 打烊且週日（12/20）公休</strong>，當日請務必攜帶實體護照。</div>' +
 
           '<div class="grid-2">' +
             '<div class="card accent-green">' +
-              '<div class="badge-row"><span class="badge green">⭐ 首選順路｜Day 3（12/18 週五）下午</span></div>' +
-              '<div class="card-title">駒形前川鰻魚飯 ➔ 銀座逛街＆診所 ➔ 日比谷點燈</div>' +
+              '<div class="badge-row"><span class="badge green">✅ 已排定｜Day 3（12/18 週五）14:30</span></div>' +
+              '<div class="card-title">駒形前川鰻魚飯 ➔ ReM 診所＆銀座逛街 ➔ 日比谷點燈</div>' +
               '<ul class="card-list">' +
                 '<li><strong>距 12:30 駒形前川（新丸ビル）：</strong>約 <strong>1.8 km</strong>（自駕約 <strong>6–8 分鐘</strong>）</li>' +
                 '<li><strong>距 GINZA SIX / 樂天免稅店銀座：</strong>步行僅 <strong>1–4 分鐘</strong>（約 150–350 公尺，就在正旁邊！）</li>' +
                 '<li><strong>距 17:00 日比谷聖誕點燈：</strong>約 <strong>750 公尺</strong>（步行約 8 分鐘／自駕約 4 分鐘）</li>' +
-                '<li><strong>建議時段：</strong>預約 <strong>14:30–16:30</strong>，療程結束剛好散步看日比谷點燈，再回新宿吃 20:30 USHIGORO S.。</li>' +
+                '<li><strong>當日動線：</strong>14:30–16:30 診所療程（同行未做療程者可逛 GINZA SIX 或喝資生堂下午茶）➔ 17:00 賞燈 ➔ 20:30 新宿 USHIGORO S.。</li>' +
               "</ul>" +
             "</div>" +
             '<div class="card accent-blue">' +
-              '<div class="badge-row"><span class="badge blue">✨ 次選順路｜Day 7（12/22 週二）下午</span></div>' +
+              '<div class="badge-row"><span class="badge blue">✨ 備用時段｜Day 7（12/22 週二）下午</span></div>' +
               '<div class="card-title">東京站＆銀座買手信 ➔ 診所 ➔ 18:00 Yamazaki 懷石</div>' +
               '<ul class="card-list">' +
                 '<li><strong>距 18:00 Yamazaki（京橋 2-6-7）：</strong>約 <strong>1.3 km</strong>（自駕約 <strong>5–7 分鐘</strong>／步行約 13 分鐘）</li>' +
-                '<li><strong>建議時段：</strong>預約 <strong>14:00–16:30</strong>，離診所 18:00 結束後從容前往京橋用晚餐。</li>' +
+                '<li><strong>備用說明：</strong>若需調整時段或二訪，可順路排於 12/22 下午 14:00–16:30。</li>' +
                 '<li><strong>距上落合民宿（3-32-8 Kamiochiai）：</strong>約 <strong>12.0 km</strong>（自駕約 <strong>28–35 分鐘</strong>）</li>' +
                 '<li><strong>最近推薦停車：</strong><strong>GINZA SIX 地下停車場</strong>（步行 2 分）或 <strong>西銀座停車場</strong>（步行 4 分，平面寬敞好停大車）。</li>' +
               "</ul>" +
@@ -1473,7 +1472,6 @@
             "</div>" +
           "</div>" +
 
-          /* 3. 主要療程項目查詢整理 */
           '<h3 class="sub-heading">🧬 診所主要療程與服務項目（再生醫療專門）</h3>' +
           '<div class="grid-2">' +
             '<div class="card accent-purple">' +
@@ -1494,14 +1492,13 @@
             "</div>" +
           "</div>" +
 
-          /* 4. 標準就診流程與貼心提醒 */
           '<h3 class="sub-heading">📋 標準就診流程 ＆ 旅客貼心提醒</h3>' +
           '<div class="card accent-gold">' +
             '<ol class="card-list">' +
               '<li><strong>Step 1｜事前完全預約與中文溝通確認：</strong>該診所採完全預約制（部分專案為介紹制），務必提前與診所或對接窗口確認預約時間、療程項目、費用與是否安排中文翻譯陪同。</li>' +
               '<li><strong>Step 2｜抵達報到與醫師一對一問診：</strong>攜帶<strong>實體護照</strong>抵達 GINZA MISS PARIS（確認報到樓層為 2F 或 10F），填寫健康問卷並由醫師面談確認身體狀況與最佳施作方式。</li>' +
               '<li><strong>Step 3｜進行療程或採樣：</strong><br />• <strong>單日完成型（外泌體點滴／霧化／鼻噴／肌膚導入）：</strong>確認無虞後於高隱私貴賓室施作，整體約 <strong>1–2 小時</strong>。<br />• <strong>需培養／檢測型（EXCEDO-T® 抽血、BAK 免疫細胞採血、脂肪幹細胞採集）：</strong>當日完成抽血或微創採樣，待報告出爐或細胞培養完成後再安排後續回輸行程。</li>' +
-              '<li><strong>Step 4｜短暫休息與術後注意：</strong>點滴與抽血類療程幾乎無恢復期，休息確認無不適即可離院繼續逛銀座；惟建議依醫師指示，<strong>療程當日避免泡高溫溫泉（如安排在 12/20 去御殿場前請留意）、劇烈運動或過量飲酒</strong>。</li>' +
+              '<li><strong>Step 4｜短暫休息與術後注意：</strong>點滴與抽血類療程幾乎無恢復期，休息確認無不適即可離院繼續逛銀座；惟建議依醫師指示，<strong>療程當日避免泡高溫溫泉（12/20 才去御殿場泡湯，時間剛好完美錯開！）、劇烈運動或過量飲酒</strong>。</li>' +
             "</ol>" +
           "</div>";
       }
@@ -1509,9 +1506,8 @@
       /* ==================== 8. TAB 8：美食餐廳 ==================== */
       var BOOKED_DINING = [
         { name: "Omino Shizuku（八重洲）", date: "12/16 (D1) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "5 人", paxNum: 5, feeNum: 1950, code: "2GWTVAMX", fee: "¥1,950", drive: "距民宿 12.6 km・約 32 分", addr: "中央區八重洲 1-6-1 周邊（東京站八重洲口）", note: "丸之內仲通點燈結束後步行即可抵達，人氣高質感燒鳥名店。", q: "Omino Shizuku 八重洲", t: "おみの 雫" },
-        { name: "Tsurutontan 六本木（烏冬）", date: "12/17 (D2) 13:00 午餐", status: "⏳ 待確認 Pending", booked: false, pax: "6 人", paxNum: 6, feeNum: 0, code: "—", fee: "—", drive: "距民宿 9.3 km・約 26 分", addr: "港區六本木 7-8-6 アクソール六本木 7F", note: "人氣巨碗創作烏冬，招牌明太子奶油烏冬必點（排定午餐，待確認）。", q: "つるとんたん 六本木", t: "つるとんたん 六本木" },
-        { name: "Sushiriku（すし陸・南青山）", date: "12/17 (D2) 20:15 晚餐", status: "⏳ 待確認 Pending", booked: false, pax: "6 人", paxNum: 6, feeNum: 0, code: "—", fee: "—", drive: "表參道點燈旁 5 分", addr: "港區南青山 4-9-30 1F", note: "南青山高評價江戶前壽司（排定晚餐，待確認）。", q: "すし陸 南青山", t: "すし陸" },
-        { name: "駒形前川 新丸ビル店（鰻魚飯）", date: "12/18 (D3) 12:30 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人", paxNum: 6, feeNum: 0, code: "FTZLYAKP6C", fee: "¥0", drive: "距民宿 11.7 km・約 27 分", addr: "千代田區丸之內 1-5-1 新丸之內大廈 5F", note: "創業逾 200 年江戶前炭烤鰻魚飯名店，東京站正對面超方便。", q: "駒形前川 新丸ビル店", t: "駒形前川 新丸ビル店" },
+        { name: "TsuruTonTan UDON NOODLE Brasserie 六本木", date: "12/17 (D2) 13:00 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（R1 個室）", paxNum: 6, feeNum: 0, code: "PJY77V", fee: "¥0（現場結帳）", drive: "距民宿 9.3 km・約 26 分", addr: "港區六本木 7-8-6 アクソール六本木 7F", note: "已確定預約 R1 個室！已留言詢問套餐搭配：【特選 楽精コース】(¥12,000) × 3人前 ＋ おうどんの会席 (¥5,000) × 3人前（合計 6 人前）。", q: "つるとんたん 六本木", t: "つるとんたん 六本木" },
+        { name: "駒形前川 新丸ビル店（鰻魚飯）", date: "12/18 (D3) 12:30 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人", paxNum: 6, feeNum: 0, code: "FTZLYAKP6C", fee: "¥0", drive: "距民宿 11.7 km・約 27 分", addr: "千代田區丸之內 1-5-1 新丸之內大廈 5F", note: "創業逾 200 年江戶前炭烤鰻魚飯老舖，東京站正對面超方便。", q: "駒形前川 新丸ビル店", t: "駒形前川 新丸ビル店" },
         { name: "USHIGORO S.（烤肉・新宿）", date: "12/18 (D3) 20:30 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "7 人（全員齊聚）", paxNum: 7, feeNum: 211200, code: "YCZ4DS", fee: "¥211,200", drive: "距民宿 4.3 km・約 16 分", addr: "新宿區新宿 3-17-10 Hulic & New Shinjuku 11F", note: "✅ 已確認 7 位席次（含龍少）且全員可吃生肉及生蛋。頂級全包廂和牛燒肉。", q: "USHIGORO S. SHINJUKU", t: "USHIGORO S. SHINJUKU" },
         { name: "Virtue（麻布十番）", date: "12/19 (D4) 12:00 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", paxNum: 6, feeNum: 165000, code: "NCV3VF", fee: "¥165,000", drive: "距民宿 13.6 km・約 32 分", addr: "港區麻布十番周邊", note: "已預付訂金 ¥165,000 之麻布十番人氣名店，餐後順逛麻布台之丘。", q: "Virtue 麻布十番", t: "Virtue 麻布十番" },
         { name: "keyakizaka（鐵板燒・六本木）", date: "12/19 (D4) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", paxNum: 6, feeNum: 15120, code: "SDPJUK", fee: "¥15,120", drive: "距民宿 9.8 km・約 28 分", addr: "港區六本木 6-10-3 東京君悅酒店（Grand Hyatt Tokyo 4F）", note: "君悅酒店招牌高級鐵板燒，緊鄰六本木櫸坂聖誕點燈超順路。", q: "けやき坂 グランドハイアット東京", t: "けやき坂 グランドハイアット東京" },
@@ -1595,7 +1591,7 @@
         var panel = document.getElementById("panel-dining");
         if (!panel) return;
         var cats = [
-          { id: "booked", label: "✅ 已預訂＆排定 (" + BOOKED_DINING.length + ")" },
+          { id: "booked", label: "✅ 已預訂餐廳 (" + BOOKED_DINING.length + ")" },
           { id: "supper", label: "🌙 附近宵夜建議 (3)" },
           { id: "fuji", label: "🏔️ 御殿場·河口湖 (6)" },
           { id: "sushi", label: "🍣 壽司" },
@@ -1662,7 +1658,7 @@
                 '<div class="badge-row"><span class="badge red">' + esc(b.date) + '</span><span class="badge ' + statusCls + '">' + esc(b.status) + '</span><span class="badge blue">👥 ' + esc(b.pax) + '</span><span class="badge">🚗 ' + esc(b.drive) + "</span></div>" +
                 '<div class="card-title">' + esc(b.name) + "</div>" +
                 '<p class="card-text">' +
-                  (b.booked ? "<strong>確認編號：</strong><code>" + esc(b.code) + "</code> ｜ <strong>Booking Fee：</strong>" + esc(b.fee) + "<br />" : "") +
+                  (b.booked ? "<strong>確認編號：</strong><code>" + esc(b.code) + "</code> ｜ <strong>預付金額：</strong>" + esc(b.fee) + "<br />" : "") +
                   "<strong>地址：</strong>" + esc(b.addr) + "<br />" + esc(b.note) +
                 "</p>" +
                 '<div class="btn-row">' +
@@ -1747,7 +1743,7 @@
           '<div class="alert-box alert-gold">💱 <strong>自動連動實時匯率：</strong>以下澳門幣（MOP）與港幣（HKD）皆隨「實時匯率」自動更新，方便大家核對預付金額！</div>' +
 
           '<div class="card accent-gold" style="padding:12px;">' +
-            '<div class="card-title" style="padding:6px 6px 0;">📋 6 間已確認（Booked）餐廳預付款總表</div>' +
+            '<div class="card-title" style="padding:6px 6px 0;">📋 7 間已確認（Booked）餐廳預付款總表</div>' +
             '<div class="table-wrap">' +
               '<table class="info-table">' +
                 '<thead><tr><th>日期＆餐廳</th><th>確認號</th><th>訂位人數</th><th>已付日圓 (JPY)</th><th>每人分攤 (JPY / MOP)</th></tr></thead>' +
@@ -1859,8 +1855,8 @@
       function renderXmas() {
         var spots = [
           { day: "Day 1 (12/16)", name: "丸之內仲通香檳金點燈", time: "16:00–23:00（17:00 天黑最美）", desc: "1.2 公里約 286 棵行道樹全數點亮香檳金燈海，搭配丸大樓聖誕樹與歐風街景。", q: "丸の内仲通り イルミネーション" },
-          { day: "Day 2 (12/17)", name: "表參道櫸樹聖誕點燈", time: "日落–22:00（17:30 順訪）", desc: "從神宮橋至青山通整排櫸樹綻放溫暖金光，拍完開車 5 分鐘直達すし陸。", q: "表参道 イルミネーション" },
-          { day: "Day 3 (12/18)", name: "東京中城日比谷（HIBIYA Magic Time）", time: "16:00–23:00", desc: "氣勢磅礴的戶外夢幻聖誕樹群與閃耀燈海，緊鄰銀座購物區超順路。", q: "東京ミッドタウン日比谷" },
+          { day: "Day 2 (12/17)", name: "表參道櫸樹聖誕點燈", time: "日落–22:00（17:30 順訪）", desc: "從神宮橋至青山通整排櫸樹綻放溫暖金光，賞燈後直接前往表參道／南青山周邊享用晚餐。", q: "表参道 イルミネーション" },
+          { day: "Day 3 (12/18)", name: "東京中城日比谷（HIBIYA Magic Time）", time: "16:00–23:00", desc: "氣勢磅礴的戶外夢幻聖誕樹群與閃耀燈海，緊鄰銀座購物區與 ReM 診所超順路。", q: "東京ミッドタウン日比谷" },
           { day: "Day 4 (12/19)", name: "六本木櫸坂通（Keyakizaka）＆ 聖誕市集", time: "17:00–23:00", desc: "東京第一經典！銀白藍光大道正對紅白東京鐵塔，旁有德國風聖誕市集賣熱紅酒與香腸。", q: "六本木けやき坂通り" },
           { day: "Day 4 (12/19)", name: "麻布台之丘聖誕市集", time: "11:00–21:00", desc: "東京最新奢華地標中央廣場舉辦，滿滿質感聖誕選物、熱巧克力與巨型聖誕樹。", q: "麻布台ヒルズ 中央広場" },
           { day: "Day 7 (12/22)", name: "惠比壽花園廣場 Baccarat 水晶吊燈", time: "11:00–23:00（17:00 點燈最震撼）", desc: "250 盞燈泡打造的法國巴卡拉巨型水晶吊燈，搭配紅毯大道與歐風市集。", q: "恵比寿ガーデンプレイス" }
