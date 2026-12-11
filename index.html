@@ -53,7 +53,7 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
-    /* ==================== 頁首 Hero ==================== */
+    /* ==================== 頁首 Hero（嚴格極簡標題與日期） ==================== */
     .hero {
       position: relative;
       overflow: hidden;
@@ -62,7 +62,7 @@
         radial-gradient(circle at 15% 85%, rgba(178, 45, 37, 0.28) 0%, transparent 46%),
         linear-gradient(148deg, #0E2218 0%, #183628 52%, #2B241B 100%);
       color: #FAF8F3;
-      padding: 26px 16px 22px;
+      padding: 28px 16px 24px;
       border-bottom: 4px solid var(--gold-light);
     }
     .hero::before {
@@ -93,53 +93,36 @@
       );
       opacity: 0.9;
     }
-    .hero-inner { position: relative; z-index: 2; max-width: 1040px; margin: 0 auto; }
-    .hero-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .hero-kicker {
-      font-size: 12.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      font-weight: 700;
-    }
-    .hero-countdown {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
+    .hero-inner { position: relative; z-index: 2; max-width: 1060px; margin: 0 auto; }
+    .hero-date-pill {
+      display: inline-block;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(178, 45, 37, 0.92);
-      border: 1px solid rgba(255, 226, 173, 0.55);
-      color: #FFFDF8;
-      font-size: 13.5px;
+      background: rgba(232, 202, 140, 0.16);
+      border: 1px solid rgba(232, 202, 140, 0.55);
+      color: var(--gold-light);
+      font-size: 14px;
       font-weight: 800;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
     }
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(26px, 5vw, 40px);
+      font-size: clamp(28px, 5.2vw, 42px);
       font-weight: 700;
       line-height: 1.25;
       color: #FFFFFF;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
     }
-    .hero-sub { font-size: 15.5px; color: #EAE2D3; margin-top: 8px; }
 
-    /* ==================== 19 大獨立主分頁（唯一導航列・上下換行） ==================== */
+    /* ==================== 主分頁導航列（上下換行・無左右橫向捲動） ==================== */
     .nav-wrap {
       background: linear-gradient(180deg, #FFFFFF 0%, #FBF8F1 100%);
       border-bottom: 1.5px solid var(--line);
       padding: 14px;
       box-shadow: 0 2px 10px rgba(24, 38, 30, 0.04);
     }
-    .nav-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-inner { max-width: 1060px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; }
     .tab-btn {
       display: inline-flex;
       align-items: center;
@@ -173,7 +156,7 @@
     }
 
     /* ==================== 主內容容器 ==================== */
-    .container { max-width: 1040px; margin: 0 auto; padding: 22px 14px 40px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 22px 14px 40px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -269,7 +252,7 @@
       margin-top: 10px;
     }
     .jp-big {
-      font-size: clamp(20px, 4.2vw, 26px);
+      font-size: clamp(19px, 4vw, 24px);
       font-weight: 900;
       color: #111111;
       line-height: 1.5;
@@ -387,9 +370,9 @@
     .calc-input-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
     .calc-num-input {
       flex: 1;
-      min-width: 180px;
-      padding: 12px 16px;
-      font-size: 22px;
+      min-width: 160px;
+      padding: 11px 14px;
+      font-size: 20px;
       font-weight: 800;
       border: 2px solid var(--line-strong);
       border-radius: 12px;
@@ -398,15 +381,15 @@
       outline: none;
     }
     .calc-num-input:focus { border-color: var(--gold); background: #FFF; }
-    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
     .calc-box {
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px 14px;
     }
-    .calc-label { font-size: 13.5px; color: var(--ink-muted); font-weight: 700; }
-    .calc-val { font-size: 24px; font-weight: 800; color: var(--pine-deep); margin-top: 2px; }
+    .calc-label { font-size: 13.5px; color: var(--ink-muted); font-weight: 700; margin-bottom: 4px; }
+    .calc-val { font-size: 23px; font-weight: 800; color: var(--pine-deep); margin-top: 2px; }
     .calc-val.highlight { color: var(--red); }
     .calc-val.green { color: var(--green); }
     .status-dot {
@@ -548,6 +531,22 @@
       margin-bottom: 8px;
     }
 
+    /* ==================== 實時天氣預測網格 ==================== */
+    .weather-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(76px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+    .w-day-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
     /* ==================== 右下角返回頂部按鈕 ==================== */
     .fab-top {
       position: fixed;
@@ -579,39 +578,37 @@
 </head>
 <body>
 
-  <!-- ==================== 頂部頁首 ==================== -->
+  <!-- ==================== 頂部頁首（嚴格僅保留日期與標題） ==================== -->
   <header class="hero" id="top-anchor">
     <div class="hero-lights" aria-hidden="true"></div>
     <div class="hero-inner">
-      <div class="hero-top-row">
-        <span class="hero-kicker">🎄 TOKYO &amp; MT. FUJI CHRISTMAS 2026 · PRIVATE SELF-DRIVE GUIDE</span>
-      </div>
+      <div class="hero-date-pill">2026.12.16 (三) — 12.24 (四)</div>
       <h1 class="hero-title">東京冬日聖誕九日行 2026</h1>
     </div>
   </header>
 
-  <!-- ==================== 19 大獨立主分頁（唯一導航列・上下換行） ==================== -->
+  <!-- ==================== 19 大獨立主分頁（上下換行・核心資訊置頂） ==================== -->
   <nav class="nav-wrap" aria-label="主導航">
     <div class="nav-inner" id="main-nav">
       <button type="button" class="tab-btn active" data-tab="overview">✈️ 總覽＆機票</button>
+      <button type="button" class="tab-btn" data-tab="itinerary">🗓️ 九日行程</button>
+      <button type="button" class="tab-btn" data-tab="budget">💰 餐廳預付總表</button>
+      <button type="button" class="tab-btn" data-tab="dining">🍜 美食餐廳</button>
+      <button type="button" class="tab-btn" data-tab="disney">🌋 迪士尼海洋</button>
+      <button type="button" class="tab-btn" data-tab="gotemba">🏔️ 御殿場 Outlets</button>
+      <button type="button" class="tab-btn" data-tab="weather">🌤️ 實時天氣預測</button>
       <button type="button" class="tab-btn highlight-fx" data-tab="fx">💱 實時匯率</button>
-      <button type="button" class="tab-btn highlight-sos" data-tab="emergency">🆘 緊急聯絡</button>
+      <button type="button" class="tab-btn" data-tab="taxfree">🧾 2026 退稅指南</button>
       <button type="button" class="tab-btn" data-tab="jpcard">🗣️ 日文指指卡</button>
       <button type="button" class="tab-btn" data-tab="stay">🏡 住宿＆民宿房規</button>
-      <button type="button" class="tab-btn" data-tab="itinerary">🗓️ 九日行程</button>
-      <button type="button" class="tab-btn" data-tab="clinic">🏥 ReM 銀座診所</button>
-      <button type="button" class="tab-btn" data-tab="dining">🍜 美食餐廳</button>
-      <button type="button" class="tab-btn" data-tab="budget">💰 餐廳預付總表</button>
-      <button type="button" class="tab-btn" data-tab="parking">🅿️ 自駕停車</button>
       <button type="button" class="tab-btn" data-tab="xmas">🎄 聖誕點燈</button>
-      <button type="button" class="tab-btn" data-tab="disney">🌋 迪士尼海洋</button>
-      <button type="button" class="tab-btn" data-tab="taxfree">🧾 2026 退稅指南</button>
-      <button type="button" class="tab-btn" data-tab="post">📦 寄物回澳門</button>
       <button type="button" class="tab-btn" data-tab="malls">🛒 超市·商場·免稅店</button>
       <button type="button" class="tab-btn" data-tab="arcade">🧸 夾公仔＆扭蛋</button>
       <button type="button" class="tab-btn" data-tab="fashion">👗 服飾＆保養品</button>
       <button type="button" class="tab-btn" data-tab="souvenir">🎁 質感手信 (19)</button>
       <button type="button" class="tab-btn" data-tab="coupons">🎟️ 優惠券＆VIP卡</button>
+      <button type="button" class="tab-btn" data-tab="post">📦 寄物回澳門</button>
+      <button type="button" class="tab-btn highlight-sos" data-tab="emergency">🆘 緊急聯絡</button>
     </div>
   </nav>
 
@@ -629,7 +626,7 @@
           <span class="badge gold">日本官方免費系統</span>
         </div>
         <div class="card-title">Visit Japan Web（日本入境審查 ＋ 海關申報 ＋ 免稅 QR Code）</div>
-        <p class="card-text">出發前請務必先上網填寫個人資料、航班編號（<strong>NX862</strong>）與上落合別墅地址（<strong>Tokyo, Shinjuku-ku, Kamiochiai 3-32-8</strong>），取得「入境審查」與「海關申報」QR Code 截圖，下機過關速度快一倍！</p>
+        <p class="card-text">出發前請務必先上網填寫個人資料、航班編號（<strong>NX862</strong>）與上落合別墅詳細地址（<strong>3-32-8 Kamiochiai, Shinjuku-ku, Tokyo 161-0034</strong>），取得「入境審查」與「海關申報」QR Code 截圖，下機過關速度快一倍！</p>
         <div class="btn-row">
           <a class="btn btn-red" href="https://services.digital.go.jp/zh-hant/visit-japan-web/" target="_blank" rel="noopener noreferrer">🛂 立即前往 Visit Japan Web 官方登記（繁中）</a>
         </div>
@@ -637,7 +634,7 @@
 
       <!-- 澳門往返東京航班資訊 -->
       <div class="card accent-blue">
-        <div class="card-title">🎫 澳門航空 澳門 ⇄ 東京成田 航班時刻表</div>
+        <div class="card-title">🎫 澳門航空 澳門 ⇄ 東京成田 航班時刻表（含到達時刻）</div>
 
         <!-- 去程登機卡 12/16 -->
         <div class="boarding-card">
@@ -657,13 +654,13 @@
             <div style="text-align:right;">
               <div class="airport-code">NRT</div>
               <div class="flight-time">14:30</div>
-              <div class="airport-meta">東京成田機場 <strong>第 2 航廈 (T2)</strong><br />專車接機直達上落合別墅（當天不租車）</div>
+              <div class="airport-meta">東京成田機場 <strong>第 2 航廈 (T2)</strong><br />專車接機直達上落合別墅</div>
             </div>
           </div>
           <p class="card-text" style="font-size:14.5px;">
-            <strong>🇲🇴 澳門出發（5 人）：</strong><strong>Jack、Gigi、Elsa、Bosco、濠師傅</strong> 搭 NX862 直飛成田 T2。<br />
+            <strong>🇲🇴 澳門出發（5 人）：</strong><strong>Jack、Gigi、Elsa、Bosco、濠師傅</strong> 搭 NX862（09:30 起飛 ➔ 14:30 抵達成田 T2）。<br />
             <strong>🇸🇬 新加坡出發（1 人）：</strong><strong>肥Q</strong> 同日由新加坡飛抵東京與大家會合（共 <strong>6 人</strong>）。<br />
-            <strong>抵達動線：</strong>刷 Visit Japan Web 入境領行李（約 45–60 分）➔ 預約機場接送專車直達上落合別墅（約 75–90 分，<strong>12/16 當天不租車</strong>）。
+            <strong>抵達動線：</strong>刷 Visit Japan Web 入境領行李（約 45–60 分）➔ 預約機場接送專車直達上落合別墅（約 75–90 分）。
           </p>
         </div>
 
@@ -689,13 +686,11 @@
             </div>
           </div>
           <p class="card-text" style="font-size:14.5px;">
-            <strong>🇲🇴 返回澳門（5 人）：</strong><strong>Jack、Gigi、Elsa、Bosco、龍少</strong> 搭 NX861 返抵澳門。<br />
+            <strong>🇲🇴 返回澳門（5 人）：</strong><strong>Jack、Gigi、Elsa、Bosco、龍少</strong> 搭 NX861（15:30 起飛 ➔ 20:05 返抵澳門）。<br />
             <strong>🇸🇬 返回新加坡（1 人）：</strong><strong>肥Q</strong> 同日搭機返回新加坡。<br />
             <strong>離境節奏：</strong>10:30 退房上專車 ➔ 12:00 抵機場 ➔ <strong>託運前先過 2026 新制海關退稅查驗</strong> ➔ 掛行李過安檢 ➔ 領取市區免稅品 ➔ 15:30 登機。
           </p>
         </div>
-
-        <p class="card-text" style="font-size:14px;color:var(--ink-muted);">💡 註：以上為澳門航空 2026 冬季班表時刻（成田皆為第 2 航廈），實際登機門以出發前 24 小時電子機票及機場螢幕為準。</p>
       </div>
 
       <!-- 同行人數時間軸 -->
@@ -703,10 +698,10 @@
         <div class="card-title">👥 同行人數與成員名單時間軸（訂位＆分房核對）</div>
         <div class="badge-row">
           <span class="badge green">12/16–12/18 白天：6 人（Jack、Gigi、Elsa、Bosco、濠師傅、肥Q）</span>
-          <span class="badge red">12/18 傍晚–12/22：7 人（龍少搭澳航抵達會合・全員齊聚）</span>
+          <span class="badge red">12/18 傍晚–12/22：7 人（龍少抵達會合・全員齊聚）</span>
           <span class="badge blue">12/23–12/24：6 人（濠師傅 12/23 先返澳；12/24 餘 5 人返澳＋肥Q 返新）</span>
         </div>
-        <p class="card-text">請留意：<strong>12/18 傍晚起至 12/22</strong> 為全團 <strong>7 人</strong>，12/23 濠師傅先回澳門後為 <strong>6 人</strong>。<strong>USHIGORO S. 已確認 7 位</strong>，<strong>12/19 keyakizaka 已確認 7 位</strong>，<strong>12/21 山の名水そば 富士の香已確認 7 位</strong>；出發前請核對 Virtue 與 Yamazaki 之正確訂位人數。</p>
+        <p class="card-text">請留意：<strong>12/18 傍晚起至 12/22</strong> 為全團 <strong>7 人</strong>，12/23 濠師傅先回澳門後為 <strong>6 人</strong>。<strong>USHIGORO S. 已確認 7 位</strong>，<strong>12/19 keyakizaka 已確認 7 位</strong>，<strong>12/21 山の名水そば 富士の香已確認 7 位</strong>；出發前請核對 Virtue 與 Yamazaki 之訂位人數。</p>
       </div>
 
       <!-- 12 月氣溫穿搭 ＋ 日本自駕注意事項 -->
@@ -715,14 +710,13 @@
           <div class="card-title">🧥 12 月東京＆御殿場氣溫與穿搭</div>
           <ul class="card-list">
             <li><strong>東京市區（3°C – 11°C）：</strong>乾冷晴朗為主，室內與地鐵暖氣極強，強烈建議<strong>「洋蔥式穿搭」</strong>（發熱衣＋薄毛衣＋防風大衣／羽絨衣），方便室內穿脫。</li>
-            <li><strong>御殿場＆河口湖（-2°C – 7°C）：</strong>富士山腳與夜晚體感接近零度，務必備妥<strong>圍巾、手套、毛帽、暖暖包</strong>與防滑好走鞋。</li>
-            <li><strong>迪士尼海洋（海風極強）：</strong>12/17（D2）前往迪士尼海洋，海風體感冷，防風外套與貼式暖暖包必帶！</li>
+            <li><strong>御殿場＆富士賽道酒店（-2°C – 8°C）：</strong>富士山腳與夜晚體感降至零下，務必備妥<strong>圍巾、手套、毛帽、暖暖包</strong>與防滑好走鞋。</li>
+            <li><strong>迪士尼海洋（海風極強）：</strong>12/17（D2）前往迪士尼海洋，臨海海風冷冽，防風外套與貼式暖暖包必帶！</li>
           </ul>
         </div>
         <div class="card accent-red">
           <div class="card-title">🚗 日本自駕必備與安全提醒</div>
           <ul class="card-list">
-            <li><strong>取車時程注意：</strong><strong>12/16 抵達當天不租車</strong>（直接搭專車往返民宿與丸之內／八重洲），請依實際取車日備妥證件。</li>
             <li><strong>必帶雙證件：</strong>駕駛人務必同時攜帶<strong>國際駕照（IDP）＋ 澳門駕照正本 ＋ 護照</strong>。</li>
             <li><strong>右駕左行口訣：</strong>「左轉轉小彎、右轉轉大彎」，雨刷與方向燈位置與澳門相反。</li>
             <li><strong>高速公路 ETC 卡：</strong>12/20 前往御殿場（東名高速）必備 ETC 卡免排人工收費道。</li>
@@ -735,13 +729,31 @@
       <div class="card" id="checklist-box" style="padding:8px 14px;"></div>
     </section>
 
-    <!-- ========== TAB 2：實時匯率換算器 ========== -->
+    <!-- ========== TAB 2：🗓️ 九日行程 ========== -->
+    <section id="panel-itinerary" class="tab-panel"></section>
+
+    <!-- ========== TAB 3：💰 餐廳預付總表 ========== -->
+    <section id="panel-budget" class="tab-panel"></section>
+
+    <!-- ========== TAB 4：🍜 美食餐廳 ========== -->
+    <section id="panel-dining" class="tab-panel"></section>
+
+    <!-- ========== TAB 5：🌋 迪士尼海洋 ========== -->
+    <section id="panel-disney" class="tab-panel"></section>
+
+    <!-- ========== TAB 6：🏔️ 御殿場 Outlets ========== -->
+    <section id="panel-gotemba" class="tab-panel"></section>
+
+    <!-- ========== TAB 7：🌤️ 實時天氣預測 ========== -->
+    <section id="panel-weather" class="tab-panel"></section>
+
+    <!-- ========== TAB 8：💱 實時匯率（五幣雙向換算） ========== -->
     <section id="panel-fx" class="tab-panel">
-      <h2 class="section-title">💱 實時匯率換算器（每 60 秒自動連線更新）</h2>
+      <h2 class="section-title">💱 實時五幣雙向匯率換算器（JPY ⇄ MOP / HKD / SGD / CNY）</h2>
 
       <div class="card accent-gold">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <div class="card-title" style="margin:0;">日圓 JPY 即時換算 MOP / HKD / SGD / CNY</div>
+          <div class="card-title" style="margin:0;">輸入任意一種貨幣，即時雙向換算其餘四種貨幣</div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span id="fx-status" style="font-size:14px;color:var(--ink-muted);font-weight:700;">
               <span class="status-dot loading"></span>連線同步中…
@@ -750,12 +762,7 @@
           </div>
         </div>
 
-        <div class="calc-input-row">
-          <span style="font-weight:900;font-size:20px;color:var(--pine);">¥ JPY</span>
-          <input type="number" id="fx-jpy" class="calc-num-input" value="10000" min="0" inputmode="numeric" aria-label="日圓金額" />
-        </div>
-
-        <div class="filter-bar" style="margin-bottom:10px;">
+        <div class="filter-bar" style="margin-bottom:12px;">
           <button type="button" class="filter-pill" data-fx-preset="1000">¥1,000</button>
           <button type="button" class="filter-pill" data-fx-preset="3000">¥3,000</button>
           <button type="button" class="filter-pill" data-fx-preset="5500">¥5,500 (免稅線)</button>
@@ -766,26 +773,30 @@
         </div>
 
         <div class="calc-grid">
-          <div class="calc-box">
-            <div class="calc-label">🇲🇴 澳門幣 MOP</div>
-            <div class="calc-val highlight" id="fx-mop">--</div>
+          <div class="calc-box" style="border:2px solid var(--gold);">
+            <div class="calc-label">🇯🇵 日圓 JPY (¥)</div>
+            <input type="number" id="fx-jpy" class="calc-num-input" style="width:100%;min-width:0;" value="10000" min="0" inputmode="decimal" aria-label="日圓金額" />
           </div>
           <div class="calc-box">
-            <div class="calc-label">🇭🇰 港幣 HKD</div>
-            <div class="calc-val" id="fx-hkd">--</div>
+            <div class="calc-label">🇲🇴 澳門幣 MOP ($)</div>
+            <input type="number" id="fx-mop" class="calc-num-input" style="width:100%;min-width:0;color:var(--red);" min="0" step="0.1" inputmode="decimal" aria-label="澳門幣金額" />
           </div>
           <div class="calc-box">
-            <div class="calc-label">🇸🇬 新幣 SGD</div>
-            <div class="calc-val" id="fx-sgd">--</div>
+            <div class="calc-label">🇭🇰 港幣 HKD ($)</div>
+            <input type="number" id="fx-hkd" class="calc-num-input" style="width:100%;min-width:0;" min="0" step="0.1" inputmode="decimal" aria-label="港幣金額" />
           </div>
           <div class="calc-box">
-            <div class="calc-label">🇨🇳 人民幣 CNY</div>
-            <div class="calc-val" id="fx-cny">--</div>
+            <div class="calc-label">🇸🇬 新加坡幣 SGD (S$)</div>
+            <input type="number" id="fx-sgd" class="calc-num-input" style="width:100%;min-width:0;color:var(--green);" min="0" step="0.1" inputmode="decimal" aria-label="新加坡幣金額" />
+          </div>
+          <div class="calc-box">
+            <div class="calc-label">🇨🇳 人民幣 CNY (¥)</div>
+            <input type="number" id="fx-cny" class="calc-num-input" style="width:100%;min-width:0;" min="0" step="0.1" inputmode="decimal" aria-label="人民幣金額" />
           </div>
         </div>
 
         <div id="fx-rate-info" style="font-size:14px;color:var(--ink-muted);margin-top:12px;">
-          基準匯率：100 JPY ≈ 5.02 MOP / 4.87 HKD
+          基準匯率：100 JPY ≈ 5.02 MOP / 4.87 HKD / 0.85 SGD / 4.58 CNY
         </div>
       </div>
 
@@ -799,6 +810,7 @@
                 <th>日圓金額 (JPY)</th>
                 <th>🇲🇴 澳門幣 (MOP)</th>
                 <th>🇭🇰 港幣 (HKD)</th>
+                <th>🇸🇬 新加坡幣 (SGD)</th>
                 <th>🇨🇳 人民幣 (CNY)</th>
               </tr>
             </thead>
@@ -808,56 +820,38 @@
       </div>
     </section>
 
-    <!-- ========== TAB 3：🆘 緊急聯絡與求助專區 ========== -->
-    <section id="panel-emergency" class="tab-panel"></section>
-
-    <!-- ========== TAB 4：🗣️ 餐廳＆自駕日文指指卡 ========== -->
-    <section id="panel-jpcard" class="tab-panel"></section>
-
-    <!-- ========== TAB 5：🏡 住宿＆上落合民宿完整房規 ========== -->
-    <section id="panel-stay" class="tab-panel"></section>
-
-    <!-- ========== TAB 6：🗓️ 九日行程 ========== -->
-    <section id="panel-itinerary" class="tab-panel"></section>
-
-    <!-- ========== TAB 7：🏥 ReM CLINIC Ginza 銀座診所 ========== -->
-    <section id="panel-clinic" class="tab-panel"></section>
-
-    <!-- ========== TAB 8：🍜 美食餐廳 ========== -->
-    <section id="panel-dining" class="tab-panel"></section>
-
-    <!-- ========== TAB 9：💰 已訂餐廳預付費用總表 ========== -->
-    <section id="panel-budget" class="tab-panel"></section>
-
-    <!-- ========== TAB 10：🅿️ 自駕停車與收費提醒速查 ========== -->
-    <section id="panel-parking" class="tab-panel"></section>
-
-    <!-- ========== TAB 11：🎄 聖誕點燈 ========== -->
-    <section id="panel-xmas" class="tab-panel"></section>
-
-    <!-- ========== TAB 12：🌋 迪士尼海洋 ========== -->
-    <section id="panel-disney" class="tab-panel"></section>
-
-    <!-- ========== TAB 13：🧾 2026 退稅指南 ========== -->
+    <!-- ========== TAB 9：🧾 2026 退稅指南 ========== -->
     <section id="panel-taxfree" class="tab-panel"></section>
 
-    <!-- ========== TAB 14：📦 寄物回澳門 ========== -->
-    <section id="panel-post" class="tab-panel"></section>
+    <!-- ========== TAB 10：🗣️ 日文指指卡 ========== -->
+    <section id="panel-jpcard" class="tab-panel"></section>
 
-    <!-- ========== TAB 15：🛒 超市・商場・免稅店 ========== -->
+    <!-- ========== TAB 11：🏡 住宿＆民宿房規 ========== -->
+    <section id="panel-stay" class="tab-panel"></section>
+
+    <!-- ========== TAB 12：🎄 聖誕點燈 ========== -->
+    <section id="panel-xmas" class="tab-panel"></section>
+
+    <!-- ========== TAB 13：🛒 超市·商場·免稅店 ========== -->
     <section id="panel-malls" class="tab-panel"></section>
 
-    <!-- ========== TAB 16：🧸 夾公仔＆扭蛋 ========== -->
+    <!-- ========== TAB 14：🧸 夾公仔＆扭蛋 ========== -->
     <section id="panel-arcade" class="tab-panel"></section>
 
-    <!-- ========== TAB 17：👗 服飾＆保養品 ========== -->
+    <!-- ========== TAB 15：👗 服飾＆保養品 ========== -->
     <section id="panel-fashion" class="tab-panel"></section>
 
-    <!-- ========== TAB 18：🎁 質感手信 (19) ========== -->
+    <!-- ========== TAB 16：🎁 質感手信 (19) ========== -->
     <section id="panel-souvenir" class="tab-panel"></section>
 
-    <!-- ========== TAB 19：🎟️ 優惠券＆VIP 卡 ========== -->
+    <!-- ========== TAB 17：🎟️ 優惠券＆VIP卡 ========== -->
     <section id="panel-coupons" class="tab-panel"></section>
+
+    <!-- ========== TAB 18：📦 寄物回澳門 ========== -->
+    <section id="panel-post" class="tab-panel"></section>
+
+    <!-- ========== TAB 19：🆘 緊急聯絡 ========== -->
+    <section id="panel-emergency" class="tab-panel"></section>
 
   </main>
 
@@ -869,7 +863,7 @@
     <div class="modal-box">
       <div id="modal-store" style="font-size:14px;font-weight:800;color:var(--gold);letter-spacing:0.08em;">TAX-FREE COUPON</div>
       <h3 id="modal-title" style="font-size:22px;font-weight:800;margin:6px 0;color:#111;"></h3>
-      <div id="modal-discount" style="font-size:26px;font-weight:900;color:var(--red);margin:6px 0;"></div>
+      <div id="modal-discount" style="font-size:24px;font-weight:900;color:var(--red);margin:6px 0;"></div>
       <p id="modal-desc" style="font-size:15px;color:#333;line-height:1.6;"></p>
       <div class="barcode-mock" id="modal-barcode-wrap">
         <div class="barcode-bars"></div>
@@ -915,36 +909,21 @@
         return "https://tabelog.com/" + region + "/rstLst/?sw=" + encodeURIComponent(keyword);
       }
 
-      /* ==================== 0. 倒數計時器 ==================== */
-      function updateCountdown() {
-        var el = document.getElementById("trip-countdown");
-        if (!el) return;
-        var target = new Date("2026-12-16T09:30:00+08:00").getTime();
-        var now = Date.now();
-        var diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
-        if (diff > 0) {
-          el.textContent = "🎄 距離出發還有 " + diff + " 天！";
-        } else if (diff >= -8) {
-          el.textContent = "🎄 正在東京享受聖誕之旅！";
-        } else {
-          el.textContent = "🎄 2026 聖誕東京美好回憶";
-        }
-      }
-
-      /* ==================== 1. 實時匯率（3 重備援 API + 速查表） ==================== */
-      function updateFxUI() {
-        var input = document.getElementById("fx-jpy");
-        var jpy = parseFloat(input ? input.value : "10000") || 0;
+      /* ==================== 1. 實時五幣雙向匯率（JPY ⇄ MOP / HKD / SGD / CNY） ==================== */
+      function syncCurrenciesFromJpy(jpy, skipId) {
+        var elJpy = document.getElementById("fx-jpy");
         var elMop = document.getElementById("fx-mop");
         var elHkd = document.getElementById("fx-hkd");
         var elSgd = document.getElementById("fx-sgd");
         var elCny = document.getElementById("fx-cny");
         var elInfo = document.getElementById("fx-rate-info");
 
-        if (elMop) elMop.textContent = "MOP " + (jpy * state.rates.MOP).toFixed(1);
-        if (elHkd) elHkd.textContent = "HK$ " + (jpy * state.rates.HKD).toFixed(1);
-        if (elSgd) elSgd.textContent = "S$ " + (jpy * state.rates.SGD).toFixed(1);
-        if (elCny) elCny.textContent = "¥ " + (jpy * state.rates.CNY).toFixed(1);
+        if (elJpy && skipId !== "fx-jpy") elJpy.value = Math.round(jpy);
+        if (elMop && skipId !== "fx-mop") elMop.value = (jpy * state.rates.MOP).toFixed(1);
+        if (elHkd && skipId !== "fx-hkd") elHkd.value = (jpy * state.rates.HKD).toFixed(1);
+        if (elSgd && skipId !== "fx-sgd") elSgd.value = (jpy * state.rates.SGD).toFixed(2);
+        if (elCny && skipId !== "fx-cny") elCny.value = (jpy * state.rates.CNY).toFixed(1);
+
         if (elInfo) {
           elInfo.textContent =
             "目前匯率：100 JPY ≈ " +
@@ -965,13 +944,19 @@
                 "<td><strong>¥ " + a.toLocaleString() + "</strong></td>" +
                 '<td style="color:var(--red);font-weight:800;">MOP ' + (a * state.rates.MOP).toFixed(1) + "</td>" +
                 "<td>HK$ " + (a * state.rates.HKD).toFixed(1) + "</td>" +
+                '<td style="color:var(--green);font-weight:800;">S$ ' + (a * state.rates.SGD).toFixed(2) + "</td>" +
                 "<td>¥ " + (a * state.rates.CNY).toFixed(1) + "</td>" +
               "</tr>";
           }
           qTable.innerHTML = rows;
         }
         updateTaxCalc();
-        updateBudgetUI();
+      }
+
+      function updateFxUI() {
+        var elJpy = document.getElementById("fx-jpy");
+        var jpy = parseFloat(elJpy ? elJpy.value : "10000") || 0;
+        syncCurrenciesFromJpy(jpy, "fx-jpy");
       }
 
       function setFxStatus(cls, text) {
@@ -1019,23 +1004,12 @@
                 throw new Error("fallback2");
               })
               .catch(function () {
-                fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.json")
-                  .then(function (r) { return r.json(); })
-                  .then(function (d) {
-                    if (d && d.jpy && d.jpy.hkd) {
-                      applyRates(d.jpy.hkd, d.jpy.sgd, d.jpy.cny, d.jpy.mop, "Currency-API");
-                      return;
-                    }
-                    throw new Error("offline");
-                  })
-                  .catch(function () {
-                    try {
-                      var saved = JSON.parse(localStorage.getItem("tokyo2026_rates") || "null");
-                      if (saved && saved.HKD) state.rates = saved;
-                    } catch (e) {}
-                    setFxStatus("offline", "離線快取匯率");
-                    updateFxUI();
-                  });
+                try {
+                  var saved = JSON.parse(localStorage.getItem("tokyo2026_rates") || "null");
+                  if (saved && saved.HKD) state.rates = saved;
+                } catch (e) {}
+                setFxStatus("offline", "離線快取匯率");
+                updateFxUI();
               });
           });
       }
@@ -1043,16 +1017,14 @@
       /* ==================== 2. 行前檢查清單 ==================== */
       var CHECKLIST_ITEMS = [
         { text: "核對全員實體護照效期（6 個月以上）＆ 填寫 Visit Japan Web（入境＋海關 QR Code）", link: "https://services.digital.go.jp/zh-hant/visit-japan-web/", linkText: "前往登記 ↗" },
-        { text: "確認 12/16（D1）機場專車接送至上落合別墅（當天不租車）與晚間往返八重洲交通" },
-        { text: "提前購買 12/17（D2）東京迪士尼海洋 6 人門票並下載 Tokyo Disney Resort App 綁定群組與信用卡（買 DPA 尊享卡用）" },
-        { text: "處理 12/17（D2）13:00 TsuruTonTan 六本木（確認號 PJY77V・6 人）改期至 12/20 11:00 渋谷店（7 人）" },
-        { text: "追蹤 12/23（D8）19:30 活かに料理 銀座 きた福（6 人包廂・目前 Pending 待確認）最終確認通知" },
+        { text: "確認 12/16（D1）機場專車接送至上落合別墅與晚間往返八重洲交通" },
+        { text: "提前購買 12/17（D2）東京迪士尼海洋 6 人門票並下載 Tokyo Disney Resort App 綁定群組與信用卡（搶樂佩公主天燈盛會 DPA）" },
+        { text: "追蹤 12/23（D8）19:30 活かに料理 銀座 きた福（6 人包廂・已付押金 CNY 15,200・Pending 待確認）最終確認通知" },
         { text: "確認所有駕駛人之國際駕照（IDP）與澳門駕照正本隨身攜帶" },
         { text: "提前向民宿房東 Mari & Miki 提交全員護照資料完成日本民宿登記" },
-        { text: "確認 12/18（D3）下午 ReM CLINIC Ginza 銀座診所預約時間與療程（當日請攜帶實體護照）" },
-        { text: "核對已訂餐廳人數（12/18 USHIGORO S. 7 人已確認、12/19 keyakizaka 7 人已確認、12/21 山の名水そば 富士の香 7 人已確認；12/19 Virtue 與 12/22 Yamazaki 目前訂 6 人，龍少 12/18 傍晚加入需確認加位）" },
+        { text: "核對已訂餐廳人數（12/18 USHIGORO S. 7 人已確認、12/19 keyakizaka 7 人已確認、12/21 山の名水そば 富士の香 7 人已確認；12/19 Virtue 與 12/22 Yamazaki 目前訂 6 人，出發前確認加位）" },
         { text: "確認 12/23 濠師傅提前返澳前往機場交通，以及 12/24 返澳門／新加坡送機專車時間" },
-        { text: "準備東京（3–11°C）與御殿場（-2–7°C）保暖衣物、圍巾手套、暖暖包與日本上網 eSIM" }
+        { text: "準備東京（3–11°C）與御殿場／富士賽道酒店（-2–8°C）保暖衣物、圍巾手套、暖暖包與日本上網 eSIM" }
       ];
 
       function renderChecklist() {
@@ -1084,272 +1056,64 @@
         }
       }
 
-      /* ==================== 3. TAB 3：🆘 緊急聯絡與求助專區 ==================== */
-      function renderEmergency() {
-        var panel = document.getElementById("panel-emergency");
-        if (!panel) return;
-        panel.innerHTML =
-          '<h2 class="section-title">🆘 緊急聯絡與求助專區（一鍵直撥）</h2>' +
-          '<div class="alert-box alert-red"><strong>🚨 自駕遇事故鐵則：</strong>哪怕只是輕微擦撞停車場柱子或護欄，<strong>切勿自行私了或駛離現場！</strong>請立即依序：① 確保人員安全並移至安全處 ➔ ② 撥打 <strong>110 報警</strong> 取得事故證明（否則租車保險不理賠！）➔ ③ 聯絡租車公司緊急救援專線。</div>' +
-
-          '<h3 class="sub-heading">📞 日本當地緊急電話（手機點按即可撥號）</h3>' +
-          '<div class="grid-3">' +
-            '<div class="card accent-red">' +
-              '<div class="badge-row"><span class="badge red">報警・車禍・遺失</span></div>' +
-              '<div class="card-title">日本警察局：110</div>' +
-              '<p class="card-text">交通事故、財物遺失或遇險時撥打（日本境內免費直撥，可要求中文翻譯轉接）。</p>' +
-              '<div class="btn-row"><a class="btn btn-red" style="width:100%;" href="tel:110">📞 立即撥打 110</a></div>' +
-            "</div>" +
-            '<div class="card accent-red">' +
-              '<div class="badge-row"><span class="badge red">救護車・火警</span></div>' +
-              '<div class="card-title">日本救護／消防：119</div>' +
-              '<p class="card-text">突發急病、受傷需叫救護車或遇火警時撥打（日本救護車為免費公共服務）。</p>' +
-              '<div class="btn-row"><a class="btn btn-red" style="width:100%;" href="tel:119">🚑 立即撥打 119</a></div>' +
-            "</div>" +
-            '<div class="card accent-blue">' +
-              '<div class="badge-row"><span class="badge blue">24H 全中文支援</span></div>' +
-              '<div class="card-title">日本觀光廳旅遊熱線</div>' +
-              '<p class="card-text"><strong>050-3816-2787</strong><br />全年 24 小時提供中文協助：看醫生找醫院、車禍翻譯、迷路或突發災情皆可撥打！</p>' +
-              '<div class="btn-row"><a class="btn btn-blue" style="width:100%;" href="tel:05038162787">📞 撥打 24H 中文熱線</a></div>' +
-            "</div>" +
-          "</div>" +
-
-          '<h3 class="sub-heading">🇲🇴 澳門＆🇸🇬 新加坡領事與旅遊緊急支援</h3>' +
-          '<div class="grid-3">' +
-            '<div class="card accent-gold">' +
-              '<div class="badge-row"><span class="badge gold">🇲🇴 澳門居民 24H 熱線</span></div>' +
-              '<div class="card-title">澳門旅遊危機協助熱線</div>' +
-              '<p class="card-text"><strong>+853 2833 3000</strong><br />澳門旅遊局 24 小時專線，護照遺失或境外突發緊急事件可即時聯繫求助。</p>' +
-              '<div class="btn-row"><a class="btn btn-gold" style="width:100%;" href="tel:+85328333000">📞 撥打 +853 2833 3000</a></div>' +
-            "</div>" +
-            '<div class="card accent-gold">' +
-              '<div class="badge-row"><span class="badge gold">🇨🇳 中國駐日大使館（東京）</span></div>' +
-              '<div class="card-title">領事保護與協助（24H）</div>' +
-              '<p class="card-text"><strong>+81-3-6450-2195</strong>（東京領保）<br />全球領保熱線：<strong>+86-10-12308</strong><br />地址：港區元麻布 3-4-33（補辦旅行證件用）。</p>' +
-              '<div class="btn-row"><a class="btn btn-dark" style="width:100%;" href="tel:+81364502195">📞 撥打東京領保專線</a></div>' +
-            "</div>" +
-            '<div class="card accent-green">' +
-              '<div class="badge-row"><span class="badge green">🇸🇬 新加坡駐東京大使館（肥Q 備查）</span></div>' +
-              '<div class="card-title">Embassy of Singapore, Tokyo</div>' +
-              '<p class="card-text">館址：港區六本木 5-12-3<br />總機：<strong>+81-3-3586-9111</strong><br />24H 緊急電話：<strong>+81-90-5209-6848</strong></p>' +
-              '<div class="btn-row"><a class="btn btn-dark" style="width:100%;" href="tel:+819052096848">📞 撥打新加坡 24H 急線</a></div>' +
-            "</div>" +
-          "</div>" +
-
-          '<h3 class="sub-heading">🚗 租車救援、民宿房東與重要地址備忘</h3>' +
-          '<div class="card accent-blue">' +
-            '<div class="table-wrap"><table class="info-table"><tbody>' +
-              '<tr><th>租車緊急救援</th><td>請於取車時將<strong>租車公司 24H 事故專線、保單號碼與車牌號碼</strong>拍照存於手機群組相簿；道路拖吊救援 JAF 專線：<strong>#8139</strong>。</td></tr>' +
-              '<tr><th>民宿房東聯絡</th><td><strong>Mari &amp; Miki</strong>（請透過預訂平台即時訊息聯絡，入住密碼與緊急電話見《入住須知 PDF》）。</td></tr>' +
-              '<tr><th>報警／叫車地址</th><td><strong>東京都新宿区上落合 3-32-8</strong>（〒161-0034｜Kamiochiai 3-32-8, Shinjuku-ku）</td></tr>' +
-              '<tr><th>御殿場飯店總機</th><td><strong>Fuji Speedway Hotel</strong>：<code>+81-550-20-1234</code>（靜岡縣駿東郡小山町大御神 645）</td></tr>' +
-              '<tr><th>信用卡掛失備忘</th><td>建議出發前把隨身信用卡背面的海外掛失電話拍照留存，若遺失卡片可第一時間鎖卡。</td></tr>' +
-            "</tbody></table></div>" +
-          "</div>";
-      }
-
-      /* ==================== 4. TAB 4：🗣️ 餐廳＆自駕「日文指指卡」 ==================== */
-      var JP_CARDS = [
-        {
-          tag: "🍽️ 專屬忌口卡（Jack ＆ Gigi 餐廳點菜必出示）",
-          title: "不吃牡蠣、紫蘇（大葉）與芹菜",
-          jp: "アレルギーではありませんが、以下の食材が苦手です。抜いていただけますか？\n・牡蠣（かき）\n・大葉（しそ）\n・セロリ",
-          zh: "中文意思：「我們不是過敏，但不太吃以下食材，請問可以幫我們去掉嗎？・牡蠣 ・大葉（紫蘇） ・芹菜」",
-          accent: "accent-red"
-        },
-        {
-          tag: "⛽ 自駕加油必用（人工／自助加油站適用）",
-          title: "請幫我加滿一般無鉛汽油（Regular）",
-          jp: "レギュラー満タンでお願いします。\n（領収書をください）",
-          zh: "中文意思：「請幫我加滿一般汽油（Regular）。（請給我收據 — 還車核對用！）」",
-          accent: "accent-gold"
-        },
-        {
-          tag: "🧾 2026 免稅結帳出示卡",
-          title: "我要辦理免稅手續（附實體護照）",
-          jp: "免税（めんぜい）の手続きをお願いします。",
-          zh: "中文意思：「請問可以幫我辦理免稅手續嗎？」（2026 新制於門市先付含稅價並登記護照資料）",
-          accent: "accent-blue"
-        },
-        {
-          tag: "💳 餐廳／購物結帳常用語",
-          title: "請一起結帳 ／ 分開結帳 ／ 要購物袋",
-          jp: "・お会計をお願いします。（請結帳）\n・別々で払えますか？（請問可以分開付款嗎？）\n・袋をください。（請給我一個袋子）",
-          zh: "中文意思：結帳、詢問可否分帳刷卡、加購購物袋。",
-          accent: "accent-green"
-        },
-        {
-          tag: "🧸 夾公仔店員求助神器",
-          title: "請店員幫忙把公仔擺好夾一點",
-          jp: "すみません、取りやすくしてもらえますか？\n（初期位置に戻してください）",
-          zh: "中文意思：「不好意思，請問可以幫我擺好夾一點嗎？（或：請幫我放回初始位置）」",
-          accent: "accent-purple"
-        }
-      ];
-
-      function renderJpCard() {
-        var panel = document.getElementById("panel-jpcard");
-        if (!panel) return;
-
-        var cardsHtml = "";
-        for (var i = 0; i < JP_CARDS.length; i++) {
-          var c = JP_CARDS[i];
-          cardsHtml +=
-            '<div class="card ' + c.accent + '">' +
-              '<div class="badge-row"><span class="badge gold">' + esc(c.tag) + "</span></div>" +
-              '<div class="card-title">' + esc(c.title) + "</div>" +
-              '<div class="jp-card-box">' +
-                '<div class="jp-big">' + esc(c.jp).replace(/\n/g, "<br />") + "</div>" +
-                '<div class="jp-sub">' + esc(c.zh) + "</div>" +
-              "</div>" +
-              '<div class="btn-row">' +
-                '<button type="button" class="btn btn-dark" data-jp-idx="' + i + '">🔍 全螢幕大字出示給店員看</button>' +
-              "</div>" +
-            "</div>";
-        }
-
-        panel.innerHTML =
-          '<h2 class="section-title">🗣️ 餐廳＆自駕「日文指指卡」（點按可大字全螢幕出示）</h2>' +
-          '<div class="alert-box alert-gold">💡 <strong>使用秘訣：</strong>餐廳點菜、加油站或夾公仔時，直接點「<strong>🔍 全螢幕大字出示</strong>」把手機遞給日本店員看，零語言障礙超優雅！</div>' +
-
-          '<div class="card accent-red">' +
-            '<div class="card-title">⛽ 日本自駕加油站「油槍顏色」速查（千萬別加錯油！）</div>' +
-            '<p class="card-text">日本租賃一般乘用車／7–8 人座休旅車 <strong>99% 都是加「紅色 Regular 一般汽油」</strong>（取車時請務必與租車公司再次確認油蓋貼紙）。</p>' +
-            '<div class="nozzle-row">' +
-              '<div class="nozzle-box nozzle-red">🔴 紅色油槍：レギュラー (Regular)<br /><span style="font-size:13.5px;font-weight:500;">一般無鉛汽油（大多數租車用這個！）</span></div>' +
-              '<div class="nozzle-box nozzle-yellow">🟡 黃色油槍：ハイオク (High-Octane)<br /><span style="font-size:13.5px;font-weight:500;">高級汽油（進口車／跑車專用）</span></div>' +
-              '<div class="nozzle-box nozzle-green">🟢 綠色油槍：軽油 (Diesel)<br /><span style="font-size:13.5px;font-weight:500;">柴油（切勿誤加到汽油車！）</span></div>' +
-            "</div>" +
-          "</div>" +
-          cardsHtml;
-
-        var jpBtns = panel.querySelectorAll("[data-jp-idx]");
-        for (var k = 0; k < jpBtns.length; k++) {
-          jpBtns[k].addEventListener("click", function () {
-            var idx = parseInt(this.getAttribute("data-jp-idx"), 10);
-            var item = JP_CARDS[idx];
-            if (!item) return;
-            document.getElementById("modal-store").textContent = "JAPANESE POINTING CARD";
-            document.getElementById("modal-title").textContent = item.title;
-            document.getElementById("modal-discount").innerHTML = '<div style="font-size:22px;line-height:1.55;color:#111;text-align:left;background:#FCF9F3;padding:16px;border-radius:12px;border:2px solid #1B3B2B;">' + esc(item.jp).replace(/\n/g, "<br />") + "</div>";
-            document.getElementById("modal-desc").textContent = item.zh;
-            document.getElementById("modal-barcode-wrap").style.display = "none";
-            document.getElementById("modal-foot").textContent = "請直接將此畫面出示給日本店員閱讀。";
-            document.getElementById("coupon-modal").className = "modal-overlay open";
-          });
-        }
-      }
-
-      /* ==================== 5. TAB 5：住宿＆上落合民宿完整房規 ==================== */
-      function renderStay() {
-        var panel = document.getElementById("panel-stay");
-        if (!panel) return;
-        panel.innerHTML =
-          '<h2 class="section-title">🏡 住宿確認單與上落合別墅完整房規</h2>' +
-          '<div class="card accent-gold">' +
-            '<div class="badge-row"><span class="badge green">✅ 東京包棟大本營（12/16–12/24）</span><span class="badge gold">房東：Mari &amp; Miki</span></div>' +
-            '<div class="card-title">新宿・上落合全新現代化日式包棟別墅</div>' +
-            '<div class="table-wrap" style="margin-bottom:14px;">' +
-              '<table class="info-table"><tbody>' +
-                '<tr><th>精準地址</th><td><strong>3-chōme-32-8 Kamiochiai, Shinjuku City, Tokyo 161-0034</strong><br />（東京都新宿區上落合 3-32-8）</td></tr>' +
-                '<tr><th>交通位置</th><td>鄰近西武新宿線中井站／東西線落合站，自駕至新宿鬧區僅 11–16 分鐘、至御殿場約 90–100 分鐘。</td></tr>' +
-                '<tr><th>入住文件</th><td>請出發前務必下載詳閱房東官方《入住須知 PDF》（含門鎖密碼與家電操作說明）。</td></tr>' +
-              "</tbody></table>" +
-            "</div>" +
-            '<div class="alert-box alert-red" style="margin-bottom:14px;">' +
-              '<strong>⚠️ 房東 Mari &amp; Miki 嚴格入住規矩（請全員務必遵守）：</strong>' +
-              '<ul class="card-list" style="margin-top:6px;">' +
-                '<li><strong>全面嚴禁吸菸：</strong>屋內、陽台及建築周邊皆禁止吸菸（含電子菸），違規將收取高額清潔費。</li>' +
-                '<li><strong>夜間安靜時段（20:00 – 08:00）：</strong>住宅區極安靜，晚間 8 點後切勿於門口、陽台大聲交談或開趴。</li>' +
-                '<li><strong>禁止派對＆未登記訪客：</strong>嚴禁舉辦派對或邀請未登記人士留宿。</li>' +
-                '<li><strong>護照實名登記：</strong>依日本《住宅宿泊事業法》，全員須於入住前提交護照資料予房東登記。</li>' +
-                '<li><strong>無電梯＆無行李寄存：</strong>獨棟樓梯上下搬運行李請留意安全；退房日無法寄放行李，須直接隨車帶走。</li>' +
-                '<li><strong>垃圾分類與室內禁烤肉：</strong>請依日本規則分好可燃／塑膠／瓶罐；室內嚴禁烤肉以免油煙觸發煙霧警報。</li>' +
-              "</ul>" +
-            "</div>" +
-            '<div class="btn-row">' +
-              '<a class="btn btn-dark" href="' + gmap("3-chōme-32-8 Kamiochiai, Shinjuku City, Tokyo 161-0034") + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航民宿</a>' +
-              '<a class="btn btn-gold" href="https://drive.google.com/file/d/1-z2QeJYiQNgrikFUrnsW4XdRGeqIJV1p/view" target="_blank" rel="noopener noreferrer">📄 開啟官方入住須知 PDF</a>' +
-            "</div>" +
-          "</div>" +
-
-          '<div class="card accent-blue">' +
-            '<div class="badge-row"><span class="badge blue">✅ 已確認預訂（12/20 入住 – 12/21 退房）</span><span class="badge gold">確認號：8TAA36V8</span></div>' +
-            '<div class="card-title">Fuji Speedway Hotel, in The Unbound Collection by Hyatt（富士賽道酒店）</div>' +
-            '<div class="table-wrap" style="margin-bottom:14px;">' +
-              '<table class="info-table"><tbody>' +
-                '<tr><th>預訂編號</th><td><strong>8TAA36V8</strong>（預訂人：<strong>XU/YINGZHI</strong>）</td></tr>' +
-                '<tr><th>入住 / 退房</th><td>Check-in：<strong>2026-12-20</strong>（最晚入住 24:00）｜Check-out：<strong>2026-12-21</strong>（12:00 前）</td></tr>' +
-                '<tr><th>房型配置</th><td><strong>富士山景豪華房 共 4 間：</strong><br />• <strong>2 間 特大床房</strong>（1 張特大床）<br />• <strong>2 間 雙人床房</strong>（兩床／雙人房型）</td></tr>' +
-                '<tr><th>付款方式</th><td>Prepay to hotel（已預付）</td></tr>' +
-                '<tr><th>飯店亮點</th><td>凱悅臻選頂級賽車主題度假酒店！住客免費參觀 1–2F「富士賽車博物館」，獨享直望富士山的 <strong>Omika Onsen</strong> 半露天天然溫泉、泳池與健身房；距離御殿場 Outlets 僅 15–20 分鐘車程。</td></tr>' +
-              "</tbody></table>" +
-            "</div>" +
-            '<div class="alert-box alert-green">💡 <strong>最佳節奏建議：</strong>12/20 早上 <strong>11:00</strong> 在東京吃完 TsuruTonTan 烏冬後直奔御殿場 Outlets，下午 <strong>16:30–17:30 入住</strong>剛好賞富士山日落餘暉與泡湯；12/21 早上泡晨湯拍雪頂富士，退房後 <strong>11:00 前往「山の名水そば 富士の香」</strong>吃手打蕎麥麵，餐後繼續逛御殿場 Outlets 再回東京！</div>' +
-            '<div class="btn-row">' +
-              '<a class="btn btn-dark" href="' + gmap("Fuji Speedway Hotel, 645 Omika, Oyama, Sunto District, Shizuoka") + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航飯店</a>' +
-            "</div>" +
-          "</div>";
-      }
-
-      /* ==================== 6. TAB 6：九日行程（D1–D9 最新更新版） ==================== */
+      /* ==================== 3. TAB 2：九日行程（D1–D9 完整版） ==================== */
       function renderItinerary() {
         var days = [
           {
-            id: "d1", short: "D1 12/16", title: "Day 1｜12/16（三）專車接送至民宿（當天不租車）・丸之內點燈・Omino Shizuku", pax: "6 人（澳門 5 人＋肥Q）",
+            id: "d1", short: "D1 12/16", title: "Day 1｜12/16（三）09:30–14:30 澳門 NX862 抵成田・丸之內點燈・Omino Shizuku", pax: "6 人（澳門 5 人＋肥Q）",
             items: [
-              { t: "09:30–14:30", b: true, title: "✈️ 澳門 5 人搭 NX862 飛抵成田 T2 ＆ 肥Q 新加坡出發會合", desc: "Jack、Gigi、Elsa、Bosco、濠師傅搭澳門航空 NX862 抵成田 T2（刷 Visit Japan Web 快速入境），並與由新加坡飛抵的肥Q會合。" },
-              { t: "15:30", d: "機場專車接送約 75–90 分", title: "🚐 機場專車直送新宿・上落合別墅（12/16 當天不租車）", desc: "地址：東京都新宿區上落合 3-32-8。直接搭預約機場接送專車直達民宿放行李休息，<strong>當天不租車</strong>，晚上搭電車或計程車前往東京站／丸之內最輕鬆！" },
+              { t: "09:30–14:30", b: true, title: "✈️ 澳門 5 人搭 NX862（09:30 MFM ➔ 14:30 NRT T2）＆ 肥Q 新加坡出發會合", desc: "Jack、Gigi、Elsa、Bosco、濠師傅搭澳門航空 NX862 抵成田 T2（刷 Visit Japan Web 快速入境），並與由新加坡飛抵的肥Q會合。" },
+              { t: "15:30", d: "機場專車接送約 75–90 分", title: "🚐 機場專車直送新宿・上落合別墅", desc: "詳細地址：<strong>〒161-0034 東京都新宿区上落合 3-32-8</strong>（3-32-8 Kamiochiai, Shinjuku-ku, Tokyo）。放行李稍作休息，晚間前往東京站／丸之內。" },
               { t: "18:00", n: true, d: "電車／計程車約 25–30 分", title: "✨ 丸之內仲通香檳金聖誕點燈（天黑後）", desc: "1.2 公里行道樹亮起溫暖香檳金燈海，漫步丸大樓打卡聖誕樹，步行即可抵達八重洲晚餐餐廳。" },
-              { t: "20:00", b: true, title: "🍢 【已預訂晚餐】Omino Shizuku（八重洲）｜5 人｜確認號 2GWTVAMX", desc: "已確定預約（Booked・Booking Fee ¥1,950）！地址：中央區八重洲 1-6-1 周邊，丸之內賞燈後步行可達的人氣高質感燒鳥名店。" }
+              { t: "20:00", b: true, title: "🍢 【已預訂晚餐】Omino Shizuku（八重洲）｜5 人｜確認號 2GWTVAMX", desc: "已確定預約（Booked・<strong>已線上預付 JPY 1,950</strong>）！地址：中央區八重洲 1-6-1 周邊，丸之內賞燈後步行可達的人氣高質感燒鳥名店。" }
             ]
           },
           {
-            id: "d2", short: "D2 12/17", title: "Day 2｜12/17（四）08:30 出發六厘舍早餐沾麵・迪士尼海洋全天暢玩與園區午晚餐", pax: "6 人",
+            id: "d2", short: "D2 12/17", title: "Day 2｜12/17（四）08:30 出發六厘舍早餐沾麵・迪士尼海洋（天燈盛會）與園區午晚餐", pax: "6 人",
             items: [
-              { t: "08:30", d: "距民宿約 25–28 分 (12 km)", title: "🍜 08:30 民宿出發 ➔ 六厘舍（東京拉麵街店・早餐限定沾麵）", desc: "東京站一番街 B1 東京拉麵街！營業時間：<strong>07:30–09:45（早餐限定沾麵「朝つけめん」）</strong>／10:00–23:00（特製沾麵）。超濃郁魚介豚骨湯頭配極粗彈牙麵條，吃完直接上首都高直奔迪士尼海洋（車程僅約 20 分）！" },
-              { t: "10:15", d: "距東京站約 20 分 (16 km)", title: "🌋 抵達東京迪士尼海洋（Tokyo DisneySea）搶 DPA ＆ 達菲公仔", desc: "一過閘門立即開 Tokyo Disney Resort App 幫全團 6 人搶買夢幻泉鄉《冰雪奇緣》《樂佩公主》DPA 尊享卡，並採購 <strong>Duffy &amp; Friends 達菲＆海洋系列公仔</strong>（詳見「🌋 迪士尼海洋」分頁）。" },
-              { t: "12:30", title: "🍽️ 【迪士尼海洋午餐推薦】波多菲諾咖啡坊 ／ 凱普寇德炸鱈魚堡 ／ 櫻花餐廳", desc: "善用 App「<strong>Mobile Order 行動點餐</strong>」免排隊取餐！推薦：① <strong>波多菲諾咖啡坊（地中海港灣）</strong>義麵烤雞、② <strong>凱普寇德炸鱈魚堡（美國海濱）</strong>買達菲公仔後順路吃、③ <strong>櫻花餐廳（S.S.哥倫比亞旁）</strong>日式定食炸豬排有舒適坐席。" },
-              { t: "14:30 / 19:15", n: true, title: "🎭 聖誕迎賓會 ＆ 必看水上大秀《堅信！～夢想之海～》＆ 20:30 煙火", desc: "下午看地中海港灣聖誕迎賓會與百老匯《動感大樂團》，19:15 欣賞超震撼《堅信！～夢想之海～》燈光水舞大秀及 20:30 星空聖誕煙火。" },
-              { t: "17:30", title: "🍽️ 【迪士尼海洋晚餐推薦】夢幻泉鄉皇家宴會廳 ／ 麥哲倫 ／ 水平線海灣餐廳", desc: "建議 17:30 提早享用晚餐，18:30 出來剛好卡位 19:15 水上大秀！推薦：① <strong>夢幻泉鄉「皇家宴會廳」</strong>（冰雪奇緣城堡內用精緻西餐・需於 App Mobile Order 預約）、② <strong>麥哲倫（神秘島）</strong>大航海地球儀奢華餐廳、③ <strong>水平線海灣餐廳（發現港）</strong>和牛漢堡排套餐。" }
+              { t: "08:30", d: "距民宿約 25–28 分 (12 km)", title: "🍜 08:30 民宿出發 ➔ 09:05 東京站一番街「六厘舍」排隊吃早餐沾麵", desc: "東京站一番街 B1 東京拉麵街！營業時間：<strong>07:30–09:45（早餐限定沾麵「朝つけめん」）</strong>／10:00–23:00（特製沾麵）。計入現場排隊 40–60 分鐘與前往舞濱車程，約 <strong>10:30–11:20</strong> 抵達迪士尼海洋。" },
+              { t: "10:30~11:20", d: "距東京站約 20 分 (16 km)", title: "🌋 抵達東京迪士尼海洋（Tokyo DisneySea）搶 DPA（重點：樂佩公主天燈盛會）", desc: "一過閘門立即開 Tokyo Disney Resort App 幫全團 6 人搶買夢幻泉鄉<strong>《樂佩公主天燈盛會》</strong>（優先選傍晚點燈時段）及<strong>《冰雪奇緣》</strong>DPA 尊享卡，並採購 <strong>Duffy &amp; Friends 達菲＆海洋系列公仔</strong>。" },
+              { t: "12:30", title: "🍽️ 【迪士尼海洋午餐推薦】櫻花餐廳 ／ 波多菲諾咖啡坊 ／ 凱普寇德炸鱈魚堡", desc: "善用 App「<strong>Mobile Order 行動點餐</strong>」免排隊取餐！推薦：① <strong>櫻花餐廳（美國海濱）</strong>日式定食炸豬排有舒適坐席、② <strong>波多菲諾咖啡坊（地中海港灣）</strong>義麵烤雞、③ <strong>凱普寇德炸鱈魚堡（美國海濱）</strong>買達菲公仔後順路吃。" },
+              { t: "17:30", title: "🍽️ 【迪士尼海洋晚餐推薦】夢幻泉鄉皇家宴會廳 ／ 麥哲倫 ／ 水平線海灣餐廳", desc: "建議 17:30 提早享用晚餐，18:30 出來剛好卡位 19:15 水上大秀！推薦：① <strong>夢幻泉鄉「皇家宴會廳」</strong>（冰雪奇緣城堡內西式套餐・需 App Mobile Order）、② <strong>麥哲倫（神秘島）</strong>大航海地球儀奢華餐廳、③ <strong>水平線海灣餐廳（發現港）</strong>和牛漢堡排套餐。" },
+              { t: "19:15 / 20:30", n: true, title: "🎭 夜間水上大秀《堅信！～夢想之海～》＆ 20:30 星空聖誕煙火", desc: "19:15 於地中海港灣欣賞《堅信！～夢想之海～》燈光水舞大秀及 20:30 星空聖誕煙火。" }
             ]
           },
           {
-            id: "d3", short: "D3 12/18", title: "Day 3｜12/18（五）駒形前川・ReM 銀座診所・17:00 開王豚骨拉麵・日比谷點燈・USHIGORO S.", pax: "6 人 ➔ 傍晚起 7 人",
+            id: "d3", short: "D3 12/18", title: "Day 3｜12/18（五）駒形前川鰻魚飯・銀座丸之內購物・17:00 開王拉麵・USHIGORO S.", pax: "6 人 ➔ 傍晚起 7 人",
             items: [
-              { t: "12:30", b: true, d: "距民宿 11.7 km・約 27 分", title: "🍱 【已預訂午餐】駒形前川 新丸ビル店（鰻魚飯）｜6 人｜確認號 FTZLYAKP6C", desc: "已預訂（Booked・Booking Fee ¥0）！創業逾 200 年江戶前炭烤鰻魚飯老舖，位於東京站正對面新丸之內大廈 5F。" },
-              { t: "14:30", b: true, d: "距駒形前川 1.8 km・約 6–8 分", title: "🏥 【下午行程】ReM CLINIC Ginza（銀座再生醫療診所）＆ 銀座周邊購物", desc: "地址：中央區銀座 5-10-2 GINZA MISS PARIS 2F / 10F（停 <strong>GINZA SIX 地下停車場</strong>步行僅 2 分，請攜帶實體護照；營業至 18:00）。同行未做療程的旅伴可順逛旁邊 <strong>GINZA SIX</strong>、<strong>樂天免稅店銀座</strong>，或到 <strong>資生堂 Parlour / HARBS</strong> 嘆下午茶。" },
-              { t: "17:00", title: "🍜 【傍晚墊胃加餐・現場排隊】豚骨ラーメン 開王（17:00 開門第一輪）", desc: "因為晚上 USHIGORO S. 20:30 才開吃，17:00 先插一餐濃厚豚骨拉麵墊胃！<br />• <strong>必點招牌：</strong>招牌豚骨拉麵（豚骨ラーメン）、豚骨もりそば（豚骨沾麵）、傳承自輝道家的「<strong>アブライス（油飯／叉燒飯）</strong>」。<br />• <strong>營業時間：</strong>週一、週二、週四至週日 11:00–15:00（L.O. 14:45）、<strong>17:00–20:00（L.O. 20:00）</strong>（現場排隊）。" },
-              { t: "18:00", n: true, title: "✨ 東京中城日比谷（HIBIYA Magic Time）聖誕點燈 ＆ 龍少傍晚會合（7 人合體！）", desc: "欣賞日比谷夢幻聖誕樹群與閃耀燈海；龍少於傍晚搭澳航抵東京會合，12/18 晚起至 12/22 全團 <strong>7 人</strong>齊聚！" },
-              { t: "20:30", b: true, d: "距民宿 4.3 km・約 16 分", title: "🥩 【已預訂晚餐】USHIGORO S.（烤肉・新宿）｜7 人｜確認號 YCZ4DS", desc: "已預訂（Booked・Booking Fee ¥211,200）！已確認 <strong>7 人全員席次</strong>（含龍少）且全員可吃生肉及生蛋。頂級全包廂和牛燒肉。" }
+              { t: "12:30", b: true, d: "距民宿 11.7 km・約 27 分", title: "🍱 【已預訂午餐】駒形前川 新丸ビル店（鰻魚飯）｜6 人｜確認號 FTZLYAKP6C", desc: "已預訂（Booked・現場結帳）！創業逾 200 年江戶前炭烤鰻魚飯老舖，位於東京站正對面新丸之內大廈 5F。" },
+              { t: "14:30", title: "🛍️ 下午銀座＆丸之內精品購物、下午茶與聖誕街景", desc: "漫步丸之內仲通、順逛 <strong>GINZA SIX</strong>、<strong>銀座三越</strong>、<strong>樂天免稅店銀座</strong>，或到 <strong>資生堂 Parlour / HARBS</strong> 嘆下午茶。" },
+              { t: "17:00", title: "🍜 【傍晚墊胃加餐・現場排隊】豚骨ラーメン 開王（17:00 開門第一輪）", desc: "因為晚上 USHIGORO S. 20:30 才開吃，17:00 先插一餐濃厚豚骨拉麵墊胃！必點招牌豚骨拉麵、豚骨もりそば（沾麵）與輝道家系アブライス油飯（17:00–20:00）。" },
+              { t: "18:00", n: true, title: "✨ 東京中城日比谷（HIBIYA Magic Time）聖誕點燈 ＆ 龍少傍晚會合（7 人合體！）", desc: "欣賞日比谷夢幻聖誕樹群與閃耀燈海；龍少於傍晚抵達東京會合，12/18 晚起至 12/22 全團 <strong>7 人</strong>齊聚！" },
+              { t: "20:30", b: true, d: "距民宿 4.3 km・約 16 分", title: "🥩 【已預訂晚餐】USHIGORO S.（烤肉・新宿）｜7 人｜確認號 YCZ4DS", desc: "已預訂（Booked・<strong>已線上預付 JPY 211,200</strong>）！已確認 <strong>7 人全員席次</strong>（含龍少）。頂級全包廂和牛燒肉。" }
             ]
           },
           {
             id: "d4", short: "D4 12/19", title: "Day 4｜12/19（六）Virtue・麻布台之丘・17:00 銀座 篝 雞白湯・六本木點燈・keyakizaka", pax: "7 人",
             items: [
-              { t: "12:00", b: true, d: "距民宿 13.6 km・約 32 分", title: "🍽️ 【已預訂午餐】Virtue（麻布十番）｜6 人｜確認號 NCV3VF", desc: "已預訂（Booked・已預付 ¥165,000）！麻布十番人氣名店（⚠️ 提醒：目前訂位 6 人，全團 7 人請核對座位）。" },
+              { t: "12:00", b: true, d: "距民宿 13.6 km・約 32 分", title: "🍽️ 【已預訂午餐】Virtue（麻布十番）｜6 人｜確認號 NCV3VF", desc: "已預訂（Booked・<strong>已線上預付 JPY 165,000</strong>）！麻布十番人氣精緻名店，餐後順逛麻布台之丘。" },
               { t: "14:30", d: "約 8 分", title: "麻布台之丘（Azabudai Hills）＆ 順路 Cafe・聖誕市集", desc: "逛東京最新奢華地標，打卡 <strong>% Arabica</strong>、搶 <strong>ÉCHIRÉ 艾許奶油可頌</strong>，並逛中央廣場質感聖誕市集。" },
-              { t: "17:00", d: "約 12 分", title: "🍜 【傍晚墊胃加餐・現場排隊】銀座 篝 本店（招牌雞白湯 SOBA）", desc: "因為晚上 keyakizaka 20:00 才吃晚餐，17:00 先插一餐米其林推薦神級雞白湯拉麵！<br />• <strong>必點招牌：</strong><strong>雞白湯 SOBA</strong>（濃郁如法式濃湯的黃金雞湯，配松露油與時令野菜超銷魂）。<br />• <strong>營業時間：</strong><strong>11:00–21:30</strong>（現場排隊，17:00 避開正餐尖峰排隊最快）。" },
+              { t: "17:00", d: "約 12 分", title: "🍜 【傍晚墊胃加餐・現場排隊】銀座 篝 本店（招牌雞白湯 SOBA）", desc: "因為晚上 keyakizaka 20:00 才吃晚餐，17:00 先插一餐招牌濃郁雞白湯 SOBA（11:00–21:30 現場排隊）。" },
               { t: "18:30", n: true, d: "約 10 分", title: "✨ 六本木櫸坂通（Keyakizaka）聖誕點燈 ＆ 德國風聖誕市集", desc: "東京第一經典！銀白藍光大道正對紅白東京鐵塔，旁有熱紅酒與德國香腸聖誕市集。" },
-              { t: "20:00", b: true, d: "距民宿 9.8 km・約 28 分", title: "🔥 【已預訂晚餐】keyakizaka（鐵板燒・六本木）｜7 人｜確認號 SDPJUK", desc: "已確定更改為 <strong>7 人全員席次</strong>（Booked・Booking Fee ¥15,120・一般鐵板燒席次／非包廂）！位於東京君悅酒店（Grand Hyatt Tokyo 4F），緊鄰櫸坂通點燈超順路。" }
+              { t: "20:00", b: true, d: "距民宿 9.8 km・約 28 分", title: "🔥 【已預訂晚餐】keyakizaka（鐵板燒・六本木）｜7 人｜確認號 SDPJUK", desc: "已確定更改為 <strong>7 人全員席次</strong>（Booked・已付訂位費 JPY 15,120・一般鐵板燒席次，餐費現場結帳）！位於東京君悅酒店（Grand Hyatt Tokyo 4F）。" }
             ]
           },
           {
-            id: "d5", short: "D5 12/20", title: "Day 5｜12/20（日）11:00 TsuruTonTan 烏冬・餐後出發御殿場 Outlets・入住 Fuji Speedway Hotel", pax: "7 人",
+            id: "d5", short: "D5 12/20", title: "Day 5｜12/20（日）11:00 TsuruTonTan 烏冬・御殿場 Outlets・入住 Fuji Speedway Hotel", pax: "7 人",
             items: [
-              { t: "11:00", b: true, d: "距民宿約 22 分 (7.8 km)", title: "🍜 【早午餐】TsuruTonTan（烏冬會席）｜7 人｜原訂單 PJY77V 待改期為渋谷店 7 人", desc: "原本約在 12/17 中午之 TsuruTonTan 改至 <strong>12/20 早上 11:00</strong>（建議改訂<strong>渋谷 Scramble Square 13F 分店・7 人</strong>，下樓即是首都高 3 號澀谷線入口，吃完直接上東名高速前往御殿場超順路！⚠️ 目前尚未更改，請留意修改訂單）。" },
-              { t: "12:45", d: "東名高速約 80–95 分 (92 km)", title: "🚗 吃完烏冬直接出發 ➔ 御殿場 Premium Outlets", desc: "備妥 ETC 卡走東名高速直奔富士山腳！約 14:15 抵達，全區免費停車（推薦停 P2／P7 立體停車場），開始暢逛名牌折扣區。" },
+              { t: "11:00", d: "距民宿約 22 分 (7.8 km)", title: "🍜 【早午餐・現場排隊】つるとんたん（TsuruTonTan 烏冬 渋谷店）｜7 人", desc: "位於澀谷 Scramble Square 13F，比臉還大的手打烏冬名店（免預付訂位費），吃完直接出發前往御殿場！" },
+              { t: "12:45", d: "東名高速約 80–95 分 (92 km)", title: "🚗 吃完烏冬直接出發 ➔ 御殿場 Premium Outlets", desc: "備妥 ETC 卡走東名高速直奔富士山腳！約 14:15 抵達，建議導航 P2／P7 立體停車場，展開下午第一輪精品血拼。" },
               { t: "17:00", b: true, d: "約 15–20 分", title: "🏨 【入住酒店】Fuji Speedway Hotel（確認號 8TAA36V8・4 間房）", desc: "逛完 Outlets 開車約 15–20 分鐘即達凱悅臻選頂級賽車酒店（富士山景豪華房 2 間特大床＋2 間雙人床・已預付）！免費逛賽車博物館並泡 <strong>Omika Onsen</strong> 半露天天然溫泉。" },
-              { t: "晚餐", title: "🍽️ 【彈性選擇・未預訂】御殿場周邊自由晚餐 ＆ MaxValu 24H 超市補貨", desc: "預留彈性用餐（未預訂館內餐廳）！可自駕前往御殿場市區 <strong>CarneSio</strong>、<strong>名鉄菜館</strong> 或順逛 <strong>MaxValu 御殿場東田中店（24H）</strong> 採買靜岡草莓與和牛宵夜。" }
+              { t: "晚餐", title: "🍽️ 【彈性選擇・未預訂】御殿場周邊自由晚餐 ＆ MaxValu 24H 超市補貨", desc: "預留彈性用餐！可自駕前往御殿場市區 <strong>CarneSio</strong>、<strong>名鉄菜館</strong> 或順逛 <strong>MaxValu 御殿場東田中店（24H）</strong> 採買靜岡草莓與和牛宵夜。" }
             ]
           },
           {
             id: "d6", short: "D6 12/21", title: "Day 6｜12/21（一）晨湯賞富士・11:00 山の名水そば 富士の香・繼續行 Outlets・返東京居酒屋宵夜", pax: "7 人",
             items: [
               { t: "上午", title: "♨️ 飯店晨湯直望雪頂富士山 ➔ 10:30 提前辦理 Check-out 行李上車", desc: "冬季清晨富士山能見度最高！享受早餐與晨湯後，配合 11:00 午餐預約提前辦理退房（飯店規定 12:00 前退房），行李直接放車上超輕鬆。" },
-              { t: "11:00", b: true, d: "距飯店約 15 分 (10 km)", title: "🍜 【已確認午餐】山の名水そば 富士の香（御殿場手打蕎麥麵）｜7 人｜確認號 RAZ693632", desc: "已確定預約（Confirmed・預約人：<strong>LOI JACK</strong>・電話：<code>09015456363</code>・只訂座位到店單點）！主打富士山百年伏流水手打蕎麥麵與天婦羅拼盤。" },
+              { t: "11:00", b: true, d: "距飯店約 15 分 (10 km)", title: "🍜 【已確認午餐】山の名水そば 富士の香（御殿場手打蕎麥麵）｜7 人｜確認號 RAZ693632", desc: "已收到餐廳 Confirm 確認（預約人：<strong>LOI JACK</strong>・電話：<code>09015456363</code>・只訂座位到店單點）！主打富士山百年伏流水手打蕎麥麵與天婦羅拼盤。" },
               { t: "12:30", d: "距餐廳約 5–8 分", title: "🛍️ 餐後繼續行御殿場 Outlets 掃貨 ➔ 下午返回東京上落合別墅", desc: "吃完暖呼呼的手打蕎麥麵後回御殿場 Outlets 把戰利品買齊，約 16:30–17:00 開車返回東京民宿稍作休息。" },
-              { t: "21:30", n: true, d: "距民宿約 5–12 分", title: "🍶 【東京宵夜】民宿附近居酒屋小酌串燒（高田馬場 / 中井 / 新宿）", desc: "返回東京後安排一頓輕鬆道地的日本居酒屋宵夜！推薦離上落合民宿最近的：① <strong>高田馬場「鳥やす本店」</strong>（炭火燒鳥老舖・營業至 23:30）、② <strong>中井站前串燒居酒屋</strong>（步行可達）、③ <strong>新宿西口「思い出横丁」</strong>（炭火串燒一条街，開車 12 分）。" }
+              { t: "21:30", n: true, d: "距民宿約 5–12 分", title: "🍶 【東京宵夜】民宿附近居酒屋小酌串燒（高田馬場 / 中井 / 新宿）", desc: "返回東京後安排一頓輕鬆道地的日本居酒屋宵夜！推薦離上落合民宿最近的：① <strong>高田馬場「鳥やす本店」</strong>（炭火燒鳥老舖・營業至 23:30）、② <strong>中井站前串燒居酒屋</strong>（步行可達）、③ <strong>新宿西口「思い出横丁」</strong>（炭火串燒一条街）。" }
             ]
           },
           {
@@ -1357,7 +1121,7 @@
             items: [
               { t: "11:00", d: "約 25–30 分", title: "東京站＆銀座質感手信、免稅店與藥妝大採購", desc: "一次掃齊 NEWYORK PERFECT CHEESE、AUDREY、資生堂花椿餅乾，並順逛樂天免稅店銀座與唐吉訶德。" },
               { t: "午餐", title: "🍽️ 【彈性選擇・未預訂】東京站 ／ 銀座周邊自由午餐", desc: "預留彈性用餐！推薦根室花まる立食壽司、金子半之助天丼、人形町今半或 HARBS 午茶。" },
-              { t: "18:00", b: true, d: "距民宿 29 分 (13.0 km)", title: "🍽️ 【已預訂晚餐】Japanese cuisine Yamazaki（京橋）｜6 人｜確認號 KALTTN", desc: "已確定預約（Booked・已預付 ¥242,880，6 × ¥40,480【夜のコース】おまかせコース）！地址：中央區京橋 2-6-7（📞 050-3138-2600）。已備註忌口：Jack 不吃牡蠣及紫蘇、Gigi 不吃芹菜。（⚠️ 提醒：目前訂位 6 人，12/22 全團 7 人請核對人數）。" },
+              { t: "18:00", b: true, d: "距民宿 29 分 (13.0 km)", title: "🍽️ 【已預訂晚餐】Japanese cuisine Yamazaki（京橋）｜6 人｜確認號 KALTTN", desc: "已確定預約（Booked・<strong>已線上預付 JPY 242,880</strong>，Visa 5458 Paid）！地址：中央區京橋 2-6-7（📞 050-3138-2600）。" },
               { t: "20:30", n: true, title: "✨ 惠比壽花園廣場巴卡拉（Baccarat）巨型水晶吊燈（餐後賞燈至 23:00）", desc: "用完 18:00 懷石晚餐後從容前往賞燈，欣賞全球最大等級水晶吊燈與歐風聖誕燈海。" }
             ]
           },
@@ -1366,8 +1130,8 @@
             items: [
               { t: "上午", b: true, title: "✈️ 濠師傅先行搭機返回澳門（記得預留機場新制退稅時間）", desc: "歡送濠師傅平安返澳！其餘 6 人（Jack、Gigi、Elsa、Bosco、龍少、肥Q）展開最後一天東京市區購物日。" },
               { t: "11:00", d: "距民宿 13–16 分", title: "🛍️ 最後一天東京市區購物・重點逛 Bic Camera（有樂町／銀座／新宿）", desc: "趁最後完整一天把電器、美容儀、相機鏡頭、藥妝與漏買手信全數掃齊！推薦主攻 <strong>Bic Camera 有樂町店</strong>（離銀座油麵與晚上餐廳超近！）或新宿店（記得開啟「🎟️ 優惠券＆VIP卡」享 <strong>免稅 10% + 最高 7% OFF</strong>）。" },
-              { t: "12:30", title: "🍜 【午餐・現場排隊】東京油組総本店（招牌油そば油麵）", desc: "逛街途中快速爽吃東京超人氣無湯油拌麵（<strong>現場排隊</strong>，並盛／大盛／W盛均一價）！<br />• <strong>順路分店推薦：</strong>① <strong>銀座組（銀座本店）</strong>（中央區銀座 6-12-16，距 Bic Camera 有樂町步行僅 4 分！）、② <strong>新宿東口組 / 西新宿組</strong>。<br />• <strong>必點吃法：</strong>選「スペシャルトッピング A（半熟蛋＋蔥芝麻）」或 B，趁熱淋兩圈秘製醋與辣油攪拌超開胃，又不佔胃口留給晚上活蟹！</li>" },
-              { t: "19:30", b: true, d: "距有樂町／銀座約 5 分", title: "🦀 【Pending 待確認晚餐】活かに料理 銀座 きた福（銀座 7 丁目）｜6 人包廂", desc: "⏳ <strong>目前狀態：Pending（預約申請處理中・6 人包廂）</strong>！地址：中央區銀座 7-4-5 銀座 745 ビル 3F（📞 03-3571-8222）。專人包廂現場處理頂級活蟹全宴，濠師傅返澳後全團剛好 6 人完美契合包廂上限！餐後回民宿整理所有退稅行李。" }
+              { t: "12:30", title: "🍜 【午餐・現場排隊】東京油組総本店（招牌油そば油麵）", desc: "逛街途中快速爽吃東京超人氣無湯油拌麵（<strong>現場排隊</strong>，並盛／大盛／W盛均一價）！推薦 <strong>銀座組（銀座本店）</strong>（中央區銀座 6-12-16，距 Bic Camera 有樂町步行僅 4 分！）。" },
+              { t: "19:30", b: true, d: "距有樂町／銀座約 5 分", title: "🦀 【Pending 待確認晚餐】活かに料理 銀座 きた福（銀座 7 丁目）｜6 人包廂", desc: "⏳ <strong>目前狀態：Pending（未確認訂好・已付押金 CNY 15,200）</strong>！地址：中央區銀座 7-4-5 銀座 745 ビル 3F（📞 03-3571-8222）。專人包廂現場處理頂級活蟹全宴，濠師傅返澳後全團剛好 6 人！" }
             ]
           },
           {
@@ -1376,7 +1140,7 @@
               { t: "10:30", title: "整理行李與退稅品 ➔ 退房 ➔ 專車送機往成田機場 T2", desc: "民宿無行李寄存，退房直接上專車；所有退稅商品務必集中裝袋且切勿拆封。" },
               { t: "12:00", b: true, title: "🧾 託運前必辦：成田 T2 海關掃描退稅 ➔ 報到領免稅品", desc: "攜實體護照與退稅品至海關查驗放行後再掛行李；過安檢後別忘領取樂天／三越市區免稅品。" },
               { t: "午餐", title: "🍽️ 【彈性選擇・未預訂】成田機場 T2 自由午餐＆最後掃手信", desc: "預留彈性用餐！辦完退稅與登機手續後，可於機場 4F 美食街吃拉麵／壽司，並補買機場限定伴手禮。" },
-              { t: "15:30–20:05", b: true, title: "✈️ Jack/Gigi/Elsa/Bosco/龍少 搭 NX861 返澳門 ＆ 肥Q 返新加坡", desc: "滿載戰利品與聖誕回憶，平安夜順利返抵澳門與新加坡！" }
+              { t: "15:30–20:05", b: true, title: "✈️ Jack/Gigi/Elsa/Bosco/龍少 搭 NX861（15:30 ➔ 20:05）返澳門 ＆ 肥Q 返新加坡", desc: "滿載戰利品與聖誕回憶，平安夜順利返抵澳門與新加坡！" }
             ]
           }
         ];
@@ -1414,110 +1178,184 @@
         }
       }
 
-      /* ==================== 7. TAB 7：🏥 ReM CLINIC Ginza（銀座再生醫療診所） ==================== */
-      function renderClinic() {
-        var panel = document.getElementById("panel-clinic");
+      /* ==================== 4. TAB 3：💰 餐廳預付總表（合併為單一表並按日期時間嚴格順序排列） ==================== */
+      function renderBudget() {
+        var panel = document.getElementById("panel-budget");
         if (!panel) return;
         panel.innerHTML =
-          '<h2 class="section-title">🏥 ReM CLINIC Ginza（銀座再生醫療診所）</h2>' +
+          '<h2 class="section-title">💰 餐廳預付費用 ＆ 免預訂費餐廳總表（按日期順序排列）</h2>' +
 
-          '<div class="card accent-gold">' +
-            '<div class="badge-row">' +
-              '<span class="badge green">✅ 已排入 Day 3（12/18 週五）14:30</span>' +
-              '<span class="badge gold">✨ 銀座 5 丁目核心地段</span>' +
-              '<span class="badge red">完全預約／介紹制</span>' +
-              '<span class="badge blue">週一–週六 10:00–18:00（週日公休）</span>' +
+          '<div class="card accent-gold" style="padding:14px;">' +
+            '<div class="card-title" style="padding:4px 4px 8px;">📋 12/16 – 12/24 全部餐廳費用與預訂狀態一覽（按日期順序）</div>' +
+            '<div class="table-wrap">' +
+              '<table class="info-table">' +
+                '<thead><tr><th>日期 / 時段</th><th>餐廳名稱</th><th>確認編號</th><th>人數</th><th>預付金額 / 付款方式</th><th>預訂與付款狀態</th></tr></thead>' +
+                '<tbody>' +
+                  '<tr>' +
+                    '<td><strong>12/16 (三) 20:00</strong></td>' +
+                    '<td><strong>Omino Shizuku（八重洲）</strong></td>' +
+                    '<td><code>2GWTVAMX</code></td>' +
+                    '<td>5 人</td>' +
+                    '<td><strong style="color:var(--pine-deep);">JPY 1,950</strong></td>' +
+                    '<td><span class="badge green">✅ 已線上預付（預付費用）</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/17 (四) 09:00</strong></td>' +
+                    '<td><strong>六厘舍（東京拉麵街店・早餐沾麵）</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>6 人</td>' +
+                    '<td>免預付・現場結帳</td>' +
+                    '<td><span class="badge blue">🍜 現場排隊（07:30–09:45 朝つけめん）</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/17 (四) 12:30 &amp; 17:30</strong></td>' +
+                    '<td><strong>東京迪士尼海洋園區餐廳（波多菲諾／皇家宴會廳等）</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>6 人</td>' +
+                    '<td>免預付・App / 現場結帳</td>' +
+                    '<td><span class="badge blue">🌋 App Mobile Order / 園區用餐</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/18 (五) 12:30</strong></td>' +
+                    '<td><strong>駒形前川 新丸ビル店（鰻魚飯）</strong></td>' +
+                    '<td><code>FTZLYAKP6C</code></td>' +
+                    '<td>6 人</td>' +
+                    '<td>免預付（¥0）・現場結帳</td>' +
+                    '<td><span class="badge green">✅ 已預訂（免預付訂位費）</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/18 (五) 17:00</strong></td>' +
+                    '<td><strong>豚骨ラーメン 開王</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>6 人</td>' +
+                    '<td>免預付・現場結帳</td>' +
+                    '<td><span class="badge blue">🍜 現場排隊（17:00–20:00 晚市）</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/18 (五) 20:30</strong></td>' +
+                    '<td><strong>USHIGORO S.（烤肉・新宿）</strong></td>' +
+                    '<td><code>YCZ4DS</code></td>' +
+                    '<td><strong>7 人</strong></td>' +
+                    '<td><strong style="color:var(--pine-deep);">JPY 211,200</strong></td>' +
+                    '<td><span class="badge green">✅ 已線上預付</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/19 (六) 12:00</strong></td>' +
+                    '<td><strong>Virtue（麻布十番）</strong></td>' +
+                    '<td><code>NCV3VF</code></td>' +
+                    '<td>6 人</td>' +
+                    '<td><strong style="color:var(--pine-deep);">JPY 165,000</strong></td>' +
+                    '<td><span class="badge green">✅ 已線上預付</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/19 (六) 17:00</strong></td>' +
+                    '<td><strong>銀座 篝 本店（雞白湯 SOBA）</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>7 人</td>' +
+                    '<td>免預付・現場結帳</td>' +
+                    '<td><span class="badge blue">🍜 現場排隊（11:00–21:30）</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/19 (六) 20:00</strong></td>' +
+                    '<td><strong>けやき坂（keyakizaka 鐵板燒）</strong></td>' +
+                    '<td><code>SDPJUK</code></td>' +
+                    '<td><strong>7 人（一般席）</strong></td>' +
+                    '<td><strong style="color:var(--pine-deep);">JPY 15,120 (訂位費)</strong></td>' +
+                    '<td><span class="badge green">✅ 已線上預付訂位費（餐費現場結帳）</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/20 (日) 11:00</strong></td>' +
+                    '<td><strong>つるとんたん（TsuruTonTan 烏冬 渋谷店）</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>7 人</td>' +
+                    '<td>免預付・現場結帳</td>' +
+                    '<td><span class="badge blue">🍜 現場排隊（Scramble Square 13F）</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/20 (日) 晚餐</strong></td>' +
+                    '<td><strong>御殿場周邊自由晚餐（CarneSio / 名鉄菜館 / MaxValu）</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>7 人</td>' +
+                    '<td>免預付・現場結帳</td>' +
+                    '<td><span class="badge green">🏔️ 彈性自由用餐</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/21 (一) 11:00</strong></td>' +
+                    '<td><strong>山の名水そば 富士の香（御殿場手打蕎麥麵）</strong></td>' +
+                    '<td><code>RAZ693632</code></td>' +
+                    '<td>7 人</td>' +
+                    '<td>只訂座位（¥0）・現場結帳</td>' +
+                    '<td><span class="badge green">✅ 已確認（LOI JACK・到店單點）</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/21 (一) 21:30</strong></td>' +
+                    '<td><strong>東京民宿周邊居酒屋宵夜（鳥やす本店 / 中井站前 / 思い出横丁）</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>7 人</td>' +
+                    '<td>免預付・現場結帳</td>' +
+                    '<td><span class="badge green">🍻 現場入座</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/22 (二) 午餐</strong></td>' +
+                    '<td><strong>東京站／銀座周邊自由午餐（根室花まる / 金子半之助 / HARBS）</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>7 人</td>' +
+                    '<td>免預付・現場結帳</td>' +
+                    '<td><span class="badge green">🛍️ 彈性自由用餐</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/22 (二) 18:00</strong></td>' +
+                    '<td><strong>Japanese cuisine Yamazaki（京橋）</strong></td>' +
+                    '<td><code>KALTTN</code></td>' +
+                    '<td>6 人</td>' +
+                    '<td><strong style="color:var(--pine-deep);">JPY 242,880</strong></td>' +
+                    '<td><span class="badge green">✅ 已線上預付（Visa 5458 Paid）</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/23 (三) 12:30</strong></td>' +
+                    '<td><strong>東京油組総本店 銀座組（招牌油そば）</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>6 人</td>' +
+                    '<td>免預付・現場結帳</td>' +
+                    '<td><span class="badge blue">🍜 現場排隊（並盛/大盛/W盛均一價）</span></td>' +
+                  '</tr>' +
+                  '<tr style="background:var(--gold-soft);">' +
+                    '<td><strong>12/23 (三) 19:30</strong></td>' +
+                    '<td><strong>活かに料理 銀座 きた福（銀座 7 丁目）</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>6 人包廂</td>' +
+                    '<td><strong style="color:var(--red);">CNY 15,200 (訂位押金)</strong></td>' +
+                    '<td><span class="badge gold">⏳ Pending 未確認訂好</span></td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<td><strong>12/24 (四) 午餐</strong></td>' +
+                    '<td><strong>成田機場 T2 自由午餐</strong></td>' +
+                    '<td>—</td>' +
+                    '<td>6 人</td>' +
+                    '<td>免預付・現場結帳</td>' +
+                    '<td><span class="badge green">✈️ 彈性自由用餐</span></td>' +
+                  '</tr>' +
+                '</tbody>' +
+              "</table>" +
             "</div>" +
-            '<div class="card-title">ReM CLINIC Ginza（GINZA MISS PARIS 2F / 10F）</div>' +
-            '<div class="table-wrap" style="margin-bottom:14px;">' +
-              '<table class="info-table"><tbody>' +
-                '<tr><th>日文地址</th><td><strong>〒104-0061 東京都中央区銀座5-10-2 GINZA MISS PARIS 2F, 10F</strong></td></tr>' +
-                '<tr><th>英文地址</th><td><strong>GINZA MISS PARIS 2F/10F, 5-10-2 Ginza, Chuo-ku, Tokyo 104-0061</strong></td></tr>' +
-                '<tr><th>中文地址</th><td>東京都中央區銀座 5-10-2 GINZA MISS PARIS 2 樓／10 樓（近 GINZA SIX、銀座站 A5 出口步行約 2 分）</td></tr>' +
-                '<tr><th>聯絡電話</th><td><strong>+81 3-6280-6095</strong>（日本境內：<code>03-6280-6095</code>）</td></tr>' +
-                '<tr><th>診所性質</th><td>由岩田敏醫學博士擔任院長的<strong>高端客製化「再生醫療」專門診所</strong>（幹細胞外泌體、免疫細胞、超早期癌症篩檢）。</td></tr>' +
-              "</tbody></table>" +
-            "</div>" +
-            '<div class="btn-row">' +
-              '<a class="btn btn-dark" href="' + gmap("ReM CLINIC Ginza, 5-10-2 Ginza, Chuo-ku, Tokyo 104-0061") + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航診所</a>' +
-              '<a class="btn btn-gold" href="https://rem-clinic.com/" target="_blank" rel="noopener noreferrer">🌐 開啟官方網站</a>' +
-              '<a class="btn btn-outline" href="tel:+81362806095">📞 撥打診所電話</a>' +
-            "</div>" +
-          "</div>" +
-
-          '<h3 class="sub-heading">🚗 行程安排、距離與車程動線</h3>' +
-          '<div class="alert-box alert-green">✅ <strong>已正式排入「Day 3（12/18 週五）14:30 下午行程」：</strong>吃完 12:30 駒形前川鰻魚飯後開車 6–8 分鐘直達，就在 GINZA SIX 旁零繞路，結束後接續 17:00 開王拉麵墊胃與 18:00 日比谷聖誕點燈！<br />※ 註：診所 <strong>18:00 打烊且週日（12/20）公休</strong>，當日請務必攜帶實體護照。</div>' +
-
-          '<div class="grid-2">' +
-            '<div class="card accent-green">' +
-              '<div class="badge-row"><span class="badge green">✅ 已排定｜Day 3（12/18 週五）14:30</span></div>' +
-              '<div class="card-title">駒形前川鰻魚飯 ➔ ReM 診所＆銀座逛街 ➔ 日比谷點燈</div>' +
-              '<ul class="card-list">' +
-                '<li><strong>距 12:30 駒形前川（新丸ビル）：</strong>約 <strong>1.8 km</strong>（自駕約 <strong>6–8 分鐘</strong>）</li>' +
-                '<li><strong>距 GINZA SIX / 樂天免稅店銀座：</strong>步行僅 <strong>1–4 分鐘</strong>（約 150–350 公尺，就在正旁邊！）</li>' +
-                '<li><strong>距 18:00 日比谷聖誕點燈：</strong>約 <strong>750 公尺</strong>（步行約 8 分鐘／自駕約 4 分鐘）</li>' +
-                '<li><strong>當日動線：</strong>14:30–16:30 診所療程（同行未做療程者可逛 GINZA SIX 或喝資生堂下午茶）➔ 17:00 開王豚骨拉麵墊胃 ➔ 18:00 賞燈 ➔ 20:30 新宿 USHIGORO S.。</li>' +
-              "</ul>" +
-            "</div>" +
-            '<div class="card accent-blue">' +
-              '<div class="badge-row"><span class="badge blue">✨ 備用時段｜Day 7（12/22 週二）下午</span></div>' +
-              '<div class="card-title">東京站＆銀座買手信 ➔ 診所 ➔ 18:00 Yamazaki 懷石</div>' +
-              '<ul class="card-list">' +
-                '<li><strong>距 18:00 Yamazaki（京橋 2-6-7）：</strong>約 <strong>1.3 km</strong>（自駕約 <strong>5–7 分鐘</strong>／步行約 13 分鐘）</li>' +
-                '<li><strong>備用說明：</strong>若需調整時段或二訪，可順路排於 12/22 下午 14:00–16:30。</li>' +
-                '<li><strong>距上落合民宿（3-32-8 Kamiochiai）：</strong>約 <strong>12.0 km</strong>（自駕約 <strong>28–35 分鐘</strong>）</li>' +
-                '<li><strong>最近推薦停車：</strong><strong>GINZA SIX 地下停車場</strong>（步行 2 分）或 <strong>西銀座停車場</strong>（步行 4 分，平面寬敞好停大車）。</li>' +
-              "</ul>" +
-              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap("GINZA SIX 駐車場") + '" target="_blank" rel="noopener noreferrer">🅿️ 導航 GINZA SIX 停車場</a></div>' +
-            "</div>" +
-          "</div>" +
-
-          '<h3 class="sub-heading">🧬 診所主要療程與服務項目（再生醫療專門）</h3>' +
-          '<div class="grid-2">' +
-            '<div class="card accent-purple">' +
-              '<div class="card-title">1. EXO 頂級幹細胞外泌體療法（Exosomes）</div>' +
-              '<p class="card-text">主打高濃度間葉系幹細胞外泌體（EXOプレミアム幹細胞エキス™），促進血管與細胞修復、抗發炎與深層抗老。可依需求選擇<strong>靜脈點滴（全身）</strong>、<strong>鼻腔噴霧（針對腦部與神經保健）</strong>、<strong>超音波霧化吸入（呼吸道修復）</strong>，或透過<strong>水光注射／微針直接導入</strong>頭皮與臉部肌膚。</p>' +
-            "</div>" +
-            '<div class="card accent-purple">' +
-              '<div class="card-title">2. 自體脂肪幹細胞培養治療</div>' +
-              '<p class="card-text">於局部麻醉下從腹部等處微創採取極少量（約 10–30g）自體脂肪組織，送至專屬細胞培養加工設施（CPC）培養約 <strong>45 天</strong>增殖至數千萬～1 億個幹細胞後，再以靜脈點滴回輸體內，因使用自體細胞故排斥與過敏風險極低。</p>' +
-            "</div>" +
-            '<div class="card accent-blue">' +
-              '<div class="card-title">3. 綜合免疫細胞 BAK 療法</div>' +
-              '<p class="card-text">抽取約 20cc 血液，透過專屬培養技術於日本國內設施擴增至約 <strong>100 億～200 億個高活性免疫細胞</strong>後再回輸體內，旨在強化全身免疫力、抗老與癌症預防輔助。</p>' +
-            "</div>" +
-            '<div class="card accent-blue">' +
-              '<div class="card-title">4. 超早期癌症篩檢（EXCEDO-T®）＆ 女性護理</div>' +
-              '<p class="card-text"><strong>EXCEDO-T®：</strong>抽血萃取體內外泌體之微核糖核酸（miRNA）進行精密分析，協助偵測傳統腫瘤指標或影像檢查找不到的極早期微細癌變風險。另設有結合外泌體的女性生殖／私密再生療程（Venus Care plus）。</p>' +
-            "</div>" +
-          "</div>" +
-
-          '<h3 class="sub-heading">📋 標準就診流程 ＆ 旅客貼心提醒</h3>' +
-          '<div class="card accent-gold">' +
-            '<ol class="card-list">' +
-              '<li><strong>Step 1｜事前完全預約與中文溝通確認：</strong>該診所採完全預約制（部分專案為介紹制），務必提前與診所或對接窗口確認預約時間、療程項目、費用與是否安排中文翻譯陪同。</li>' +
-              '<li><strong>Step 2｜抵達報到與醫師一對一問診：</strong>攜帶<strong>實體護照</strong>抵達 GINZA MISS PARIS（確認報到樓層為 2F 或 10F），填寫健康問卷並由醫師面談確認身體狀況與最佳施作方式。</li>' +
-              '<li><strong>Step 3｜進行療程或採樣：</strong><br />• <strong>單日完成型（外泌體點滴／霧化／鼻噴／肌膚導入）：</strong>確認無虞後於高隱私貴賓室施作，整體約 <strong>1–2 小時</strong>。<br />• <strong>需培養／檢測型（EXCEDO-T® 抽血、BAK 免疫細胞採血、脂肪幹細胞採集）：</strong>當日完成抽血或微創採樣，待報告出爐或細胞培養完成後再安排後續回輸行程。</li>' +
-              '<li><strong>Step 4｜短暫休息與術後注意：</strong>點滴與抽血類療程幾乎無恢復期，休息確認無不適即可離院繼續逛銀座；惟建議依醫師指示，<strong>療程當日避免泡高溫溫泉（12/20 才去御殿場泡湯，時間剛好完美錯開！）、劇烈運動或過量飲酒</strong>。</li>' +
-            "</ol>" +
           "</div>";
       }
 
-      /* ==================== 8. TAB 8：美食餐廳 ==================== */
+      /* ==================== 5. TAB 4：🍜 美食餐廳（58 間詳盡完整版） ==================== */
       var BOOKED_DINING = [
-        { name: "Omino Shizuku（八重洲）", date: "12/16 (D1) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "5 人", paxNum: 5, feeNum: 1950, code: "2GWTVAMX", fee: "¥1,950", drive: "距民宿 12.6 km・約 32 分", addr: "中央區八重洲 1-6-1 周邊（東京站八重洲口）", note: "丸之內仲通點燈結束後步行即可抵達，人氣高質感燒鳥名店。", q: "Omino Shizuku 八重洲", t: "おみの 雫" },
-        { name: "六厘舍（東京拉麵街店・早餐沾麵）", date: "12/17 (D2) 09:00 早餐", status: "🍜 現場排隊", booked: false, pax: "6 人", paxNum: 6, feeNum: 0, code: "現場排隊", fee: "現場結帳（營業 07:30–09:45／10:00–23:00）", drive: "距民宿 12 km・約 26 分", addr: "千代田區丸之內 1-9-1 東京站一番街 B1 東京拉麵街", note: "08:30 民宿出發！必點早餐限定沾麵（朝つけめん）或特製沾麵，吃完直奔迪士尼海洋。", q: "六厘舎 東京ラーメンストリート", t: "六厘舎" },
-        { name: "駒形前川 新丸ビル店（鰻魚飯）", date: "12/18 (D3) 12:30 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人", paxNum: 6, feeNum: 0, code: "FTZLYAKP6C", fee: "¥0", drive: "距民宿 11.7 km・約 27 分", addr: "千代田區丸之內 1-5-1 新丸之內大廈 5F", note: "創業逾 200 年江戶前炭烤鰻魚飯老舖，東京站正對面超方便。", q: "駒形前川 新丸ビル店", t: "駒形前川 新丸ビル店" },
-        { name: "豚骨ラーメン 開王（傍晚墊胃拉麵）", date: "12/18 (D3) 17:00 加餐", status: "🍜 現場排隊", booked: false, pax: "6 人", paxNum: 6, feeNum: 0, code: "現場排隊", fee: "現場結帳（17:00–20:00 晚市）", drive: "市區順路", addr: "豚骨ラーメン 開王", note: "晚餐 USHIGORO S. 20:30 較晚，17:00 先插一餐！招牌豚骨拉麵、豚骨もりそば沾麵、輝道家系アブライス油飯。", q: "豚骨ラーメン 開王", t: "豚骨ラーメン 開王" },
-        { name: "USHIGORO S.（烤肉・新宿）", date: "12/18 (D3) 20:30 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "7 人（全員齊聚）", paxNum: 7, feeNum: 211200, code: "YCZ4DS", fee: "¥211,200", drive: "距民宿 4.3 km・約 16 分", addr: "新宿區新宿 3-17-10 Hulic & New Shinjuku 11F", note: "✅ 已確認 7 位席次（含龍少）且全員可吃生肉及生蛋。頂級全包廂和牛燒肉。", q: "USHIGORO S. SHINJUKU", t: "USHIGORO S. SHINJUKU" },
-        { name: "Virtue（麻布十番）", date: "12/19 (D4) 12:00 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", paxNum: 6, feeNum: 165000, code: "NCV3VF", fee: "¥165,000", drive: "距民宿 13.6 km・約 32 分", addr: "港區麻布十番周邊", note: "已預付訂金 ¥165,000 之麻布十番人氣名店，餐後順逛麻布台之丘。", q: "Virtue 麻布十番", t: "Virtue 麻布十番" },
-        { name: "銀座 篝 本店（雞白湯 SOBA）", date: "12/19 (D4) 17:00 加餐", status: "🍜 現場排隊", booked: false, pax: "7 人", paxNum: 7, feeNum: 0, code: "現場排隊", fee: "現場結帳（營業 11:00–21:30）", drive: "距六本木約 12 分", addr: "中央區銀座 6-4-12 1F", note: "晚餐 keyakizaka 20:00 較晚，17:00 先插一餐招牌濃郁雞白湯 SOBA！", q: "銀座 篝 本店", t: "銀座 篝 本店" },
-        { name: "keyakizaka（鐵板燒・六本木）", date: "12/19 (D4) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "7 人（全員齊聚）", paxNum: 7, feeNum: 15120, code: "SDPJUK", fee: "¥15,120", drive: "距民宿 9.8 km・約 28 分", addr: "港區六本木 6-10-3 東京君悅酒店（Grand Hyatt Tokyo 4F）", note: "✅ 已確認更改為 7 人全員席次（一般鐵板燒席次／非包廂），緊鄰六本木櫸坂聖誕點燈超順路。", q: "けやき坂 グランドハイアット東京", t: "けやき坂 グランドハイアット東京" },
-        { name: "TsuruTonTan UDON NOODLE Brasserie（烏冬）", date: "12/20 (D5) 11:00 早午餐", status: "⚠️ 待改期為渋谷店 7 人", booked: true, pax: "7 人（原 6 人待改）", paxNum: 6, feeNum: 0, code: "PJY77V", fee: "¥0（原 12/17 訂單待改 12/20 11:00 渋谷店）", drive: "距民宿約 22 分", addr: "澀谷 Scramble Square 13F（建議改至此分店）", note: "原約 12/17 中午改去 12/20 11:00（建議改渋谷店 7 人，目前尚未更改），吃完直接上高速出發御殿場！", q: "つるとんたん 渋谷", t: "つるとんたん 渋谷" },
-        { name: "山の名水そば 富士の香（御殿場手打蕎麥麵）", date: "12/21 (D6) 11:00 午餐", status: "✅ 已確認 Confirmed", booked: true, pax: "7 人（LOI JACK）", paxNum: 7, feeNum: 0, code: "RAZ693632", fee: "¥0（只訂座位・到店單點）", drive: "距 Fuji Speedway Hotel 約 15 分", addr: "靜岡縣御殿場市（緊鄰御殿場 Premium Outlets）", note: "✅ 已收到餐廳 Confirm 確認（預約人：LOI JACK・電話：09015456363・只訂座位到店單點）！主打富士山百年伏流水手打蕎麥麵與天婦羅拼盤，吃完順逛 Outlets！", q: "山の名水そば 富士の香 御殿場", t: "山の名水そば 富士の香" },
-        { name: "Japanese cuisine Yamazaki（京橋）", date: "12/22 (D7) 18:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人（⚠️ 請核對人數）", paxNum: 6, feeNum: 242880, code: "KALTTN", fee: "¥242,880（已預付 6 × ¥40,480）", drive: "距民宿 13.0 km・約 29 分", addr: "中央區京橋 2-6-7（📞 050-3138-2600）", note: "已確定預約【夜のコース】おまかせコース！已備註忌口：Jack 不吃牡蠣及大葉（紫蘇）、Gigi 不吃芹菜。", q: "Japanese cuisine Yamazaki 2-6-7 Kyobashi, Chuo-ku, Tokyo", t: "Japanese cuisine Yamazaki 京橋" },
-        { name: "東京油組総本店 銀座組（油麵）", date: "12/23 (D8) 12:30 午餐", status: "🍜 現場排隊", booked: false, pax: "6 人", paxNum: 6, feeNum: 0, code: "現場排隊", fee: "現場結帳（並盛/大盛/W盛均一價）", drive: "距有樂町 Bic Camera 步行 4 分", addr: "中央區銀座 6-12-16（或新宿東口／西新宿組）", note: "最後購物日中午快速爽吃東京招牌無湯油拌麵（現場排隊），不佔胃口把戰鬥力留給晚上活蟹！", q: "東京油組総本店 銀座組", t: "東京油組総本店 銀座組" },
-        { name: "活かに料理 銀座 きた福（銀座 7 丁目）", date: "12/23 (D8) 19:30 晚餐", status: "⏳ Pending 待確認", booked: false, pax: "6 人包廂", paxNum: 6, feeNum: 0, code: "Pending", fee: "待確認（預計 ¥60,500–¥72,600/人 + 10% 代訂費）", drive: "距民宿 12.0 km・約 28 分", addr: "中央區銀座 7-4-5 銀座 745 ビル 3F（📞 03-3571-8222）", note: "⏳ 12/23 19:30 6 人包廂預約 Pending 待確認中！專人在包廂內現場料理頂級活蟹全宴，濠師傅返澳後全團剛好 6 人。", q: "活かに料理 銀座 きた福", t: "銀座 きた福" }
+        { name: "Omino Shizuku（八重洲）", date: "12/16 (D1) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "5 人", code: "2GWTVAMX", fee: "已線上預付 JPY 1,950", drive: "距民宿 12.6 km・約 32 分", addr: "中央區八重洲 1-6-1 周邊（東京站八重洲口）", note: "丸之內仲通點燈結束後步行即可抵達，人氣高質感燒鳥名店。", q: "Omino Shizuku 八重洲", t: "おみの 雫" },
+        { name: "六厘舍（東京拉麵街店・早餐沾麵）", date: "12/17 (D2) 09:00 早餐", status: "🍜 現場排隊", booked: false, pax: "6 人", code: "現場排隊", fee: "現場結帳（營業 07:30–09:45／10:00–23:00）", drive: "距民宿 12 km・約 26 分", addr: "千代田區丸之內 1-9-1 東京站一番街 B1 東京拉麵街", note: "08:30 民宿出發！必點早餐限定沾麵（朝つけめん）或特製沾麵，吃完直奔迪士尼海洋。", q: "六厘舎 東京ラーメンストリート", t: "六厘舎" },
+        { name: "駒形前川 新丸ビル店（鰻魚飯）", date: "12/18 (D3) 12:30 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人", code: "FTZLYAKP6C", fee: "現場結帳", drive: "距民宿 11.7 km・約 27 分", addr: "千代田區丸之內 1-5-1 新丸之內大廈 5F", note: "創業逾 200 年江戶前炭烤鰻魚飯老舖，東京站正對面超方便。", q: "駒形前川 新丸ビル店", t: "駒形前川 新丸ビル店" },
+        { name: "豚骨ラーメン 開王（傍晚墊胃拉麵）", date: "12/18 (D3) 17:00 加餐", status: "🍜 現場排隊", booked: false, pax: "6 人", code: "現場排隊", fee: "現場結帳（17:00–20:00 晚市）", drive: "市區順路", addr: "豚骨ラーメン 開王", note: "晚餐 USHIGORO S. 20:30 較晚，17:00 先插一餐！招牌豚骨拉麵、豚骨もりそば沾麵、輝道家系アブライス油飯。", q: "豚骨ラーメン 開王", t: "豚骨ラーメン 開王" },
+        { name: "USHIGORO S.（烤肉・新宿）", date: "12/18 (D3) 20:30 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "7 人（全員齊聚）", code: "YCZ4DS", fee: "已線上預付 JPY 211,200", drive: "距民宿 4.3 km・約 16 分", addr: "新宿區新宿 3-17-10 Hulic & New Shinjuku 11F", note: "✅ 已確認 7 位席次（含龍少）。頂級全包廂和牛燒肉。", q: "USHIGORO S. SHINJUKU", t: "USHIGORO S. SHINJUKU" },
+        { name: "Virtue（麻布十番）", date: "12/19 (D4) 12:00 午餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人", code: "NCV3VF / 03613987", fee: "已線上預付 JPY 165,000", drive: "距民宿 13.6 km・約 32 分", addr: "港區麻布十番周邊", note: "已線上預付之麻布十番人氣名店，餐後順逛麻布台之丘。", q: "Virtue 麻布十番", t: "Virtue 麻布十番" },
+        { name: "銀座 篝 本店（雞白湯 SOBA）", date: "12/19 (D4) 17:00 加餐", status: "🍜 現場排隊", booked: false, pax: "7 人", code: "現場排隊", fee: "現場結帳（營業 11:00–21:30）", drive: "距六本木約 12 分", addr: "中央區銀座 6-4-12 1F", note: "晚餐 keyakizaka 20:00 較晚，17:00 先插一餐招牌濃郁雞白湯 SOBA！", q: "銀座 篝 本店", t: "銀座 篝 本店" },
+        { name: "keyakizaka（鐵板燒・六本木）", date: "12/19 (D4) 20:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "7 人（全員齊聚）", code: "SDPJUK", fee: "已付訂位費 JPY 15,120（餐費現場結帳）", drive: "距民宿 9.8 km・約 28 分", addr: "港區六本木 6-10-3 東京君悅酒店（Grand Hyatt Tokyo 4F）", note: "✅ 已確認更改為 7 人全員席次（一般鐵板燒席次／非包廂），緊鄰六本木櫸坂聖誕點燈超順路。", q: "けやき坂 グランドハイアット東京", t: "けやき坂 グランドハイアット東京" },
+        { name: "つるとんたん（TsuruTonTan 烏冬 渋谷店）", date: "12/20 (D5) 11:00 早午餐", status: "🍜 現場排隊", booked: false, pax: "7 人", code: "免預付訂位費", fee: "現場結帳", drive: "距民宿約 22 分", addr: "澀谷 Scramble Square 13F", note: "比臉還大的手打烏冬名店，吃完直接上高速出發御殿場！", q: "つるとんたん 渋谷", t: "つるとんたん 渋谷" },
+        { name: "山の名水そば 富士の香（御殿場手打蕎麥麵）", date: "12/21 (D6) 11:00 午餐", status: "✅ 已確認 Confirmed", booked: true, pax: "7 人（LOI JACK）", code: "RAZ693632", fee: "現場結帳（只訂座位・到店單點）", drive: "距 Fuji Speedway Hotel 約 15 分", addr: "靜岡縣御殿場市（緊鄰御殿場 Premium Outlets）", note: "✅ 已收到餐廳 Confirm 確認（預約人：LOI JACK・電話：09015456363）！主打富士山百年伏流水手打蕎麥麵與天婦羅拼盤。", q: "山の名水そば 富士の香 御殿場", t: "山の名水そば 富士の香" },
+        { name: "Japanese cuisine Yamazaki（京橋）", date: "12/22 (D7) 18:00 晚餐", status: "✅ 已預訂 Booked", booked: true, pax: "6 人 booking", code: "X227E2 / KALTTN", fee: "已線上預付 JPY 242,880（Visa 5458 Paid）", drive: "距民宿 13.0 km・約 29 分", addr: "中央區京橋 2-6-7（📞 050-3138-2600）", note: "已確定預約【夜のコース】おまかせコース！", q: "Japanese cuisine Yamazaki 2-6-7 Kyobashi, Chuo-ku, Tokyo", t: "Japanese cuisine Yamazaki 京橋" },
+        { name: "東京油組総本店 銀座組（油麵）", date: "12/23 (D8) 12:30 午餐", status: "🍜 現場排隊", booked: false, pax: "6 人", code: "現場排隊", fee: "現場結帳（並盛/大盛/W盛均一價）", drive: "距有樂町 Bic Camera 步行 4 分", addr: "中央區銀座 6-12-16（或新宿東口／西新宿組）", note: "最後購物日中午快速爽吃東京招牌無湯油拌麵（現場排隊），不佔胃口把戰鬥力留給晚上活蟹！", q: "東京油組総本店 銀座組", t: "東京油組総本店 銀座組" },
+        { name: "活かに料理 銀座 きた福（銀座 7 丁目）", date: "12/23 (D8) 19:30 晚餐", status: "⏳ Pending 待確認", booked: false, pax: "6 人包廂", code: "Pending", fee: "已付押金 CNY 15,200（未確認訂好）", drive: "距民宿 12.0 km・約 28 分", addr: "中央區銀座 7-4-5 銀座 745 ビル 3F（📞 03-3571-8222）", note: "⏳ 12/23 19:30 6 人包廂預約 Pending 未確認訂好！專人在包廂內現場料理頂級活蟹全宴。", q: "活かに料理 銀座 きた福", t: "銀座 きた福" }
       ];
 
       var SUPPER_GROUPS = [
@@ -1566,58 +1404,79 @@
         { cat: "fuji", area: "御殿場", name: "名鉄菜館（御殿場高端中華）", desc: "靜岡御殿場老字號高級中華名店，空間寬敞雅緻，適合 7 人包廂聚餐。", t: "名鉄菜館", reg: "shizuoka" },
         { cat: "fuji", area: "御殿場", name: "CarneSio 御殿場（熟成和牛義式）", desc: "人氣東京燒烤名店進駐御殿場，炭烤和牛排與季節前菜水準極高。", t: "カルネジーオ 御殿場", reg: "shizuoka" },
         { cat: "fuji", area: "御殿場", name: "魚啓（超豪邁海鮮丼）", desc: "御殿場在地人氣海鮮食堂，超厚切刺身丼與巨無霸炸什錦 CP 值爆表。", t: "魚啓", reg: "shizuoka" },
+        { cat: "fuji", area: "御殿場 Outlets", name: "沼津魚がし鮨 御殿場 Outlets 店", desc: "駿河灣直送新鮮漁獲迴轉壽司，逛 Outlets 中途補充能量首選。", t: "沼津魚がし鮨 御殿場", reg: "shizuoka" },
         { cat: "fuji", area: "山中湖", name: "THE PARK 山中湖店（富士山鬆餅）", desc: "絕美無死角逆富士湖景配現烤厚舒芙蕾鬆餅，富士山周邊順遊必打卡！", t: "THE PARK 山中湖", reg: "yamanashi" },
         { cat: "fuji", area: "河口湖", name: "山麓園（古民家圍爐裏串燒）", desc: "150 年飛驒合掌古民家，炭火現烤香魚、鴨肉、和牛與餺飥麵，冬日氣氛一流。", t: "山麓園 河口湖", reg: "yamanashi" },
+
+        { cat: "sushi", area: "三田", name: "日本料理 晴山（Seizan）", desc: "米其林二星懷石料理，Tabelog 銀獎名店，時令食材與高湯極致呈現。" },
         { cat: "sushi", area: "銀座", name: "銀座 久兵衛 本店", desc: "江戶前壽司傳奇名店，午間套餐性價比高且接待外賓親切。" },
+        { cat: "sushi", area: "銀座", name: "鮨 あらい（Sushi Arai）", desc: "以頂級黑鮪魚大腹與中腹聞名的銀座人氣江戶前壽司。" },
+        { cat: "sushi", area: "日比谷", name: "鮨 なんば（Sushi Namba）", desc: "精準控制每貫醋飯與魚料溫度差的超人氣壽司名店。" },
         { cat: "sushi", area: "新宿", name: "鮨 ばんど", desc: "新宿區高分江戶前壽司，熟成魚料與紅醋飯平衡極佳。" },
         { cat: "sushi", area: "銀座", name: "立ち食い寿司 根室花まる 銀座店", desc: "北海道根室直送立食壽司，免預約快速品嚐肥美帆立貝與海膽。" },
         { cat: "sushi", area: "澀谷", name: "梅丘寿司の美登利 澀谷店", desc: "排隊名店！整條穴子壽司與豪華拼盤份量驚人。" },
-        { cat: "sushi", area: "豐洲/銀座", name: "壽司大（Sushi Dai）", desc: "日本最具代表性市場壽司，新鮮度無可挑剔。" },
+        { cat: "sushi", area: "豐洲", name: "壽司大（Sushi Dai）", desc: "日本最具代表性市場壽司，新鮮度無可挑剔。" },
+
         { cat: "yakiniku", area: "南青山", name: "よろにく（Yoroniku）", desc: "東京預約困難級和牛名店，松露壽喜燒與焙茶刨冰必吃。" },
-        { cat: "yakiniku", area: "新宿", name: "焼肉 ジャンボ（Jambo）", desc: "野原燒創始名店，A5 和牛沾濃郁蛋液入口即化。" },
+        { cat: "yakiniku", area: "新宿/本鄉", name: "焼肉 ジャンボ（Jambo）", desc: "野原燒創始名店，A5 和牛沾濃郁蛋液入口即化。" },
         { cat: "yakiniku", area: "銀座", name: "人形町今半 銀座店（壽喜燒）", desc: "百年壽喜燒老舖，專人桌邊現涮頂級黑毛和牛。" },
         { cat: "yakiniku", area: "六本木", name: "KINTAN 六本木燒肉", desc: "時尚無煙燒肉，熟成牛舌與松露生牛肉極受歡迎。" },
         { cat: "yakiniku", area: "新宿", name: "六歌仙 新宿西口店", desc: "頂級和牛與帝王蟹吃到飽名店，適合大胃王聚餐。" },
+        { cat: "yakiniku", area: "南阿佐谷", name: "とんかつ 成蔵（Narikura 炸豬排）", desc: "東京第一低溫慢炸雪白麵衣粉紅里肌炸豬排，汁多不膩。" },
+        { cat: "yakiniku", area: "表參道", name: "とんかつ まい泉 青山本店", desc: "用筷子就能夾斷的軟嫩黑豚炸豬排與豬排三明治。" },
+        { cat: "yakiniku", area: "新宿", name: "豚珍館（新宿炸豬排）", desc: "新宿西口超人氣老舖，外酥內嫩炸豬排 CP 值超高。" },
+
         { cat: "washoku", area: "東京站", name: "六厘舍（東京拉麵街店）", desc: "超濃厚魚介豚骨沾麵王者！07:30–09:45 供應早餐限定朝つけめん。" },
         { cat: "washoku", area: "銀座", name: "銀座 篝 本店（雞白湯 SOBA）", desc: "濃郁如法式濃湯的招牌雞白湯拉麵，配松露油絕配（11:00–21:30）。" },
         { cat: "washoku", area: "東京", name: "豚骨ラーメン 開王", desc: "濃厚豚骨拉麵、豚骨もりそば沾麵與輝道家系アブライス油飯。" },
+        { cat: "washoku", area: "東京站", name: "松戸富田麺絆（KITTE 丸之內）", desc: "日本沾麵冠軍とみ田直營店，極粗全麥麵條掛滿超濃郁魚介豚骨湯。" },
+        { cat: "washoku", area: "新宿/原宿", name: "AFURI 阿夫利（柚子鹽拉麵）", desc: "炭火炙燒叉燒配清香柚子雞湯，逛街隨時吃無負擔。" },
+        { cat: "washoku", area: "東銀座", name: "五代目 花山うどん 銀座店", desc: "連續三年烏冬冠軍，5 公分超寬滑溜寬麵配和牛與天婦羅。" },
+        { cat: "washoku", area: "新宿", name: "うどん 慎（Udon Shin）", desc: "極致彈牙手打讚岐烏冬，必點培根溫泉蛋奶油烏冬。" },
         { cat: "washoku", area: "銀座", name: "てんぷら 近藤（Tempura Kondo）", desc: "米其林二星天婦羅大師，超厚地瓜天婦羅必點。" },
         { cat: "washoku", area: "日本橋", name: "金子半之助 日本橋本店", desc: "超人氣江戶前天丼，胡麻油香氣逼人。" },
-        { cat: "washoku", area: "新宿", name: "豚珍館（新宿炸豬排）", desc: "新宿西口超人氣老舖，外酥內嫩炸豬排 CP 值超高。" },
+
         { cat: "western", area: "麻布十番", name: "Pizza Strada（窯烤披薩）", desc: "東京百名店窯烤拿坡里披薩，餅皮焦香 Q 彈。" },
         { cat: "western", area: "六本木", name: "Wolfgang's Steakhouse 六本木", desc: "乾式熟成丁骨牛排，聖誕節聚餐氣氛極佳。" },
         { cat: "western", area: "銀座", name: "煉瓦亭（百年洋食）", desc: "日本蛋包飯與炸豬排發源地，滿滿昭和復古風。" },
         { cat: "western", area: "丸之內", name: "GARB Tokyo", desc: "丸之內仲通點燈第一排歐風餐酒館，邊吃邊看燈海。" },
+
         { cat: "bakery", area: "表參道", name: "AMAM DACOTAN 表參道", desc: "福岡爆紅排隊麵包與生甜甜圈，下午茶超人氣。" },
         { cat: "bakery", area: "麻布台之丘", name: "ÉCHIRÉ L'Atelier du Beurre", desc: "法國頂級艾許奶油專門店，限定可頌與費南雪必搶。" },
         { cat: "bakery", area: "銀座", name: "資生堂 Parlour 銀座本店 Salon de Café", desc: "冬季限定草莓聖代與經典法式甜點，貴婦下午茶首選。" },
-        { cat: "bakery", area: "銀座", name: "HARBS 銀座／新宿店", desc: "必吃招牌水果千層蛋糕，奶油輕盈不膩。" },
-        { cat: "bakery", area: "新宿", name: "TruffleBAKERY（白松露鹽麵包）", desc: "白松露鹽奶油捲香氣爆棚，買回民宿當隔天早餐超讚。" },
+        { cat: "bakery", area: "銀座/有樂町", name: "HARBS ルミネ有楽町店", desc: "必吃招牌水果千層蛋糕，新鮮草莓奇異果配輕盈鮮奶油。" },
+        { cat: "bakery", area: "銀座", name: "キルフェボン グランメゾン銀座", desc: "日本頂級手工水果塔專賣店，冬季限定白草莓塔必吃。" },
+        { cat: "bakery", area: "新宿/有樂町", name: "TruffleBAKERY（白松露鹽麵包）", desc: "白松露鹽奶油捲香氣爆棚，買回民宿當隔天早餐超讚。" },
+
         { cat: "cafe", area: "南青山", name: "Café Kitsuné Aoyama（小狐狸咖啡）", desc: "南青山精品街質感名店，招牌狐狸餅乾配拿鐵。" },
         { cat: "cafe", area: "麻布台之丘", name: "% Arabica Tokyo Azabudai Hills", desc: "東京首間 % Arabica，極簡白色空間配濃醇拿鐵。" },
         { cat: "cafe", area: "新宿", name: "Bar BenFiddich（亞洲 50 大酒吧）", desc: "新宿西口傳奇草本雞尾酒吧，酒迷必朝聖。" },
-        { cat: "cafe", area: "清澄白河", name: "Blue Bottle Coffee 青山／新宿店", desc: "精品手沖咖啡與現烤鬆餅，逛街充電好去處。" },
+        { cat: "cafe", area: "青山/新宿", name: "Blue Bottle Coffee 藍瓶咖啡", desc: "精品手沖咖啡與現烤鬆餅，逛街充電好去處。" },
+
+        { cat: "curry", area: "御茶之水", name: "SANTOSHAM（サントーシャム）", desc: "道地南印度香蕉葉套餐 Meals，現烤薄餅 Dosa 與香料咖哩極具水準。" },
+        { cat: "curry", area: "大久保", name: "SPICY CURRY 魯珈（ろか）", desc: "距離上落合民宿超近！台灣魯肉飯結合印度香料咖哩的傳奇排隊百名店。" },
+        { cat: "curry", area: "銀座", name: "アーンドラ・ダイニング 銀座（Andhra Dining）", desc: "Tabelog 咖哩百名店，現烤起司烤餅與南印度香料咖哩拼盤。" },
+        { cat: "curry", area: "東京站", name: "エリックサウス 八重洲店（ERICK SOUTH）", desc: "東京站八重洲地下街正宗南印度咖哩名店，必點現炒印度香料飯 Biryani。" },
         { cat: "curry", area: "銀座", name: "ナイルレストラン（Nile Restaurant）", desc: "1949 年開業日本最古印度料理，招牌 Murgi Lunch 必吃。" },
-        { cat: "curry", area: "神保町", name: "エチオピア 本店（Ethiopia）", desc: "神保町咖喱百名店，香料層次豐富且可選 0–70 倍辣度。" },
-        { cat: "curry", area: "新宿", name: "新宿中村屋 Manna", desc: "百年純印度式雞肉咖喱始祖，濃郁辛香令人難忘。" },
         { cat: "curry", area: "銀座", name: "グルガオン（Gurgaon 銀座）", desc: "超牽絲起司烤餅（Cheese Kulcha）配奶油雞咖喱一絕。" }
       ];
 
       function renderDining() {
         var panel = document.getElementById("panel-dining");
         if (!panel) return;
+        var totalCount = BOOKED_DINING.length + DINING_LIST.length;
         var cats = [
-          { id: "booked", label: "✅ 已排定／預訂餐廳 (" + BOOKED_DINING.length + ")" },
-          { id: "supper", label: "🌙 居酒屋＆宵夜建議 (4)" },
-          { id: "fuji", label: "🏔️ 御殿場·河口湖 (6)" },
-          { id: "sushi", label: "🍣 壽司" },
-          { id: "yakiniku", label: "🥩 燒肉·和牛" },
-          { id: "washoku", label: "🍜 拉麵·天婦羅·日料" },
-          { id: "western", label: "🍽️ 日法·西義" },
-          { id: "bakery", label: "🍰 烘焙·甜點" },
-          { id: "cafe", label: "☕ 咖啡·酒吧" },
-          { id: "curry", label: "🇮🇳 印度咖喱" },
-          { id: "all", label: "📋 全部推薦" }
+          { id: "booked", label: "✅ 已排定／必吃名店 (" + BOOKED_DINING.length + ")" },
+          { id: "supper", label: "🌙 居酒屋＆宵夜建議 (4組)" },
+          { id: "fuji", label: "🏔️ 御殿場·富士山麓 (7)" },
+          { id: "sushi", label: "🍣 壽司·懷石 (8)" },
+          { id: "yakiniku", label: "🥩 燒肉·和牛·炸豬排 (8)" },
+          { id: "washoku", label: "🍜 拉麵·沾麵·烏冬·天婦羅 (9)" },
+          { id: "western", label: "🍽️ 日法·西義 (4)" },
+          { id: "bakery", label: "🍰 烘焙·甜點 (6)" },
+          { id: "cafe", label: "☕ 咖啡·酒吧 (4)" },
+          { id: "curry", label: "🇮🇳 印度咖喱百名店 (6)" },
+          { id: "all", label: "📋 全部推薦 (" + totalCount + ")" }
         ];
 
         var pillsHtml = "";
@@ -1627,8 +1486,8 @@
         }
 
         panel.innerHTML =
-          '<h2 class="section-title">🍜 美食餐廳總覽（分類置頂・全數附 Tabelog 直達）</h2>' +
-          '<input type="search" id="dining-search" class="search-input" placeholder="🔍 搜尋店名、區域或關鍵字（例如：六厘舍、開王、銀座篝、油組、居酒屋）..." value="' + esc(state.diningQuery) + '" />' +
+          '<h2 class="section-title">🍜 美食餐廳詳盡總覽（共 ' + totalCount + ' 間・全數附 Google Map ＆ Tabelog）</h2>' +
+          '<input type="search" id="dining-search" class="search-input" placeholder="🔍 搜尋店名、區域或料理（例如：六厘舍、開王、銀座篝、SANTOSHAM、魯珈、HARBS、鳥やす）..." value="' + esc(state.diningQuery) + '" />' +
           '<div class="filter-bar" id="dining-cats">' + pillsHtml + "</div>" +
           '<div id="dining-results"></div>';
 
@@ -1661,7 +1520,7 @@
         var cat = state.diningCat;
         var html = "";
 
-        if (cat === "booked" || q) {
+        if (cat === "booked" || cat === "all" || q) {
           var bHtml = "";
           for (var i = 0; i < BOOKED_DINING.length; i++) {
             var b = BOOKED_DINING[i];
@@ -1674,7 +1533,7 @@
                 '<div class="badge-row"><span class="badge red">' + esc(b.date) + '</span><span class="badge ' + statusCls + '">' + esc(b.status) + '</span><span class="badge blue">👥 ' + esc(b.pax) + '</span><span class="badge">🚗 ' + esc(b.drive) + "</span></div>" +
                 '<div class="card-title">' + esc(b.name) + "</div>" +
                 '<p class="card-text">' +
-                  (b.code ? "<strong>確認／狀態：</strong><code>" + esc(b.code) + "</code> ｜ <strong>費用：</strong>" + esc(b.fee) + "<br />" : "") +
+                  (b.code ? "<strong>確認／狀態：</strong><code>" + esc(b.code) + "</code> ｜ <strong>付款：</strong>" + esc(b.fee) + "<br />" : "") +
                   "<strong>地址：</strong>" + esc(b.addr) + "<br />" + esc(b.note) +
                 "</p>" +
                 '<div class="btn-row">' +
@@ -1684,7 +1543,7 @@
               "</div>";
           }
           if (bHtml) {
-            html += (q ? '<h3 class="sub-heading">✅ 已排定＆申請中餐廳</h3>' : "") + '<div class="grid-2">' + bHtml + "</div>";
+            html += (q || cat === "all" ? '<h3 class="sub-heading">✅ 行程已排定＆預訂餐廳</h3>' : "") + '<div class="grid-2">' + bHtml + "</div>";
           }
         }
 
@@ -1740,7 +1599,7 @@
               "</div>";
           }
           if (lHtml) {
-            html += (q ? '<h3 class="sub-heading">🍽️ 精選推薦名店</h3>' : "") + '<div class="grid-2">' + lHtml + "</div>";
+            html += (q || cat === "all" ? '<h3 class="sub-heading">🍽️ 精選推薦名店</h3>' : "") + '<div class="grid-2">' + lHtml + "</div>";
           }
         }
 
@@ -1750,247 +1609,237 @@
         box.innerHTML = html;
       }
 
-      /* ==================== 9. TAB 9：💰 已訂餐廳預付費用總表 ==================== */
-      function renderBudget() {
-        var panel = document.getElementById("panel-budget");
-        if (!panel) return;
-        panel.innerHTML =
-          '<h2 class="section-title">💰 已訂餐廳預付費用總表</h2>' +
-          '<div class="alert-box alert-gold">💱 <strong>自動連動實時匯率：</strong>以下澳門幣（MOP）與港幣（HKD）皆隨「實時匯率」自動更新，方便大家核對預付金額！</div>' +
-
-          '<div class="card accent-gold" style="padding:12px;">' +
-            '<div class="card-title" style="padding:6px 6px 0;">📋 8 間已確認（Booked / Confirmed）餐廳預付款總表</div>' +
-            '<div class="table-wrap">' +
-              '<table class="info-table">' +
-                '<thead><tr><th>日期＆餐廳</th><th>確認號</th><th>訂位人數</th><th>已付日圓 (JPY)</th><th>每人分攤 (JPY / MOP)</th></tr></thead>' +
-                '<tbody id="budget-table-body"></tbody>' +
-              "</table>" +
-            "</div>" +
-            '<div class="calc-grid" style="padding:8px 6px 6px;">' +
-              '<div class="calc-box"><div class="calc-label">已預付總計 (JPY)</div><div class="calc-val" id="budget-total-jpy">--</div></div>' +
-              '<div class="calc-box"><div class="calc-label">折合澳門幣 (MOP)</div><div class="calc-val highlight" id="budget-total-mop">--</div></div>' +
-              '<div class="calc-box"><div class="calc-label">折合港幣 (HKD)</div><div class="calc-val" id="budget-total-hkd">--</div></div>' +
-              '<div class="calc-box"><div class="calc-label">平均每人預付 (以 6 人計)</div><div class="calc-val green" id="budget-avg6-mop">--</div></div>' +
-            "</div>" +
-          "</div>";
-
-        updateBudgetUI();
-      }
-
-      function updateBudgetUI() {
-        var tbody = document.getElementById("budget-table-body");
-        if (!tbody) return;
-        var totalJpy = 0;
-        var rows = "";
-        for (var i = 0; i < BOOKED_DINING.length; i++) {
-          var b = BOOKED_DINING[i];
-          if (!b.booked) continue;
-          totalJpy += b.feeNum;
-          var perJpy = b.paxNum > 0 ? Math.round(b.feeNum / b.paxNum) : 0;
-          var perMop = (perJpy * state.rates.MOP).toFixed(1);
-          rows +=
-            "<tr>" +
-              "<td><strong>" + esc(b.name) + "</strong><br /><span style='font-size:13px;color:var(--ink-muted);'>" + esc(b.date) + "</span></td>" +
-              "<td><code>" + esc(b.code) + "</code></td>" +
-              "<td>" + esc(b.paxNum) + " 人</td>" +
-              "<td><strong>¥ " + b.feeNum.toLocaleString() + "</strong></td>" +
-              '<td>¥ ' + perJpy.toLocaleString() + ' <span style="color:var(--red);font-weight:800;">(MOP ' + perMop + ")</span></td>" +
-            "</tr>";
-        }
-        tbody.innerHTML = rows;
-
-        var elTotJpy = document.getElementById("budget-total-jpy");
-        var elTotMop = document.getElementById("budget-total-mop");
-        var elTotHkd = document.getElementById("budget-total-hkd");
-        var elAvg6 = document.getElementById("budget-avg6-mop");
-        if (elTotJpy) elTotJpy.textContent = "¥ " + totalJpy.toLocaleString();
-        if (elTotMop) elTotMop.textContent = "MOP " + Math.round(totalJpy * state.rates.MOP).toLocaleString();
-        if (elTotHkd) elTotHkd.textContent = "HK$ " + Math.round(totalJpy * state.rates.HKD).toLocaleString();
-        if (elAvg6) elAvg6.textContent = "MOP " + Math.round((totalJpy / 6) * state.rates.MOP).toLocaleString();
-      }
-
-      /* ==================== 10. TAB 10：🅿️ 自駕停車與收費提醒速查 ==================== */
-      function renderParking() {
-        var panel = document.getElementById("panel-parking");
-        if (!panel) return;
-        panel.innerHTML =
-          '<h2 class="section-title">🅿️ 東京＆御殿場自駕停車與收費避坑指南</h2>' +
-          '<div class="alert-box alert-red"><strong>⚠️ 東京市區停車最大陷阱：</strong>切勿隨便停進新宿歌舞伎町、六本木巷弄內沒有標示「<strong>最大料金（最高上限）</strong>」的小型投幣停車場！這類停車場有時每 15 分鐘收 ¥400–¥600 且無上限，吃一頓飯可能要付 ¥5,000 以上！</div>' +
-
-          '<div class="grid-2">' +
-            '<div class="card accent-gold">' +
-              '<div class="badge-row"><span class="badge gold">🏡 上落合民宿周邊</span></div>' +
-              '<div class="card-title">住宅區過夜＆超市停車</div>' +
-              '<ul class="card-list">' +
-                '<li>確認民宿附屬車位尺寸（大型 7–8 人座如 Alphard／Hiace 進出巷口請慢速並請副駕下車協助指揮）。</li>' +
-                '<li>若需臨時找周邊投幣停車場，優先鎖定 <strong>Times（タイムズ）</strong> 或 <strong>三井のリパーク</strong>，認明牌子上寫「<strong>24時間最大 ¥1,200–¥1,800</strong>」字樣。</li>' +
-              "</ul>" +
-              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap("タイムズ 上落合 3丁目") + '" target="_blank" rel="noopener noreferrer">📍 搜尋上落合周邊 Times</a></div>' +
-            "</div>" +
-            '<div class="card accent-blue">' +
-              '<div class="badge-row"><span class="badge blue">🏙️ 新宿鬧區（USHIGORO S. / 伊勢丹 / Bic Camera）</span></div>' +
-              '<div class="card-title">避開歌舞伎町！優先停百貨／大型地下場</div>' +
-              '<ul class="card-list">' +
-                '<li><strong>新宿サブナード（SUBNADE）地下停車場：</strong>位置極佳、車道寬敞，離 USHIGORO S.、Bic Camera 新宿東口店與伊勢丹近，還有平價上限。</li>' +
-                '<li><strong>伊勢丹新宿店停車場（パークシティイセタン）：</strong>買滿額可折抵免費停車時數。</li>' +
-              "</ul>" +
-              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap("新宿サブナード駐車場") + '" target="_blank" rel="noopener noreferrer">📍 導航 SUBNADE 停車場</a></div>' +
-            "</div>" +
-            '<div class="card accent-green">' +
-              '<div class="badge-row"><span class="badge green">✨ 銀座・東京站・六本木</span></div>' +
-              '<div class="card-title">市區大型地標停車場（好停又安全）</div>' +
-              '<ul class="card-list">' +
-                '<li><strong>銀座・東京站：</strong>推薦 <strong>西銀座停車場</strong> 或 <strong>東京站八重洲地下停車場</strong>（全平面好開，逛銀座／Bic Camera 有樂町、駒形前川超方便）。</li>' +
-                '<li><strong>六本木：</strong>直接停入 <strong>六本木之丘（Roppongi Hills）P2／P10 停車場</strong>（與 Grand Hyatt keyakizaka 連通，用餐可折抵）。</li>' +
-              "</ul>" +
-              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap("西銀座駐車場") + '" target="_blank" rel="noopener noreferrer">📍 西銀座停車場</a><a class="btn btn-outline" href="' + gmap("六本木ヒルズ 駐車場") + '" target="_blank" rel="noopener noreferrer">📍 六本木之丘停車</a></div>' +
-            "</div>" +
-            '<div class="card accent-purple">' +
-              '<div class="badge-row"><span class="badge purple">🏔️ 御殿場 Outlets ＆ 🌋 迪士尼海洋</span></div>' +
-              '<div class="card-title">郊區＆樂園大型停車場攻略</div>' +
-              '<ul class="card-list">' +
-                '<li><strong>御殿場 Outlets（12/20 ＆ 12/21）：</strong>全區 <strong>免費停車</strong>！建議 10:30 前抵達直接停 <strong>P2／P7 立體停車場</strong> 離主要名牌區最近，免等接駁車。</li>' +
-                '<li><strong>東京迪士尼海洋（12/17）：</strong>若自駕前往導航「Tokyo DisneySea Parking」（約 <strong>¥3,000／日</strong>），記得拍下樓層與柱子編號！</li>' +
-              "</ul>" +
-              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap("東京ディズニーシー 駐車場") + '" target="_blank" rel="noopener noreferrer">📍 迪士尼海洋停車場</a></div>' +
-            "</div>" +
-          "</div>" +
-
-          '<div class="card accent-gold" style="margin-top:16px;">' +
-            '<div class="card-title">📖 日本停車場看板必懂 4 個關鍵字</div>' +
-            '<div class="table-wrap"><table class="info-table"><tbody>' +
-              '<tr><th>空 / 満</th><td><strong>「空」</strong>代表有空位可進場；<strong>「満」</strong>代表客滿。</td></tr>' +
-              '<tr><th>最大料金</th><td>指定時間內的<strong>最高收費上限</strong>（如「入庫後 24 時間最大 ¥2,000」），選有這個字的最省錢！</td></tr>' +
-              '<tr><th>最大料金 繰り返し</th><td>「繰り返しあり」＝跨天可重複適用上限；「<strong>1 回限り</strong>」＝僅第一次有效，超過時間會恢復原價累計，務必看清楚！</td></tr>' +
-              '<tr><th>高さ制限 (高限)</th><td>注意大型 7–8 人座車高（通常約 1.95m），機械式立體塔（限高 1.55m）進不去，務必找「<strong>平面</strong>」或「<strong>自走式立體（2.1m 以上）</strong>」！</td></tr>' +
-            "</tbody></table></div>" +
-          "</div>";
-      }
-
-      /* ==================== 11. TAB 11：聖誕點燈 ==================== */
-      function renderXmas() {
-        var spots = [
-          { day: "Day 1 (12/16)", name: "丸之內仲通香檳金點燈", time: "16:00–23:00（17:00 天黑最美）", desc: "1.2 公里約 286 棵行道樹全數點亮香檳金燈海，搭配丸大樓聖誕樹與歐風街景。", q: "丸の内仲通り イルミネーション" },
-          { day: "Day 3 (12/18)", name: "東京中城日比谷（HIBIYA Magic Time）", time: "16:00–23:00", desc: "氣勢磅礴的戶外夢幻聖誕樹群與閃耀燈海，緊鄰銀座購物區與 ReM 診所超順路。", q: "東京ミッドタウン日比谷" },
-          { day: "Day 4 (12/19)", name: "六本木櫸坂通（Keyakizaka）＆ 聖誕市集", time: "17:00–23:00", desc: "東京第一經典！銀白藍光大道正對紅白東京鐵塔，旁有德國風聖誕市集賣熱紅酒與香腸。", q: "六本木けやき坂通り" },
-          { day: "Day 4 (12/19)", name: "麻布台之丘聖誕市集", time: "11:00–21:00", desc: "東京最新奢華地標中央廣場舉辦，滿滿質感聖誕選物、熱巧克力與巨型聖誕樹。", q: "麻布台ヒルズ 中央広場" },
-          { day: "Day 7 (12/22)", name: "惠比壽花園廣場 Baccarat 水晶吊燈", time: "11:00–23:00（17:00 點燈最震撼）", desc: "250 盞燈泡打造的法國巴卡拉巨型水晶吊燈，搭配紅毯大道與歐風市集。", q: "恵比寿ガーデンプレイス" },
-          { day: "彈性順訪", name: "表參道櫸樹聖誕點燈", time: "日落–22:00", desc: "從神宮橋至青山通整排櫸樹綻放溫暖金光，逛表參道／南青山時可順路打卡。", q: "表参道 イルミネーション" }
-        ];
-        var html = '<div class="grid-2">';
-        for (var i = 0; i < spots.length; i++) {
-          var s = spots[i];
-          html +=
-            '<div class="card accent-gold">' +
-              '<div class="badge-row"><span class="badge red">🎄 ' + esc(s.day) + '</span><span class="badge gold">⏰ ' + esc(s.time) + "</span></div>" +
-              '<div class="card-title">' + esc(s.name) + "</div>" +
-              '<p class="card-text">' + esc(s.desc) + "</p>" +
-              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap(s.q) + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航</a></div>' +
-            "</div>";
-        }
-        html += "</div>";
-
-        var panel = document.getElementById("panel-xmas");
-        if (panel) {
-          panel.innerHTML =
-            '<h2 class="section-title">🎄 東京必看聖誕點燈與市集攻略（皆排於天黑後）</h2>' +
-            '<div class="alert-box alert-gold">✨ <strong>12 月東京約 16:30 日落、17:00 全面亮燈</strong>，以下聖誕點燈已完美順路串聯進每日晚餐前／後行程！</div>' +
-            html;
-        }
-      }
-
-      /* ==================== 12. TAB 12：迪士尼海洋 ==================== */
+      /* ==================== 6. TAB 5：🌋 迪士尼海洋（含天燈專項＋商店＆搭船位置圖 Link） ==================== */
       function renderDisney() {
         var panel = document.getElementById("panel-disney");
         if (!panel) return;
         panel.innerHTML =
-          '<h2 class="section-title">🌋 東京迪士尼海洋（12/17 購票・園區餐廳・表演＆公仔指南）</h2>' +
-          '<div class="alert-box alert-gold">🚗 <strong>12/17（D2）動線：</strong>08:30 民宿出發 ➔ 09:00 東京站一番街吃 <strong>六厘舍早餐限定沾麵</strong> ➔ 直奔迪士尼海洋搶 DPA ＆ 達菲公仔 ➔ 園區午晚餐 ➔ 19:15 水上大秀與 20:30 聖誕煙火！</div>' +
+          '<h2 class="section-title">🌋 東京迪士尼海洋（12/17 重點必玩：樂佩公主天燈盛會）</h2>' +
+          '<div class="alert-box alert-gold">🚗 <strong>12/17（D2）動線：</strong>08:30 民宿出發 ➔ 09:05 東京站一番街排隊吃 <strong>六厘舍早餐沾麵</strong> ➔ 約 <strong>10:30–11:20</strong> 抵達迪士尼海洋搶 DPA（重點《樂佩公主天燈盛會》）＆ 達菲公仔 ➔ 園區午晚餐 ➔ 19:15 水上大秀與 20:30 煙火！</div>' +
 
-          '<div class="card accent-red">' +
-            '<div class="badge-row"><span class="badge red">🎫 2026/12/17（週四）必讀</span><span class="badge gold">6 人同行</span></div>' +
-            '<div class="card-title">🎟️ 迪士尼海洋購票攻略 ＆ 直達購票連結</div>' +
-            '<ul class="card-list">' +
-              '<li><strong>票種選擇（「1 日護照 1-Day Passport」）：</strong>12/17 全天暢玩請購買 <strong>「1 日護照」</strong>（浮動票價約 ¥8,400–¥9,400/人），一開園即可衝「夢幻泉鄉」與搶購熱門 DPA。</li>' +
-              '<li><strong>何時搶票？</strong>官方於入園日前 <strong>2 個月（日本時間 14:00）</strong> 開放售票。12 月聖誕季極易售罄，請務必提早購票鎖定 12/17 日期！</li>' +
-              '<li><strong>刷卡避坑秘訣：</strong>日本官網常會阻擋澳門／香港／海外信用卡 3D 驗證；若官網刷不過，直接透過 <strong>Klook 或 KKday 購買官方授權電子票</strong>，免手續費、支援澳門幣／港幣與 Apple Pay，掃描憑證 QR Code 一樣可匯入官方 App 搶 DPA，權益 100% 相同！</li>' +
-              '<li><strong>出發前必做（1 人統一搶 6 人 DPA）：</strong>購票後立即下載 <strong>Tokyo Disney Resort App</strong>，將 6 人門票 QR Code 全部掃描進同一支手機並「建立群組（Create Group）」，且先綁好信用卡，一過閘門 10 秒內就能幫全體 6 人一起搶買夢幻泉鄉 DPA！</li>' +
-            "</ul>" +
+          '<div class="card accent-blue">' +
+            '<div class="card-title">🗺️ 官方位置圖直達連結（商店位置圖 ＆ 搭船位置圖）</div>' +
             '<div class="btn-row">' +
-              '<a class="btn btn-red" href="https://www.tokyodisneyresort.jp/tc/ticket/index.html" target="_blank" rel="noopener noreferrer">🏰 東京迪士尼官方購票（繁中）</a>' +
-              '<a class="btn btn-gold" href="https://www.klook.com/zh-HK/activity/695-tokyo-disney-resort-1-day-pass-tokyo/" target="_blank" rel="noopener noreferrer">🎟️ Klook 購票（推薦・免擋卡）</a>' +
-              '<a class="btn btn-blue" href="https://www.kkday.com/zh-hk/product/19252" target="_blank" rel="noopener noreferrer">🎟️ KKday 購票（推薦・免擋卡）</a>' +
+              '<a class="btn btn-red" href="https://www.tokyodisneyresort.jp/tc/tds/map.html" target="_blank" rel="noopener noreferrer">🗺️ 迪士尼海洋官方園區地圖</a>' +
+              '<a class="btn btn-dark" href="https://www.tokyodisneyresort.jp/en/tds/shop/map.html" target="_blank" rel="noopener noreferrer">🛍️ 官方商店位置及地圖 Link</a>' +
+              '<a class="btn btn-gold" href="https://www.tokyodisneyresort.jp/en/tds/attraction/detail/224/" target="_blank" rel="noopener noreferrer">🚢 渡輪航線（搭船）位置圖 Link</a>' +
+              '<a class="btn btn-blue" href="https://www.tokyodisneyresort.jp/en/tds/attraction/detail/232/" target="_blank" rel="noopener noreferrer">🛶 威尼斯貢多拉搭船位置圖 Link</a>' +
+              '<a class="btn btn-outline" href="https://www.tokyodisneyresort.jp/tc/tds/attraction/detail/256/" target="_blank" rel="noopener noreferrer">🏮 樂佩公主天燈盛會官方位置</a>' +
             "</div>" +
+          "</div>" +
+
+          '<div class="card accent-purple">' +
+            '<div class="badge-row"><span class="badge purple">🏮 12/17 重點必玩第一名</span><span class="badge gold">約 5 分鐘溫和遊船・無陡坡俯衝</span></div>' +
+            '<div class="card-title">✨ 夢幻泉鄉「樂佩公主天燈盛會（Rapunzel\'s Lantern Festival）」全攻略</div>' +
+            '<ul class="card-list">' +
+              '<li><strong>1. 園區內精準位置與最快動線：</strong>位於東京迪士尼海洋最北端<strong>「夢幻泉鄉（Fantasy Springs）」➔「樂佩公主森林（Rapunzel\'s Forest）」</strong>，正旁邊就是<strong>醜小鴨小館（The Snuggly Duckling）</strong>。入園後可從地中海港灣向北步行穿越神秘島／失落河三角洲（印第安納瓊斯冒險旅程旁岩石隧道入口進入夢幻泉鄉後左側高塔區），或先搭<strong>迪士尼海洋渡輪航線</strong>至失落河三角洲再步行進入最省腳力！</li>' +
+              '<li><strong>2. DPA 尊享卡（¥2,000/人）搶票秘訣：</strong>10:30–11:20 刷票進閘機後第一秒打開 Tokyo Disney Resort App，將全團 6 張門票掃描綁定同一群組，立即點選 <strong>Disney Premier Access (DPA)</strong> 購買「樂佩公主天燈盛會」。<strong>優先選傍晚／入夜點燈時段</strong>（室外高塔點燈更有氛圍）；若早上時段售罄，務必在 <strong>13:00 與 15:00</strong> 整點準時刷新 App 追加釋票！</li>' +
+              '<li><strong>3. 乘船體驗亮點：</strong>搭乘 16 人座木船進行約 5 分鐘浪漫水路航程，<strong>完全沒有劇烈俯衝失重感</strong>，重頭戲駛入萬盞金色天燈齊飛的《I See the Light》合唱大廳極度震撼感動！</li>' +
+            "</ul>" +
           "</div>" +
 
           '<h3 class="sub-heading">🍽️ 12/17 迪士尼海洋園區午晚餐精選推薦（善用 App Mobile Order 免排隊）</h3>' +
           '<div class="grid-2">' +
             '<div class="card accent-green">' +
-              '<div class="badge-row"><span class="badge green">☀️ 12:30 午餐推薦（快速補充體力）</span></div>' +
-              '<div class="card-title">1. 波多菲諾咖啡坊（地中海港灣）</div>' +
-              '<p class="card-text">地中海漁村風格大型自助餐檯餐廳，提供烤雞、義式肉醬麵、海鮮濃湯與季節甜點，座位多、翻桌快（支援 Mobile Order）。</p>' +
-            "</div>" +
-            '<div class="card accent-green">' +
-              '<div class="badge-row"><span class="badge green">☀️ 12:30 午餐推薦（順買達菲公仔）</span></div>' +
-              '<div class="card-title">2. 凱普寇德炸鱈魚堡（美國海濱）</div>' +
-              '<p class="card-text">就在達菲熊主場鱈魚岬！招牌鱈魚漢堡配薯條，吃完隔壁就是裴葛姑媽村莊商店掃達菲公仔（支援 Mobile Order）。</p>' +
+              '<div class="badge-row"><span class="badge green">☀️ 12:30 午餐推薦</span></div>' +
+              '<div class="card-title">櫻花餐廳 ／ 波多菲諾咖啡坊 ／ 凱普寇德炸鱈魚堡</div>' +
+              '<p class="card-text">① <strong>櫻花餐廳（美國海濱）：</strong>日式定食炸豬排有舒適坐席；② <strong>波多菲諾咖啡坊（地中海港灣）：</strong>烤雞義麵自助餐檯翻桌快；③ <strong>凱普寇德炸鱈魚堡（美國海濱）：</strong>買達菲公仔後順路吃（皆支援 Mobile Order）。</p>' +
             "</div>" +
             '<div class="card accent-blue">' +
-              '<div class="badge-row"><span class="badge blue">🌙 17:30 晚餐推薦（夢幻泉鄉新園區）</span></div>' +
-              '<div class="card-title">3. 皇家宴會廳（夢幻泉鄉・冰雪奇緣城堡）</div>' +
-              '<p class="card-text">在艾莎與安娜的阿倫黛爾城堡內用餐！主打派皮燉牛肉與精緻西式套餐（<strong>必須使用 App Mobile Order 預約時段</strong>）。</p>' +
-            "</div>" +
-            '<div class="card accent-blue">' +
-              '<div class="badge-row"><span class="badge blue">🌙 17:30 晚餐推薦（大航海地標／和牛排）</span></div>' +
-              '<div class="card-title">4. 麥哲倫（神秘島）／ 水平線海灣餐廳（發現港）</div>' +
-              '<p class="card-text"><strong>麥哲倫：</strong>巨型轉動地球儀下的全園區最高級法式套餐（需提前 1 個月官網搶訂）；<strong>水平線海灣餐廳：</strong>炙烤和牛漢堡排套餐（支援 Mobile Order）。</p>' +
+              '<div class="badge-row"><span class="badge blue">🌙 17:30 晚餐推薦</span></div>' +
+              '<div class="card-title">夢幻泉鄉皇家宴會廳 ／ 麥哲倫 ／ 水平線海灣餐廳</div>' +
+              '<p class="card-text">① <strong>皇家宴會廳（夢幻泉鄉）：</strong>冰雪奇緣城堡內西式套餐（需 App Mobile Order）；② <strong>麥哲倫（神秘島）：</strong>大航海地球儀奢華西餐；③ <strong>水平線海灣餐廳（發現港）：</strong>炙烤和牛漢堡排套餐。</p>' +
             "</div>" +
           "</div>" +
 
-          '<div class="card accent-blue">' +
-            '<div class="card-title">⚡ 入園立刻搶！DPA 尊享卡（付費免排）優先順序</div>' +
-            '<ol class="card-list">' +
-              '<li><strong>《冰雪奇緣：安娜與艾莎的冰雪之旅》（夢幻泉鄉）：</strong>全園區最熱門！一掃票入園立刻開 App 搶買 DPA（¥2,000/人）。</li>' +
-              '<li><strong>《樂佩公主天燈盛會》（夢幻泉鄉）：</strong>絕美天燈名場面，與冰雪奇緣輪流搶。</li>' +
-              '<li><strong>《翱翔：夢幻奇航》（地中海港灣）：</strong>裸眼環遊世界，視覺震撼度滿分。</li>' +
-              '<li><strong>《玩具總動員瘋狂遊戲屋》＆《驚魂古塔》（美國海濱）：</strong>最刺激歡樂，傍晚排隊或買 DPA 皆可。</li>' +
-            "</ol>" +
-          "</div>" +
-
-          '<h3 class="sub-heading">🎭 2026 聖誕限定・必看表演時間表（實際以當日 App 為準）</h3>' +
-          '<div class="card" style="padding:12px;">' +
-            '<div class="table-wrap">' +
-              '<table class="info-table"><thead><tr><th>預計時間</th><th>表演名稱</th><th>地點與必看亮點</th></tr></thead><tbody>' +
-                '<tr><td><strong>14:30</strong></td><td>🎄 迪士尼聖誕迎賓會</td><td>地中海港灣｜米奇、米妮、達菲與聖誕老人乘船繞港拜年！</td></tr>' +
-                '<tr><td><strong>15:20 / 17:10</strong></td><td>🎷 動感大樂團（Big Band Beat）</td><td>美國海濱百老匯劇場｜米奇現場打爵士鼓（需於 App 免費抽籤或買 DPA）。</td></tr>' +
-                '<tr><td><strong>16:30 / 18:00</strong></td><td>✨ 夢想起飛（Dreams Take Flight）</td><td>失落河三角洲機庫舞台｜精彩歌舞與舞台特效。</td></tr>' +
-                '<tr><td><strong>19:15 (必看!)</strong></td><td>🌊 堅信！～夢想之海～（Believe!）</td><td>地中海港灣｜約 30 分鐘超震撼水上燈光投影大秀，建議提前 45 分卡位或買 DPA 觀賞區！</td></tr>' +
-                '<tr><td><strong>20:30</strong></td><td>🎆 星空聖誕煙火（Starbright Christmas）</td><td>全園區高空｜配聖誕樂曲綻放（海風強易受風勢影響取消）。</td></tr>' +
-              "</tbody></table>" +
-            "</div>" +
-          "</div>" +
-
-          '<h3 class="sub-heading">🧸 買海洋系列公仔（Duffy &amp; Friends 達菲／LinaBell／夢幻泉鄉）商店地圖攻略</h3>' +
-          '<div class="alert-box alert-green">💡 <strong>省力大絕招：</strong>如果不想拎著一堆大公仔玩設施，可直接使用 <strong>Tokyo Disney Resort App「線上購物」</strong>（入園當日 23:45 前下單），直接宅配寄到上落合民宿！</div>' +
+          '<h3 class="sub-heading">🧸 買海洋系列公仔（Duffy &amp; Friends 達菲／LinaBell／夢幻泉鄉）商店攻略</h3>' +
           '<div class="grid-2">' +
             '<div class="card accent-gold"><div class="badge-row"><span class="badge red">達菲全系列最大旗艦店</span></div><div class="card-title">1. 裴葛姑媽村莊商店（Aunt Peg\'s）</div><p class="card-text">美國海濱鱈魚岬｜Duffy、ShellieMay、Gelatoni、StellaLou、CookieAnn、Olu Mel、<strong>LinaBell</strong> 全部 7 隻公仔與聖誕限定掛飾最齊全！</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap("Aunt Peg's Village Store Tokyo DisneySea") + '" target="_blank" rel="noopener noreferrer">📍 園區定位</a></div></div>' +
             '<div class="card accent-gold"><div class="badge-row"><span class="badge gold">達菲最華麗百貨店</span></div><div class="card-title">2. 麥克達克斯百貨公司（McDuck\'s）</div><p class="card-text">美國海濱入口附近｜空間超大超好逛，達菲 7 寶玩偶、頭箍、保暖毛毯與零食禮盒一次買齊。</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap("McDuck's Department Store Tokyo DisneySea") + '" target="_blank" rel="noopener noreferrer">📍 園區定位</a></div></div>' +
             '<div class="card accent-gold"><div class="badge-row"><span class="badge blue">順路買達菲最方便</span></div><div class="card-title">3. 史高治百貨／高飛達菲專櫃（Galleria Disney）</div><p class="card-text">地中海港灣入口右側｜一進園或看完水上秀離園前最後補貨達菲公仔最方便。</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap("Galleria Disney Tokyo DisneySea") + '" target="_blank" rel="noopener noreferrer">📍 園區定位</a></div></div>' +
             '<div class="card accent-purple"><div class="badge-row"><span class="badge purple">新園區限定公仔</span></div><div class="card-title">4. 夢幻泉鄉禮品（Fantasy Springs Gifts）</div><p class="card-text">夢幻泉鄉飯店 1F｜專賣冰雪奇緣、魔髮奇緣、彼得潘限定公仔與文創周邊。</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap("Fantasy Springs Gifts Tokyo DisneySea") + '" target="_blank" rel="noopener noreferrer">📍 園區定位</a></div></div>' +
-            '<div class="card"><div class="badge-row"><span class="badge green">小美人魚海洋系列</span></div><div class="card-title">5. 睡鯨商店（Sleepy Whale Shoppe）</div><p class="card-text">美人魚礁湖室內區｜躲避海風取暖順買小美人魚艾莉兒、小比目魚與賽巴斯丁可愛海洋公仔。</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap("Sleepy Whale Shoppe Tokyo DisneySea") + '" target="_blank" rel="noopener noreferrer">📍 園區定位</a></div></div>' +
-            '<div class="card"><div class="badge-row"><span class="badge">全園最大綜合禮品店</span></div><div class="card-title">6. 恩波利歐商場（Emporio）</div><p class="card-text">地中海港灣正門口｜聖誕限定米奇米妮公仔、文具與伴手禮餅乾罐，離園前必逛。</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap("Emporio Tokyo DisneySea") + '" target="_blank" rel="noopener noreferrer">📍 園區定位</a></div></div>' +
-          "</div>" +
-          '<div class="btn-row" style="margin-top:16px;">' +
-            '<a class="btn btn-red" href="https://www.tokyodisneyresort.jp/tc/tds/map.html" target="_blank" rel="noopener noreferrer">🗺️ 開啟東京迪士尼海洋官方繁體中文地圖</a>' +
           "</div>";
       }
 
-      /* ==================== 13. TAB 13：2026 退稅新制指南＋互動計算機 ==================== */
+      /* ==================== 7. TAB 6：🏔️ 御殿場 Outlets（獨立詳細攻略分頁） ==================== */
+      function renderGotemba() {
+        var panel = document.getElementById("panel-gotemba");
+        if (!panel) return;
+        panel.innerHTML =
+          '<h2 class="section-title">🏔️ 御殿場 Premium Outlets 全攻略（12/20 下午 ＆ 12/21 午後）</h2>' +
+          '<div class="alert-box alert-gold">🚗 <strong>地理位置與免費停車：</strong>全日本最大旗艦 Outlets（超過 290 間品牌），距離 <strong>Fuji Speedway Hotel 富士賽道酒店僅 15–20 分鐘車程</strong>！全區免費停車，建議直接導航 <strong>P2 或 P7 立體停車場</strong> 離主要名牌區最近。</div>' +
+
+          '<div class="card accent-blue">' +
+            '<div class="card-title">🗺️ 官方位置圖與導航連結</div>' +
+            '<div class="btn-row">' +
+              '<a class="btn btn-red" href="https://www.premiumoutlets.co.jp/en/gotemba/brands/pdf/gotemba.pdf" target="_blank" rel="noopener noreferrer">🗺️ 官方高清樓層位置圖 (PDF)</a>' +
+              '<a class="btn btn-gold" href="https://www.premiumoutlets.co.jp/cht/gotemba/brands/" target="_blank" rel="noopener noreferrer">🔍 官網互動品牌地圖查詢</a>' +
+              '<a class="btn btn-dark" href="' + gmap("御殿場プレミアム・アウトレット P7駐車場") + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航 P7 停車場</a>' +
+              '<a class="btn btn-outline" href="' + gmap("御殿場プレミアム・アウトレット P2駐車場") + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航 P2 停車場</a>' +
+            "</div>" +
+          "</div>" +
+
+          '<div class="grid-3">' +
+            '<div class="card accent-gold">' +
+              '<div class="badge-row"><span class="badge gold">HILL SIDE 山坡區</span></div>' +
+              '<div class="card-title">設計師精品 ＆ 景觀美食廣場</div>' +
+              '<ul class="card-list">' +
+                '<li><strong>精選品牌：</strong>Burberry、Brunello Cucinelli、Maison Margiela、Marni、Sacai、Sergio Rossi、gelato pique、Pokémon Store</li>' +
+                '<li><strong>地標設施：</strong>摩天輪與兒童遊樂區，俯瞰富士山全景</li>' +
+              "</ul>" +
+            "</div>" +
+            '<div class="card accent-red">' +
+              '<div class="badge-row"><span class="badge red">WEST ZONE 西區</span></div>' +
+              '<div class="card-title">一線奢華精品主力區</div>' +
+              '<ul class="card-list">' +
+                '<li><strong>精選品牌：</strong>Gucci、Prada、Miu Miu、Balenciaga、Bottega Veneta、Saint Laurent、Celine、Loewe、Moncler、Tod\'s、Valentino</li>' +
+                '<li><strong>必拍地標：</strong><strong>夢の大橋</strong>（連接 West 與 East 的富士山同框最佳取景點）</li>' +
+              "</ul>" +
+            "</div>" +
+            '<div class="card accent-green">' +
+              '<div class="badge-row"><span class="badge green">EAST ZONE 東區</span></div>' +
+              '<div class="card-title">運動戶外 ＆ 日系男女裝</div>' +
+              '<ul class="card-list">' +
+                '<li><strong>運動潮牌：</strong>Nike、Adidas、New Balance、Onitsuka Tiger、The North Face、ARC\'TERYX、Salomon、Columbia</li>' +
+                '<li><strong>日系男女裝：</strong>BEAMS、UNITED ARROWS、SNIDEL、FRAY I.D、Mila Owen、LILY BROWN</li>' +
+              "</ul>" +
+            "</div>" +
+          "</div>" +
+
+          '<h3 class="sub-heading">🍴 御殿場 Outlets 園區必吃美食與排隊秘訣</h3>' +
+          '<div class="grid-2">' +
+            '<div class="card accent-red">' +
+              '<div class="badge-row"><span class="badge red">🔥 園區人氣第一名</span></div>' +
+              '<div class="card-title">炭焼きレストランさわやか（靜岡炭烤漢堡排）</div>' +
+              '<p class="card-text">靜岡縣限定 100% 牛肉炭烤漢堡排！<strong>秘訣：</strong>一抵達 Outlets 立即先到 <strong>HILL SIDE</strong> 門口的發券機抽整理券（可掃券上 QR Code 隨時用手機看叫號進度），再去逛街完全不浪費時間！</p>' +
+            "</div>" +
+            '<div class="card accent-blue">' +
+              '<div class="badge-row"><span class="badge blue">🍣 駿河灣直送鮮魚 ＆ 景觀美食街</span></div>' +
+              '<div class="card-title">沼津魚がし鮨 ＆ ITADAKI TERRACE</div>' +
+              '<p class="card-text"><strong>沼津魚がし鮨（EAST ZONE）：</strong>現點現握駿河灣大份量生魚片壽司；<strong>ITADAKI TERRACE（HILL SIDE）：</strong>景觀美食廣場，邊看富士山邊吃拉麵、天丼與靜岡抹茶甜點。</p>' +
+            "</div>" +
+          "</div>";
+      }
+
+      /* ==================== 8. TAB 7：🌤️ 實時天氣預測 ==================== */
+      function renderWeather() {
+        var panel = document.getElementById("panel-weather");
+        if (!panel) return;
+        panel.innerHTML =
+          '<h2 class="section-title">🌤️ 實時天氣預測（東京市區 ＆ 御殿場／富士賽道酒店）</h2>' +
+          '<div class="card accent-blue">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+              '<div class="card-title" style="margin:0;">衛星即時氣溫 ＆ 未來 7 日預報</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span id="weather-updated" style="font-size:13.5px;color:var(--ink-muted);font-weight:700;">正在載入實時氣象...</span>' +
+                '<button type="button" class="btn btn-blue" id="btn-weather-refresh" style="min-height:38px;padding:6px 14px;font-size:14px;">🔄 刷新天氣</button>' +
+              "</div>" +
+            "</div>" +
+
+            '<div class="grid-2">' +
+              '<div class="card" style="background:var(--surface-soft);margin:0;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                  '<div><span class="badge blue">🗼 東京市區 (新宿・銀座・舞濱)</span><div id="w-tokyo-cond" style="font-size:15px;font-weight:700;margin-top:6px;">讀取中...</div></div>' +
+                  '<div id="w-tokyo-now" style="font-size:34px;font-weight:900;color:var(--pine-deep);">--°C</div>' +
+                "</div>" +
+                '<div id="w-tokyo-days" class="weather-days"></div>' +
+              "</div>" +
+
+              '<div class="card" style="background:var(--surface-soft);margin:0;border-color:var(--gold);">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                  '<div><span class="badge gold">🏔️ 御殿場 Outlets ＆ 富士賽道酒店</span><div id="w-gotemba-cond" style="font-size:15px;font-weight:700;margin-top:6px;">讀取中...</div></div>' +
+                  '<div id="w-gotemba-now" style="font-size:34px;font-weight:900;color:var(--red);">--°C</div>' +
+                "</div>" +
+                '<div id="w-gotemba-days" class="weather-days"></div>' +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+
+          '<h3 class="sub-heading">🧥 12/16 – 12/24 聖誕冬日氣候參考與洋蔥式穿搭建議</h3>' +
+          '<div class="card" style="padding:12px;">' +
+            '<div class="table-wrap"><table class="info-table"><thead><tr><th>日期</th><th>主要活動地區</th><th>12 月中下旬氣溫參考</th><th>穿搭與保暖裝備建議</th></tr></thead><tbody>' +
+              '<tr><td><strong>12/16 – 12/19</strong></td><td>東京市區（丸之內・迪士尼海洋・銀座・六本木）</td><td><strong>最高 11–12°C ／ 最低 3–4°C</strong></td><td>迪士尼海洋臨海晚間海風冷冽（體感近 0°C），必備發熱衣＋防風羽絨＋圍巾手套＋暖暖包；百貨與餐廳暖氣強，內搭針織方便穿脫。</td></tr>' +
+              '<tr style="background:var(--gold-soft);"><td><strong>12/20 – 12/21</strong></td><td><strong>御殿場 Outlets ＆ 富士賽道酒店</strong></td><td><strong style="color:var(--red);">最高 7–8°C ／ 最低 -2°C</strong></td><td><strong>富士山腳入夜降至零下！</strong>務必攜帶厚羽絨大衣、毛帽、手套與防滑保暖鞋靴。</td></tr>' +
+              '<tr><td><strong>12/22 – 12/24</strong></td><td>東京市區（銀座・新宿・成田機場）</td><td><strong>最高 11°C ／ 最低 3°C</strong></td><td>乾冷晴朗為主，隨身攜帶護手霜與保濕護唇膏。</td></tr>' +
+            "</tbody></table></div>" +
+          "</div>";
+
+        var btn = document.getElementById("btn-weather-refresh");
+        if (btn) btn.addEventListener("click", loadLiveWeather);
+        loadLiveWeather();
+      }
+
+      function wCodeText(c) {
+        if (c === 0) return "☀️ 晴朗無雲";
+        if (c <= 3) return "⛅ 多雲時晴";
+        if (c <= 48) return "🌫️ 有霧";
+        if (c <= 67) return "🌧️ 有雨";
+        if (c <= 77) return "❄️ 降雪";
+        if (c <= 82) return "🌦️ 陣雨";
+        return "☁️ 陰天";
+      }
+      function wCodeIcon(c) {
+        if (c === 0) return "☀️";
+        if (c <= 3) return "⛅";
+        if (c <= 48) return "🌫️";
+        if (c <= 67) return "🌧️";
+        if (c <= 77) return "❄️";
+        return "☁️";
+      }
+
+      function loadLiveWeather() {
+        var uTokyo = "https://api.open-meteo.com/v1/forecast?latitude=35.6762&longitude=139.6503&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo";
+        var uGotemba = "https://api.open-meteo.com/v1/forecast?latitude=35.3719&longitude=138.9267&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo";
+        var updEl = document.getElementById("weather-updated");
+
+        Promise.all([fetch(uTokyo), fetch(uGotemba)])
+          .then(function (res) { return Promise.all([res[0].json(), res[1].json()]); })
+          .then(function (data) {
+            var t = data[0];
+            var g = data[1];
+            if (t && t.current) {
+              document.getElementById("w-tokyo-now").textContent = Math.round(t.current.temperature_2m) + "°C";
+              document.getElementById("w-tokyo-cond").textContent = wCodeText(t.current.weather_code) + "｜體感 " + Math.round(t.current.apparent_temperature) + "°C｜風速 " + Math.round(t.current.wind_speed_10m) + " km/h";
+            }
+            if (g && g.current) {
+              document.getElementById("w-gotemba-now").textContent = Math.round(g.current.temperature_2m) + "°C";
+              document.getElementById("w-gotemba-cond").textContent = wCodeText(g.current.weather_code) + "｜體感 " + Math.round(g.current.apparent_temperature) + "°C｜風速 " + Math.round(g.current.wind_speed_10m) + " km/h";
+            }
+            function fillDays(daily, containerId) {
+              var el = document.getElementById(containerId);
+              if (!el || !daily || !daily.time) return;
+              var wDays = ["日", "一", "二", "三", "四", "五", "六"];
+              var out = "";
+              for (var i = 0; i < Math.min(7, daily.time.length); i++) {
+                var d = new Date(daily.time[i] + "T00:00:00");
+                out +=
+                  '<div class="w-day-box">' +
+                    '<div style="font-size:12px;font-weight:700;color:var(--ink-muted);">' + (d.getMonth() + 1) + "/" + d.getDate() + "(" + wDays[d.getDay()] + ")</div>" +
+                    '<div style="font-size:20px;margin:4px 0;">' + wCodeIcon(daily.weather_code[i]) + "</div>" +
+                    '<div style="font-size:14px;font-weight:800;color:var(--pine-deep);">' + Math.round(daily.temperature_2m_max[i]) + "°</div>" +
+                    '<div style="font-size:13px;font-weight:700;color:var(--blue);">' + Math.round(daily.temperature_2m_min[i]) + "°</div>" +
+                  "</div>";
+              }
+              el.innerHTML = out;
+            }
+            fillDays(t.daily, "w-tokyo-days");
+            fillDays(g.daily, "w-gotemba-days");
+            if (updEl) {
+              var now = new Date();
+              updEl.textContent = "✅ 已更新 (" + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ")";
+            }
+          })
+          .catch(function () {
+            if (updEl) updEl.textContent = "離線模式（請參考下方 12 月基準氣溫表）";
+          });
+      }
+
+      /* ==================== 9. TAB 9：🧾 2026 退稅指南＋計算機 ==================== */
       function renderTaxFree() {
         var panel = document.getElementById("panel-taxfree");
         if (!panel) return;
         panel.innerHTML =
-          '<h2 class="section-title">🧾 2026 日本退稅新制圖文指南 ＆ 即時計算機</h2>' +
+          '<h2 class="section-title">🧾 2026 日本退稅新制手把手教學 ＆ 即時計算機</h2>' +
 
           '<div class="alert-box alert-red"><strong>🚨 2026 年 11 月起正式實施「先付稅・機場退稅」新制！</strong><br />在門市結帳時須<strong>先支付含稅全額（税込）</strong>，離境日託運行李前於機場海關掃描護照與確認商品攜帶出境後，稅金才會退回信用卡或指定帳戶。<strong>切勿將退稅商品透過日本郵局 EMS 寄回澳門</strong>（無法通過海關出境查驗，將無法退稅！）。</div>' +
 
@@ -2025,16 +1874,9 @@
           "</div>" +
 
           '<div class="grid-2">' +
-            '<div class="card accent-blue"><div class="card-title">📌 稅率與免稅門檻速查</div><ul class="card-list"><li><strong>10% 標準稅率：</strong>精品、服飾、鞋包、藥妝、電器、酒類 ➔ 含稅滿 <strong>¥5,500</strong>（未稅 ¥5,000）即可退稅。</li><li><strong>8% 輕減稅率：</strong>手信餅乾、糖果、茶葉、食品 ➔ 含稅滿 <strong>¥5,400</strong>（未稅 ¥5,000）即可退稅。</li><li><strong>取消塑膠密封袋限制：</strong>2026 新制重點改為出境查驗，但<strong>帶出境前切勿於日本境內消耗完畢</strong>。</li></ul></div>' +
-            '<div class="card accent-green"><div class="card-title">📋 2026 機場退稅 4 步驟</div><ol class="card-list"><li><strong>門市購物：</strong>出示實體護照（或 VJW 免稅碼）登記退稅，先付含稅價並保留電子紀錄／收據。</li><li><strong>退稅品集中裝箱：</strong>將高單價或退稅品集中放在行李箱最上層，方便海關抽查。</li><li><strong>託運前過海關：</strong>12/24 抵成田 T2 後，<strong>先到海關 Kiosk／櫃檯掃護照驗證</strong>。</li><li><strong>自動入帳退稅：</strong>驗證通過後再託運行李，退稅款自動退回綁定信用卡／帳戶。</li></ol></div>' +
-          "</div>" +
-
-          '<h3 class="sub-heading">🔄 日本退稅新舊制對照表</h3>' +
-          '<div class="card" style="padding:12px;"><div class="table-wrap"><table class="info-table"><thead><tr><th>比較項目</th><th>舊制（2026/10 前）</th><th>2026 新制（本次行程適用）</th></tr></thead><tbody>' +
-            '<tr><td><strong>結帳金額</strong></td><td>門市直接扣稅，付未稅價</td><td><strong>先付含稅全額</strong>，離境海關核實後退還</td></tr>' +
-            '<tr><td><strong>消耗品密封袋</strong></td><td>必須裝入專用防拆密封袋</td><td>逐步簡化取消密封袋，但<strong>須攜帶出境供查驗</strong></td></tr>' +
-            '<tr><td><strong>機場動線</strong></td><td>過安檢後隨意掃護照即可</td><td><strong>託運行李前先到海關確認放行</strong>，請提早 3 小時抵機場</td></tr>' +
-          "</tbody></table></div></div>";
+            '<div class="card accent-blue"><div class="card-title">📌 稅率與免稅門檻速查</div><ul class="card-list"><li><strong>10% 標準稅率：</strong>精品、服飾、鞋包、藥妝、電器、酒類 ➔ 含稅滿 <strong>¥5,500</strong>（未稅 ¥5,000）即可退稅。</li><li><strong>8% 輕減稅率：</strong>手信餅乾、糖果、茶葉、食品 ➔ 含稅滿 <strong>¥5,400</strong>（未稅 ¥5,000）即可退稅。</li><li><strong>離境前切勿於日本境內消耗完畢：</strong>2026 新制重點改為出境海關查驗，高單價精品建議隨身攜帶備查。</li></ul></div>' +
+            '<div class="card accent-green"><div class="card-title">📋 2026 機場退稅手把手 5 步驟</div><ol class="card-list"><li><strong>Step 1 出發前註冊 Visit Japan Web：</strong>填寫入境審查與海關申報資料，預先產生個人免稅 QR Code。</li><li><strong>Step 2 門市購物出示護照正本：</strong>結帳先付含稅價，出示護照正本（不可用照片）完成免稅電子紀錄登記。</li><li><strong>Step 3 退稅品集中裝箱：</strong>將高單價或退稅品集中放在行李箱最上層，方便海關抽查。</li><li><strong>Step 4 託運前先過海關（稅關）：</strong>12/24 抵成田 T2 後，<strong>託運行李前先到海關機台／櫃檯掃護照驗證放行</strong>。</li><li><strong>Step 5 自動入帳退稅：</strong>驗證通過後再託運行李，10% 稅款自動退回指定信用卡或退稅櫃檯。</li></ol></div>' +
+          "</div>";
 
         var priceInput = document.getElementById("tax-price-input");
         if (priceInput) {
@@ -2096,27 +1938,236 @@
         document.getElementById("tax-final-mop").textContent = "MOP " + (finalJpy * state.rates.MOP).toFixed(1);
       }
 
-      /* ==================== 14. TAB 14：寄物回澳門 ==================== */
-      function renderPost() {
-        var panel = document.getElementById("panel-post");
+      /* ==================== 10. TAB 10：🗣️ 日文指指卡（12 張全方位實用情境大字卡） ==================== */
+      var JP_CARDS = [
+        {
+          tag: "🍽️ 1. 餐廳訂位報到（7人／6人）",
+          title: "我們有預約座位，請為我們帶位",
+          jp: "予約している者です（7名／6名）。\n予約番号はこちらです。案内をお願いします。",
+          zh: "中文意思：「我們是有預約的客人（7位／6位），這是預約確認號碼，麻煩為我們帶位。」",
+          accent: "accent-green"
+        },
+        {
+          tag: "🪑 2. 餐廳現場排隊／包廂或靠邊座位詢問",
+          title: "我們 7 人（或 6 人）同行，分開坐也沒關係",
+          jp: "7名（または6名）です。\n席が分かれても大丈夫ですので、案内をお願いします。",
+          zh: "中文意思：「我們有 7 位（或 6 位），座位分開也沒關係，麻煩安排入座。」（拉麵店排隊超好用！）",
+          accent: "accent-blue"
+        },
+        {
+          tag: "🍶 3. 居酒屋／高級餐廳點餐推薦",
+          title: "請推薦主廚招牌菜與當季限定清酒",
+          jp: "お店の一番おすすめの料理と、\n季節限定の日本酒（または飲み物）を教えてください。",
+          zh: "中文意思：「請推薦店裡最受歡迎的招牌料理，以及季節限定的清酒（或飲品）。」",
+          accent: "accent-gold"
+        },
+        {
+          tag: "💳 4. 餐廳／購物結帳常用語",
+          title: "請整桌一起結帳 ／ 可否分開付款 ／ 要購物袋",
+          jp: "・お会計をお願いします。（請整桌一起結帳）\n・別々で払えますか？（請問可以分開刷卡嗎？）\n・袋をください。（請給我一個購物袋）",
+          zh: "中文意思：整桌一起結帳、詢問可否分帳刷卡、加購購物袋。",
+          accent: "accent-green"
+        },
+        {
+          tag: "🧾 5. 2026 免稅結帳出示卡",
+          title: "我要辦理免稅手續（附實體護照）",
+          jp: "免税（めんぜい）の手続きをお願いします。\nパスポートの原本を持っています。",
+          zh: "中文意思：「請問可以幫我辦理免稅手續嗎？我有攜帶護照正本。」",
+          accent: "accent-blue"
+        },
+        {
+          tag: "⛽ 6. 自駕加油必用（人工／自助加油站適用）",
+          title: "請幫我加滿一般無鉛汽油（Regular）並開收據",
+          jp: "レギュラー満タンでお願いします。\n（領収書をください）",
+          zh: "中文意思：「請幫我加滿一般汽油（Regular）。（請給我收據 — 還車核對用！）」",
+          accent: "accent-red"
+        },
+        {
+          tag: "🅿️ 7. 商場／飯店停車折抵與 ETC 詢問",
+          title: "我們有在館內消費／用餐，請問有停車折抵嗎？",
+          jp: "館内で買い物（食事）をしました。\n駐車券の割引サービスはありますか？",
+          zh: "中文意思：「我們在館內有購物（或用餐），請問有停車券折抵服務嗎？」",
+          accent: "accent-gold"
+        },
+        {
+          tag: "🧳 8. 飯店寄放行李／宅急便寄行李",
+          title: "請問可以寄放行李嗎？／ 辦理宅配寄送",
+          jp: "チェックイン前（チェックアウト後）ですが、\n荷物を預かっていただけますか？",
+          zh: "中文意思：「雖然還沒到入住時間（或已退房），請問可以先幫我們寄放行李嗎？」",
+          accent: "accent-purple"
+        },
+        {
+          tag: "🧸 9. 夾公仔店員求助神器",
+          title: "請店員幫忙把公仔擺好夾一點",
+          jp: "すみません、取りやすくしてもらえますか？\n（初期位置に戻してください）",
+          zh: "中文意思：「不好意思，請問可以幫我擺好夾一點嗎？（或：請幫我放回初始位置）」",
+          accent: "accent-purple"
+        },
+        {
+          tag: "💊 10. 藥妝店尋找指定商品（出示手機照片）",
+          title: "請問店裡有賣這張照片裡的商品嗎？",
+          jp: "すみません、この写真の商品はお店にありますか？\n売り場まで案内していただけますか？",
+          zh: "中文意思：「不好意思，請問店裡有賣這張照片裡的商品嗎？可以帶我們去貨架找嗎？」",
+          accent: "accent-green"
+        },
+        {
+          tag: "📸 11. 聖誕點燈／富士山景點請路人幫忙拍合照",
+          title: "不好意思，可以請您幫我們拍張合照嗎？",
+          jp: "すみません、全員で写真を撮っていただけますか？\nこのボタンを押せば撮れます。",
+          zh: "中文意思：「不好意思，可以請您幫我們拍張全員合照嗎？按這個按鈕就可以拍了。」",
+          accent: "accent-gold"
+        },
+        {
+          tag: "🏥 12. 身體不適・藥局／診所求助",
+          title: "有點發燒／感冒／腸胃不適，請推薦合適的成藥",
+          jp: "少し熱（風邪の症状・胃痛）があります。\nよく効く市販薬を教えていただけますか？",
+          zh: "中文意思：「有點發燒（感冒症狀／胃痛），請問可以推薦有效的成藥嗎？」",
+          accent: "accent-red"
+        }
+      ];
+
+      function renderJpCard() {
+        var panel = document.getElementById("panel-jpcard");
+        if (!panel) return;
+
+        var cardsHtml = '<div class="grid-2">';
+        for (var i = 0; i < JP_CARDS.length; i++) {
+          var c = JP_CARDS[i];
+          cardsHtml +=
+            '<div class="card ' + c.accent + '">' +
+              '<div class="badge-row"><span class="badge gold">' + esc(c.tag) + "</span></div>" +
+              '<div class="card-title">' + esc(c.title) + "</div>" +
+              '<div class="jp-card-box">' +
+                '<div class="jp-big">' + esc(c.jp).replace(/\n/g, "<br />") + "</div>" +
+                '<div class="jp-sub">' + esc(c.zh) + "</div>" +
+              "</div>" +
+              '<div class="btn-row">' +
+                '<button type="button" class="btn btn-dark" style="width:100%;" data-jp-idx="' + i + '">🔍 全螢幕大字出示給店員看</button>' +
+              "</div>" +
+            "</div>";
+        }
+        cardsHtml += "</div>";
+
+        panel.innerHTML =
+          '<h2 class="section-title">🗣️ 餐廳＆購物自駕「日文指指卡」（12 張實用大字卡）</h2>' +
+          '<div class="alert-box alert-gold">💡 <strong>使用秘訣：</strong>餐廳報到、點菜、退稅、加油站、夾公仔或請路人拍合照時，直接點「<strong>🔍 全螢幕大字出示給店員看</strong>」，零語言障礙超優雅！</div>' +
+
+          '<div class="card accent-red">' +
+            '<div class="card-title">⛽ 日本自駕加油站「油槍顏色」速查（千萬別加錯油！）</div>' +
+            '<p class="card-text">日本租賃一般乘用車／7–8 人座休旅車 <strong>99% 都是加「紅色 Regular 一般汽油」</strong>（取車時請務必與租車公司再次確認油蓋貼紙）。</p>' +
+            '<div class="nozzle-row">' +
+              '<div class="nozzle-box nozzle-red">🔴 紅色油槍：レギュラー (Regular)<br /><span style="font-size:13.5px;font-weight:500;">一般無鉛汽油（大多數租車用這個！）</span></div>' +
+              '<div class="nozzle-box nozzle-yellow">🟡 黃色油槍：ハイオク (High-Octane)<br /><span style="font-size:13.5px;font-weight:500;">高級汽油（進口車／跑車專用）</span></div>' +
+              '<div class="nozzle-box nozzle-green">🟢 綠色油槍：軽油 (Diesel)<br /><span style="font-size:13.5px;font-weight:500;">柴油（切勿誤加到汽油車！）</span></div>' +
+            "</div>" +
+          "</div>" +
+          cardsHtml;
+
+        var jpBtns = panel.querySelectorAll("[data-jp-idx]");
+        for (var k = 0; k < jpBtns.length; k++) {
+          jpBtns[k].addEventListener("click", function () {
+            var idx = parseInt(this.getAttribute("data-jp-idx"), 10);
+            var item = JP_CARDS[idx];
+            if (!item) return;
+            document.getElementById("modal-store").textContent = "JAPANESE POINTING CARD";
+            document.getElementById("modal-title").textContent = item.title;
+            document.getElementById("modal-discount").innerHTML = '<div style="font-size:22px;line-height:1.55;color:#111;text-align:left;background:#FCF9F3;padding:16px;border-radius:12px;border:2px solid #1B3B2B;">' + esc(item.jp).replace(/\n/g, "<br />") + "</div>";
+            document.getElementById("modal-desc").textContent = item.zh;
+            document.getElementById("modal-barcode-wrap").style.display = "none";
+            document.getElementById("modal-foot").textContent = "請直接將此畫面出示給日本店員閱讀。";
+            document.getElementById("coupon-modal").className = "modal-overlay open";
+          });
+        }
+      }
+
+      /* ==================== 11. TAB 11：🏡 住宿＆上落合民宿詳細地址與房規 ==================== */
+      function renderStay() {
+        var panel = document.getElementById("panel-stay");
         if (!panel) return;
         panel.innerHTML =
-          '<h2 class="section-title">📦 日本郵局寄物回澳門指南（買太多救星）</h2>' +
-          '<div class="alert-box alert-red"><strong>⚠️ 極重要提醒：</strong>只可寄送<strong>「未辦理退稅」的已含稅衣物、鞋子、日用品或舊衣服</strong>！凡是辦理了 2026 新制退稅的商品，絕對不可用郵局寄回澳門，否則離境海關查無實物將無法退稅！</div>' +
-          '<div class="card" style="padding:12px;">' +
-            '<div class="table-wrap"><table class="info-table"><thead><tr><th>寄送方式</th><th>預計到達澳門</th><th>5 kg 參考運費</th><th>適合物品</th></tr></thead><tbody>' +
-              '<tr><td><strong>EMS 國際快捷（推薦）</strong></td><td>約 3–5 天</td><td>約 ¥8,500–¥9,500</td><td>急用冬衣、伴手禮、鞋子（附全程追蹤）</td></tr>' +
-              '<tr><td><strong>航空包裹（Air）</strong></td><td>約 6–10 天</td><td>約 ¥7,000–¥8,000</td><td>一般衣物、雜貨</td></tr>' +
-              '<tr><td><strong>海運包裹（Surface）</strong></td><td>約 1–2 個月</td><td>約 ¥3,800–¥4,500</td><td>極重且不急用的厚重冬衣、家電配件</td></tr>' +
-            "</tbody></table></div>" +
+          '<h2 class="section-title">🏡 住宿確認單與上落合別墅詳細地址＆完整房規</h2>' +
+          '<div class="card accent-gold">' +
+            '<div class="badge-row"><span class="badge green">✅ 東京包棟大本營（12/16–12/24）</span><span class="badge gold">房東：Mari &amp; Miki</span></div>' +
+            '<div class="card-title">新宿區上落合全新現代化日式包棟別墅（5LDK 附頂樓露台）</div>' +
+            '<div class="table-wrap" style="margin-bottom:14px;">' +
+              '<table class="info-table"><tbody>' +
+                '<tr><th>郵遞區號</th><td><strong>〒161-0034</strong>（Tokyo, Shinjuku-ku）</td></tr>' +
+                '<tr><th>日文詳細地址</th><td><strong>東京都新宿区上落合 3丁目 32-8</strong>（上落合三丁目三十二番八号）</td></tr>' +
+                '<tr><th>英文詳細地址</th><td><strong>3-32-8 Kamiochiai, Shinjuku-ku, Tokyo 161-0034, Japan</strong></td></tr>' +
+                '<tr><th>中文詳細地址</th><td><strong>東京都新宿區上落合 3 丁目 32 番 8 號</strong>（4 層樓獨棟 5LDK 設計感別墅・附設屋頂露台・樓梯上下無電梯）</td></tr>' +
+                '<tr><th>最近車站步行</th><td>• 西武新宿線／都營大江戶線<strong>「中井站」</strong>步行約 5–6 分鐘<br />• 東京 Metro 東西線<strong>「落合站」</strong>步行約 6–7 分鐘<br />• JR 中央・總武線<strong>「東中野站」</strong>步行約 10–12 分鐘</td></tr>' +
+                '<tr><th>入住 / 退房</th><td>Check-in：<strong>16:00 後</strong>（自助密碼鎖入住）｜Check-out：<strong>10:00 前</strong>（退房請將鑰匙歸位並關閉冷暖氣電燈）</td></tr>' +
+                '<tr><th>官方房規文件</th><td>請點擊下方按鈕開啟房東 Mari &amp; Miki 官方《入住須知與房規 PDF》（含玄關門鎖密碼與家電說明）。</td></tr>' +
+              "</tbody></table>" +
+            "</div>" +
+            '<div class="alert-box alert-red" style="margin-bottom:14px;">' +
+              '<strong>⚠️ 房東 Mari &amp; Miki 嚴格入住規矩（請全員務必遵守）：</strong>' +
+              '<ul class="card-list" style="margin-top:6px;">' +
+                '<li><strong>全面嚴禁吸菸：</strong>屋內、陽台、頂樓露台及建築周邊皆禁止吸菸（含電子菸），違規將收取高額清潔罰款。</li>' +
+                '<li><strong>夜間安靜時段（20:00 – 08:00）：</strong>高級住宅區極安靜，晚間 8 點後切勿於門口、陽台或頂樓露台大聲交談喧嘩。</li>' +
+                '<li><strong>禁止派對＆未登記訪客：</strong>嚴禁舉辦派對或邀請未登記人士留宿。</li>' +
+                '<li><strong>護照實名登記：</strong>依日本《住宅宿泊事業法》，全員 7 位住客須於入住前提交護照資料予房東登記。</li>' +
+                '<li><strong>室內脫鞋＆無電梯：</strong>玄關請換穿室內拖鞋；獨棟樓梯上下搬運行李請留意安全；退房日無法寄放行李，須直接隨車帶走。</li>' +
+                '<li><strong>垃圾分類與室內禁烤肉：</strong>請依日本規則分好「可燃垃圾」、「寶特瓶（撕標籤瓶蓋）」、「鋁罐／玻璃瓶」；室內嚴禁烤肉以免油煙觸發煙霧警報。</li>' +
+              "</ul>" +
+            "</div>" +
+            '<div class="btn-row">' +
+              '<a class="btn btn-dark" href="' + gmap("3-32-8 Kamiochiai, Shinjuku-ku, Tokyo 161-0034") + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航民宿</a>' +
+              '<a class="btn btn-gold" href="https://drive.google.com/file/d/1-z2QeJYiQNgrikFUrnsW4XdRGeqIJV1p/view" target="_blank" rel="noopener noreferrer">📄 開啟官方民宿房規＆入住須知 PDF</a>' +
+            "</div>" +
           "</div>" +
-          '<div class="grid-2">' +
-            '<div class="card accent-gold"><div class="card-title">🚫 絕對禁寄物品</div><ul class="card-list"><li>行動電源、鋰電池、打火機、高壓噴霧罐（防曬噴霧／定型液）。</li><li>香水、含高濃度酒精之化妝水／指甲油。</li><li>肉類製品（牛肉乾、拉麵含肉塊調理包）與新鮮水果。</li></ul></div>' +
-            '<div class="card accent-blue"><div class="card-title">📮 上落合民宿附近最近郵局</div><p class="card-text">出發前請先用手機至「日本郵便國際マイページ」填好英文託運單，到現場掃 QR Code 列印最省時！</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap("新宿上落合郵便局") + '" target="_blank" rel="noopener noreferrer">📍 新宿上落合郵局</a><a class="btn btn-outline" href="' + gmap("落合郵便局 新宿区") + '" target="_blank" rel="noopener noreferrer">📍 落合郵局</a><a class="btn btn-gold" href="https://www.int-mypage.post.japanpost.jp/smart/MSC1000" target="_blank" rel="noopener noreferrer">📱 國際郵件託運單網站</a></div></div>' +
+
+          '<div class="card accent-blue">' +
+            '<div class="badge-row"><span class="badge blue">✅ 已確認預訂（12/20 入住 – 12/21 退房）</span><span class="badge gold">確認號：8TAA36V8</span></div>' +
+            '<div class="card-title">Fuji Speedway Hotel, in The Unbound Collection by Hyatt（富士賽道酒店）</div>' +
+            '<div class="table-wrap" style="margin-bottom:14px;">' +
+              '<table class="info-table"><tbody>' +
+                '<tr><th>預訂編號</th><td><strong>8TAA36V8</strong>（預訂人：<strong>XU/YINGZHI</strong>）</td></tr>' +
+                '<tr><th>詳細地址</th><td><strong>〒410-1308 静岡県駿東郡小山町大御神 645</strong>（645 Omika, Oyama-cho, Sunto-gun, Shizuoka）</td></tr>' +
+                '<tr><th>入住 / 退房</th><td>Check-in：<strong>2026-12-20</strong>（最晚入住 24:00）｜Check-out：<strong>2026-12-21</strong>（12:00 前，建議 10:30 退房前往午餐）</td></tr>' +
+                '<tr><th>房型配置</th><td><strong>富士山景豪華房 共 4 間：</strong>2 間特大床房 ＋ 2 間雙人床房（已預付）</td></tr>' +
+                '<tr><th>飯店亮點</th><td>凱悅臻選頂級賽車主題度假酒店！住客免費參觀 1–2F「富士賽車博物館」，獨享直望富士山的 <strong>Omika Onsen</strong> 半露天天然溫泉、泳池與健身房；距離御殿場 Outlets 僅 15–20 分鐘車程。</td></tr>' +
+              "</tbody></table>" +
+            "</div>" +
+            '<div class="btn-row">' +
+              '<a class="btn btn-dark" href="' + gmap("Fuji Speedway Hotel, 645 Omika, Oyama, Sunto District, Shizuoka") + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航富士賽道酒店</a>' +
+            "</div>" +
           "</div>";
       }
 
-      /* ==================== 15. TAB 15：超市・商場・免稅店 ==================== */
+      /* ==================== 12. TAB 12：🎄 聖誕點燈 ==================== */
+      function renderXmas() {
+        var spots = [
+          { day: "Day 1 (12/16)", name: "丸之內仲通香檳金點燈", time: "16:00–23:00（17:00 天黑最美）", desc: "1.2 公里約 286 棵行道樹全數點亮香檳金燈海，搭配丸大樓聖誕樹與歐風街景。", q: "丸の内仲通り イルミネーション" },
+          { day: "Day 3 (12/18)", name: "東京中城日比谷（HIBIYA Magic Time）", time: "16:00–23:00", desc: "氣勢磅礴的戶外夢幻聖誕樹群與閃耀燈海，緊鄰銀座購物區超順路。", q: "東京ミッドタウン日比谷" },
+          { day: "Day 4 (12/19)", name: "六本木櫸坂通（Keyakizaka）＆ 聖誕市集", time: "17:00–23:00", desc: "東京第一經典！銀白藍光大道正對紅白東京鐵塔，旁有德國風聖誕市集賣熱紅酒與香腸。", q: "六本木けやき坂通り" },
+          { day: "Day 4 (12/19)", name: "麻布台之丘聖誕市集", time: "11:00–21:00", desc: "東京最新奢華地標中央廣場舉辦，滿滿質感聖誕選物、熱巧克力與巨型聖誕樹。", q: "麻布台ヒルズ 中央広場" },
+          { day: "Day 7 (12/22)", name: "惠比壽花園廣場 Baccarat 水晶吊燈", time: "11:00–23:00（17:00 點燈最震撼）", desc: "250 盞燈泡打造的法國巴卡拉巨型水晶吊燈，搭配紅毯大道與歐風市集。", q: "恵比寿ガーデンプレイス" },
+          { day: "彈性順訪", name: "表參道櫸樹聖誕點燈", time: "日落–22:00", desc: "從神宮橋至青山通整排櫸樹綻放溫暖金光，逛表參道／南青山時可順路打卡。", q: "表参道 イルミネーション" }
+        ];
+        var html = '<div class="grid-2">';
+        for (var i = 0; i < spots.length; i++) {
+          var s = spots[i];
+          html +=
+            '<div class="card accent-gold">' +
+              '<div class="badge-row"><span class="badge red">🎄 ' + esc(s.day) + '</span><span class="badge gold">⏰ ' + esc(s.time) + "</span></div>" +
+              '<div class="card-title">' + esc(s.name) + "</div>" +
+              '<p class="card-text">' + esc(s.desc) + "</p>" +
+              '<div class="btn-row"><a class="btn btn-dark" href="' + gmap(s.q) + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航</a></div>' +
+            "</div>";
+        }
+        html += "</div>";
+
+        var panel = document.getElementById("panel-xmas");
+        if (panel) {
+          panel.innerHTML =
+            '<h2 class="section-title">🎄 東京必看聖誕點燈與市集攻略（皆附 Google Map）</h2>' +
+            '<div class="alert-box alert-gold">✨ <strong>12 月東京約 16:30 日落、17:00 全面亮燈</strong>，以下聖誕點燈已完美順路串聯進每日晚餐前／後行程！</div>' +
+            html;
+        }
+      }
+
+      /* ==================== 13. TAB 13：🛒 超市・商場・免稅店（17 間） ==================== */
       var MALLS_DATA = [
         { area: "shinjuku", type: "大型超市", name: "LIFE 東中野店", desc: "離上落合民宿最近大超市（開車 5 分）！和牛、靜岡草莓、零食、酒水一次補齊，營業至 24:00。", q: "ライフ 東中野店" },
         { area: "shinjuku", type: "大型超市", name: "LIFE 落合南長崎站前店", desc: "空間寬敞附大型停車場，熟食與生鮮蔬果極齊全，適合自駕大量採購。", q: "ライフ 落合南長崎駅前店" },
@@ -2127,9 +2178,9 @@
         { area: "ginza", type: "市區免稅店", name: "樂天免稅店 銀座店（東急廣場 8–9F）", desc: "直接用免稅價購買精品美妝菸酒，出境當天於成田機場安檢後領貨超輕鬆！", q: "ロッテ免税店 銀座" },
         { area: "ginza", type: "市區免稅店", name: "Japan Duty Free GINZA（銀座三越 8F）", desc: "日系頂級專櫃（CPB、SK-II、SUQQU）機場提貨免稅店。", q: "Japan Duty Free GINZA" },
         { area: "ginza", type: "大型商場", name: "GINZA SIX", desc: "銀座最奢華旗艦商場，匯集 Dior、Celine、蔦屋書店與高質感手信。", q: "GINZA SIX" },
-        { area: "ginza", type: "電器行", name: "Bic Camera 有樂町店", desc: "東京站與銀座旁超大型旗艦電器賣場，相機與家電貨源最充足。", q: "ビックカメラ 有楽町店" },
+        { area: "ginza", type: "電器行", name: "Bic Camera 有樂町店", desc: "12/23 銀座油組步行 4 分鐘即達，相機、美容儀與家電貨源最充足。", q: "ビックカメラ 有楽町店" },
         { area: "ginza", type: "大型超市", name: "OK Store 銀座店", desc: "銀座平價神級超市！日本零食、清酒、威士忌價格比一般超市便宜一大截。", q: "オーケー 銀座店" },
-        { area: "roppongi", type: "大型商場", name: "麻布台之丘（Azabudai Hills）", desc: "東京最新奢華複合地標，精品、甜點名店與聖誕市集一次滿足。", q: "麻布台ヒルズ" },
+        { area: "roppongi", type: "大型商場", name: "麻布台之丘（Azabudai Hills）", desc: "12/19 午餐 Virtue 後順遊，東京最新奢華複合地標。", q: "麻布台ヒルズ" },
         { area: "roppongi", type: "大型商場", name: "六本木之丘（Roppongi Hills）", desc: "鄰近 Grand Hyatt 與櫸坂點燈，精品街、森美術館與聖誕市集都在此。", q: "六本木ヒルズ" },
         { area: "roppongi", type: "大型商場", name: "表參道之丘（Omotesando Hills）", desc: "安藤忠雄建築地標，表參道精品街核心商場。", q: "表参道ヒルズ" },
         { area: "fuji", type: "Outlets", name: "御殿場 Premium Outlets", desc: "12/20 ＆ 12/21 連續兩天暢逛！日本最大富士山景 Outlets，超過 290 間國際精品與運動品牌。", q: "御殿場プレミアム・アウトレット" },
@@ -2142,10 +2193,10 @@
         if (!panel) return;
         var areas = [
           { id: "all", label: "全部 (17)" },
-          { id: "shinjuku", label: "📍 民宿＆新宿周邊" },
-          { id: "ginza", label: "📍 銀座＆東京站" },
-          { id: "roppongi", label: "📍 六本木＆表參道" },
-          { id: "fuji", label: "🏔️ 御殿場超市＆Outlets" }
+          { id: "shinjuku", label: "📍 民宿＆新宿周邊 (6)" },
+          { id: "ginza", label: "📍 銀座＆東京站 (5)" },
+          { id: "roppongi", label: "📍 六本木＆表參道 (3)" },
+          { id: "fuji", label: "🏔️ 御殿場超市＆Outlets (3)" }
         ];
         var pills = "";
         for (var i = 0; i < areas.length; i++) {
@@ -2164,7 +2215,7 @@
             "</div>";
         }
         panel.innerHTML =
-          '<h2 class="section-title">🛒 周邊超市、唐吉訶德、Bic Camera、商場與免稅店</h2>' +
+          '<h2 class="section-title">🛒 周邊超市、唐吉訶德、Bic Camera、商場與免稅店 (17 間)</h2>' +
           '<div class="filter-bar">' + pills + "</div>" +
           '<div class="grid-2">' + cards + "</div>";
 
@@ -2177,7 +2228,7 @@
         }
       }
 
-      /* ==================== 16. TAB 16：夾公仔＆扭蛋聖地 ==================== */
+      /* ==================== 14. TAB 14：🧸 夾公仔＆扭蛋聖地 (12 間) ==================== */
       function renderArcade() {
         var claws = [
           { name: "GiGO 總本店（池袋）", dist: "距民宿約 15 分", desc: "東京最大旗艦夾公仔殿堂！多層樓滿滿動漫、Chiikawa、三麗鷗景品，店員親切好溝通。", q: "GiGO 総本店 池袋" },
@@ -2220,8 +2271,21 @@
         }
       }
 
-      /* ==================== 17. TAB 17：服飾＆保養品地圖 ==================== */
+      /* ==================== 15. TAB 15：👗 日系女裝品牌 (10) ＋ 精品設計師 (8) ＋ 專櫃保養美妝 (6) ==================== */
       function renderFashion() {
+        var jpLadies = [
+          { name: "1. SNIDEL（新宿 LUMINE 2 / 銀座三越）", area: "新宿 / 銀座", desc: "日系甜美名媛指標！冬季毛呢大衣、蕾絲針織洋裝與聖誕約會穿搭首選。", q: "SNIDEL ルミネ新宿2" },
+          { name: "2. FRAY I.D（新宿 LUMINE 1 / 銀座三越）", area: "新宿 / 銀座", desc: "都會俐落剪裁與高級質感洋裝，高級餐廳聚餐與正式場合極顯氣質。", q: "FRAY I.D ルミネ新宿1" },
+          { name: "3. CELFORD（新宿 LUMINE 1 / 銀座三越）", area: "新宿 / 銀座", desc: "日系千金名媛品牌，招牌修身連身裙與羊毛大衣剪裁極為精緻。", q: "CELFORD ルミネ新宿1" },
+          { name: "4. Mila Owen（新宿 LUMINE 2 / 銀座三越）", area: "新宿 / 銀座", desc: "日雜常客簡約高級感穿搭，百搭羊毛大衣、西裝外套與針織套裝 CP 值高。", q: "Mila Owen ルミネ新宿2" },
+          { name: "5. LILY BROWN（渋谷 PARCO / 新宿 LUMINE EST）", area: "澀谷 / 新宿", desc: "復古宮廷刺繡、粗花呢短外套與獨特 vintage 印花設計。", q: "LILY BROWN 渋谷PARCO" },
+          { name: "6. CLANE（新宿 LUMINE 1 / 表參道 Hills）", area: "新宿 / 表參道", desc: "松本惠奈主理立體剪裁設計師女裝，時髦廓形大衣與針織衫超受歡迎。", q: "CLANE ルミネ新宿1" },
+          { name: "7. TODAYFUL（代官山 / 新宿 LUMINE 1）", area: "代官山 / 新宿", desc: "慵懶大地色系層次穿搭、手工羊毛大衣與質感圍巾。", q: "TODAYFUL 代官山" },
+          { name: "8. UNITED ARROWS（新宿 / 銀座 / 六本木）", area: "新宿 / 銀座", desc: "日本三大精品選物百貨，自家女裝與精選日歐設計師單品質感一流。", q: "ユナイテッドアローズ 新宿店" },
+          { name: "9. BEAMS WOMEN（原宿 / 新宿 LUMINE EST）", area: "原宿 / 新宿", desc: "東京時髦街頭混搭女裝，Ray BEAMS 與 BEAMS BOY 冬季單品豐富。", q: "ビームス ウィメン 原宿" },
+          { name: "10. gelato pique（新宿 LUMINE EST / 御殿場 Outlets）", area: "新宿 / 御殿場", desc: "冬天必買雲朵軟綿家居服與聯名可愛睡衣，自用送閨蜜最受歡迎！", q: "ジェラートピケ ルミネエスト新宿" }
+        ];
+
         var beauty = [
           { name: "Clé de Peau Beauté（肌膚之鑰 CPB）", area: "新宿伊勢丹 / 銀座三越", desc: "日本買價差極大！必搶鑽光隔離霜、精萃光采激光晶露與聖誕限定彩妝。", q: "伊勢丹 新宿店 クレ・ド・ポー ボーテ" },
           { name: "POLA B.A 旗艦店（銀座）", area: "銀座 1 丁目", desc: "日本殿堂級抗老保養！黑 B.A 潔面乳、眼霜與美白丸在旗艦店買最齊全。", q: "ポーラ ザ ビューティー 銀座店" },
@@ -2230,6 +2294,7 @@
           { name: "SHIRO 表參道本店", area: "表參道 / 麻布台之丘", desc: "北海道天然質感香氛，白茶、皂香香水與酒粕精華極受歡迎。", q: "SHIRO 表参道本店" },
           { name: "ReFa / Panasonic 美容儀＆吹風機", area: "Bic Camera 新宿 / 銀座", desc: "Panasonic EH-NA0J 奈米水離子吹風機、ReFa 離子夾與心型梳，配電器券最划算。", q: "ビックカメラ 有楽町店" }
         ];
+
         var clothes = [
           { name: "ISSEY MIYAKE / PLEATS PLEASE / BAO BAO", area: "南青山旗艦店 / 銀座", desc: "日本必搶三宅一生！比澳門便宜約 7–7.5 折，南青山旗艦店款式最完整。", q: "PLEATS PLEASE ISSEY MIYAKE AOYAMA" },
           { name: "COMME des GARÇONS（川久保玲青山本店）", area: "南青山骨董通", desc: "全球潮人朝聖本店！PLAY 愛心系列、CDG 與主線設計師單品應有盡有。", q: "COMME des GARCONS 青山店" },
@@ -2241,6 +2306,13 @@
           { name: "KAPITAL 惠比壽／銀座", area: "惠比壽 / 銀座", desc: "岡山丹寧工藝與笑臉復古潮流神牌，12/22 去看惠比壽點燈前超順路。", q: "KAPITAL LEGS 恵比寿" }
         ];
 
+        var lHtml = '<div class="grid-2">';
+        for (var l = 0; l < jpLadies.length; l++) {
+          var jl = jpLadies[l];
+          lHtml += '<div class="card accent-purple"><div class="badge-row"><span class="badge purple">🎀 ' + esc(jl.area) + '</span></div><div class="card-title">' + esc(jl.name) + '</div><p class="card-text">' + esc(jl.desc) + '</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap(jl.q) + '" target="_blank" rel="noopener noreferrer">📍 專櫃／旗艦店導航</a></div></div>';
+        }
+        lHtml += "</div>";
+
         var bHtml = '<div class="grid-2">';
         for (var i = 0; i < beauty.length; i++) {
           var b = beauty[i];
@@ -2251,20 +2323,21 @@
         var cHtml = '<div class="grid-2">';
         for (var j = 0; j < clothes.length; j++) {
           var c = clothes[j];
-          cHtml += '<div class="card accent-gold"><div class="badge-row"><span class="badge gold">👗 ' + esc(c.area) + '</span></div><div class="card-title">' + esc(c.name) + '</div><p class="card-text">' + esc(c.desc) + '</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap(c.q) + '" target="_blank" rel="noopener noreferrer">📍 旗艦店導航</a></div></div>';
+          cHtml += '<div class="card accent-gold"><div class="badge-row"><span class="badge gold">🧥 ' + esc(c.area) + '</span></div><div class="card-title">' + esc(c.name) + '</div><p class="card-text">' + esc(c.desc) + '</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap(c.q) + '" target="_blank" rel="noopener noreferrer">📍 旗艦店導航</a></div></div>';
         }
         cHtml += "</div>";
 
         var panel = document.getElementById("panel-fashion");
         if (panel) {
           panel.innerHTML =
-            '<h2 class="section-title">👗 東京必買服飾品牌 (8) ＆ 保養品地圖 (6)</h2>' +
-            '<h3 class="sub-heading">✨ 保養品、香氛與美容儀 (6)</h3>' + bHtml +
-            '<h3 class="sub-heading">🧥 日本設計師與潮流服飾旗艦店 (8)</h3>' + cHtml;
+            '<h2 class="section-title">👗 日系女裝品牌 (10) ＆ 精品潮牌 (8) ＆ 保養美妝地圖 (6)</h2>' +
+            '<h3 class="sub-heading">🎀 一、必逛人氣日系女裝品牌 (10)</h3>' + lHtml +
+            '<h3 class="sub-heading">✨ 二、專櫃頂級保養品、香氛與美容儀 (6)</h3>' + bHtml +
+            '<h3 class="sub-heading">🧥 三、日本設計師與潮流服飾旗艦店 (8)</h3>' + cHtml;
         }
       }
 
-      /* ==================== 18. TAB 18：質感手信 (19) ==================== */
+      /* ==================== 16. TAB 16：🎁 質感手信 (19) ==================== */
       var SOUVENIRS = [
         { cat: "tokyo", name: "NEWYORK PERFECT CHEESE", loc: "東京站 / 新宿京王", desc: "東京排隊王者起司奶油脆餅，建議中午前購買免向隅。", q: "NEWYORK PERFECT CHEESE 東京駅" },
         { cat: "tokyo", name: "PRESS BUTTER SAND", loc: "東京站 / 新宿", desc: "焦糖奶油夾心餅乾，外酥內爆漿，送禮體面。", q: "PRESS BUTTER SAND 東京駅" },
@@ -2313,7 +2386,7 @@
             "</div>";
         }
         panel.innerHTML =
-          '<h2 class="section-title">🎁 東京質感必買手信清單 (19 款)</h2>' +
+          '<h2 class="section-title">🎁 東京質感必買手信清單 (19 款・全附 Google Map)</h2>' +
           '<div class="filter-bar">' + pills + "</div>" +
           '<div class="grid-3">' + cards + "</div>";
 
@@ -2326,57 +2399,70 @@
         }
       }
 
-      /* ==================== 19. TAB 19：優惠券 (15) ＆ VIP 卡 (6) ==================== */
+      /* ==================== 17. TAB 17：🎟️ 優惠券 (15) ＆ VIP 卡 (6) ==================== */
       var COUPONS = [
-        { store: "Bic Camera", title: "電器・美妝・酒類免稅券", disc: "免稅 10% + 最高 7% OFF", desc: "家電相機再折 7%、藥妝零食再折 5%、清酒威士忌再折 3%。", code: "BIC-2026-TOKYO-07" },
-        { store: "唐吉訶德 Donki", title: "驚安殿堂外國人專屬券", disc: "免稅 10% + 最高 7% OFF", desc: "未稅滿 ¥10,000 再折 5%，滿 ¥30,000 再折 7%。", code: "DONKI-2026-VIP07" },
-        { store: "松本清 Matsumoto Kiyoshi", title: "日本藥妝人氣免稅券", disc: "免稅 10% + 最高 7% OFF", desc: "滿 ¥10,000 折 3%、滿 ¥30,000 折 5%、滿 ¥50,000 折 7%。", code: "MK-2026-DRUG-07" },
-        { store: "大國藥妝 Daikoku", title: "大國藥妝超值折扣券", disc: "免稅 10% + 最高 7% OFF", desc: "平價藥妝首選，滿額出示即享階梯折扣。", code: "DAIKOKU-2026-07" },
-        { store: "Sundrug 尚都樂客", title: "Sundrug 藥妝免稅券", disc: "免稅 10% + 最高 7% OFF", desc: "新宿與銀座門市皆適用，結帳前出示。", code: "SUNDRUG-2026-07" },
-        { store: "鶴羽藥妝 Tsuruha", title: "鶴羽藥妝旅客優惠券", disc: "免稅 10% + 最高 7% OFF", desc: "滿 ¥10,000 起享額外 3%–7% 折扣。", code: "TSURUHA-2026-07" },
-        { store: "Sugi 杉藥局", title: "Sugi 藥局外國人優惠", disc: "免稅 10% + 最高 8% OFF", desc: "東京分店多，滿額最高再折 8%。", code: "SUGI-2026-VIP08" },
-        { store: "EDION 愛電王", title: "家電・玩具・美妝券", disc: "免稅 10% + 7% OFF", desc: "家電玩具再折 7%，消耗品再折 5%。", code: "EDION-2026-07" },
-        { store: "山田電機 LABI", title: "新宿東口旗艦店優惠", disc: "免稅 10% + 7% OFF", desc: "新宿歌舞伎町入口大型家電城適用。", code: "LABI-2026-TOKYO" },
-        { store: "Alpen TOKYO 新宿", title: "日本最大運動用品旗艦店", disc: "免稅 10% + 5% OFF", desc: "跑鞋、露營裝備、滑雪與高爾夫球具天堂。", code: "ALPEN-2026-05" },
-        { store: "Victoria / L-Breath", title: "戶外露營與滑雪服飾", disc: "免稅 10% + 5% OFF", desc: "新宿南口大型戶外運動館，冬季羽絨必逛。", code: "VICTORIA-2026-05" },
-        { store: "大丸・松坂屋百貨", title: "東京站大丸百貨 5% 券", disc: "免稅 + 額外 5% OFF", desc: "單筆滿 ¥3,000 出示即享 95 折（部分精品除外）。", code: "DAIMARU-2026-05" },
-        { store: "京王百貨 新宿店", title: "新宿京王旅客貴賓券", disc: "免稅 + 額外 5% OFF", desc: "新宿西口直結，買美妝與童裝超方便。", code: "KEIO-2026-05" },
-        { store: "東武百貨 池袋店", title: "池袋東武 5% 折扣券", disc: "免稅 + 額外 5% OFF", desc: "去池袋夾公仔扭蛋順逛百貨適用。", code: "TOBU-2026-05" },
-        { store: "御殿場 Premium Outlets", title: "外國人專屬電子優惠手冊", disc: "指定品牌再折 5%–20%", desc: "入園服務中心出示護照即可領取全區折扣 QR Code。", code: "GOTEMBA-VIP-2026" }
+        { store: "Bic Camera", title: "電器・美妝・酒類免稅券", disc: "免稅 10% + 最高 7% OFF", desc: "家電相機再折 7%、藥妝零食再折 5%、清酒威士忌再折 3%。", code: "BIC-2026-TOKYO-07", url: "https://www.biccamera.com/bc/c/info/tourist/index.jsp" },
+        { store: "唐吉訶德 Donki", title: "驚安殿堂外國人專屬券", disc: "免稅 10% + 最高 7% OFF", desc: "未稅滿 ¥10,000 再折 5%，滿 ¥30,000 再折 7%（需現場點擊官網電子券操作）。", code: "DONKI-2026-VIP07", url: "https://www.djapanpass.com/coupon/0019000103" },
+        { store: "松本清 Matsumoto Kiyoshi", title: "日本藥妝人氣免稅券", disc: "免稅 10% + 最高 7% OFF", desc: "滿 ¥10,000 折 3%、滿 ¥30,000 折 5%、滿 ¥50,000 折 7%。", code: "MK-2026-DRUG-07", url: "https://www.matsukiyococokara-online.com/store/catalog/e/e-coupon/" },
+        { store: "大國藥妝 Daikoku", title: "大國藥妝超值折扣券", disc: "免稅 10% + 最高 7% OFF", desc: "平價藥妝首選，滿額出示即享階梯折扣。", code: "DAIKOKU-2026-07", url: "https://daikokudrug.com/" },
+        { store: "Sundrug 尚都樂客", title: "Sundrug 藥妝免稅券", disc: "免稅 10% + 最高 7% OFF", desc: "新宿與銀座門市皆適用，結帳前出示。", code: "SUNDRUG-2026-07", url: "https://sundrug-online.com/" },
+        { store: "鶴羽藥妝 Tsuruha", title: "鶴羽藥妝旅客優惠券", disc: "免稅 10% + 最高 7% OFF", desc: "滿 ¥10,000 起享額外 3%–7% 折扣。", code: "TSURUHA-2026-07", url: "https://www.tsuruha.co.jp/en/" },
+        { store: "Sugi 杉藥局", title: "Sugi 藥局外國人優惠", disc: "免稅 10% + 最高 8% OFF", desc: "東京分店多，滿額最高再折 8%。", code: "SUGI-2026-VIP08", url: "https://www.drug-sugi.co.jp/" },
+        { store: "EDION 愛電王", title: "家電・玩具・美妝券", disc: "免稅 10% + 7% OFF", desc: "家電玩具再折 7%，消耗品再折 5%。", code: "EDION-2026-07", url: "https://www.edion.com/" },
+        { store: "山田電機 LABI", title: "新宿東口旗艦店優惠", disc: "免稅 10% + 7% OFF", desc: "新宿歌舞伎町入口大型家電城適用。", code: "LABI-2026-TOKYO", url: "https://www.yamada-denki.jp/" },
+        { store: "Alpen TOKYO 新宿", title: "日本最大運動用品旗艦店", disc: "免稅 10% + 5% OFF", desc: "跑鞋、露營裝備、滑雪與高爾夫球具天堂。", code: "ALPEN-2026-05", url: "https://store.alpen-group.jp/alpentokyo/CSfTokyoTop.jsp" },
+        { store: "Victoria / L-Breath", title: "戶外露營與滑雪服飾", disc: "免稅 10% + 5% OFF", desc: "新宿南口大型戶外運動館，冬季羽絨必逛。", code: "VICTORIA-2026-05", url: "https://www.supersports.com/" },
+        { store: "大丸・松坂屋百貨", title: "東京站大丸百貨 5% 券", disc: "免稅 + 額外 5% OFF", desc: "單筆滿 ¥3,000 出示即享 95 折（部分精品除外）。", code: "DAIMARU-2026-05", url: "https://www.daimaru-matsuzakaya.jp/inbound/" },
+        { store: "京王百貨 新宿店", title: "新宿京王旅客貴賓券", disc: "免稅 + 額外 5% OFF", desc: "新宿西口直結，買美妝與童裝超方便。", code: "KEIO-2026-05", url: "https://www.keionet.com/info/shinjuku/foreign/en/" },
+        { store: "東武百貨 池袋店", title: "池袋東武 5% 折扣券", disc: "免稅 + 額外 5% OFF", desc: "去池袋夾公仔扭蛋順逛百貨適用。", code: "TOBU-2026-05", url: "https://www.tobu-dept.jp/ikebukuro/" },
+        { store: "御殿場 Premium Outlets", title: "外國人專屬電子優惠手冊", disc: "指定品牌再折 5%–20%", desc: "入園服務中心出示護照或掃碼即可領取全區折扣 QR Code。", code: "GOTEMBA-VIP-2026", url: "https://www.premiumoutlets.co.jp/cht/gotemba/" }
       ];
 
       function renderCoupons() {
         var panel = document.getElementById("panel-coupons");
         if (!panel) return;
         var vips = [
-          { name: "三越伊勢丹 Guest Card", desc: "憑護照於 1F 服務台免費申辦！新宿伊勢丹、銀座三越全館（部分品牌除外）立享 95 折。" },
-          { name: "高島屋 Shopper's Card", desc: "憑護照免費領取 Hello Kitty 95 折卡，新宿高島屋、日本橋高島屋皆適用。" },
-          { name: "GINZA SIX 外國人貴賓服務", desc: "憑護照於 1F 櫃檯查詢當季旅客滿額贈禮與免稅手續禮遇。" },
-          { name: "樂天免稅店銀座 VIP 金卡", desc: "憑銀聯／Visa 高階卡或護照於服務台升級 VIP，再享最高 10% 額外折扣。" },
-          { name: "御殿場 Outlets 旅客券", desc: "線上掃碼或服務中心憑護照領取，多個精品與運動品牌折上折。" },
-          { name: "東急廣場 / 丸井 OIOI", desc: "持指定信用卡（中信／Visa／銀聯）常享額外 5%–10% 現場折扣。" }
+          { name: "三越伊勢丹 Guest Card", desc: "憑護照於 1F 服務台免費申辦！新宿伊勢丹、銀座三越全館立享 95 折。", url: "https://cp.mistore.jp/global/en/guestcard.html" },
+          { name: "高島屋 Shopper's Card", desc: "憑護照免費領取 Hello Kitty 95 折卡，新宿高島屋、日本橋高島屋皆適用。", url: "https://www.takashimaya-global.com/en/services/shoppers-card/" },
+          { name: "GINZA SIX 外國人貴賓服務", desc: "憑護照於 1F 櫃檯查詢當季旅客滿額贈禮與免稅手續禮遇。", url: "https://ginza6.tokyo/" },
+          { name: "樂天免稅店銀座 VIP 金卡", desc: "憑銀聯／Visa 高階卡或護照於服務台升級 VIP，再享最高 10% 額外折扣。", url: "https://jp.lottedfs.com/" },
+          { name: "成田機場 Fa-So-La 免稅店 95 折", desc: "12/24 返程事前線上預約煙酒、專櫃美妝與伴手禮享 95 折。", url: "https://www.fasola-shop.com/" },
+          { name: "東急廣場 / 丸井 OIOI", desc: "持指定信用卡（中信／Visa／銀聯）常享額外 5%–10% 現場折扣。", url: "https://www.0101.co.jp/" }
         ];
         var vHtml = '<div class="grid-3">';
         for (var i = 0; i < vips.length; i++) {
-          vHtml += '<div class="card accent-gold"><div class="card-title">' + esc(vips[i].name) + '</div><p class="card-text">' + esc(vips[i].desc) + "</p></div>";
+          vHtml +=
+            '<div class="card accent-gold">' +
+              '<div class="card-title">' + esc(vips[i].name) + "</div>" +
+              '<p class="card-text">' + esc(vips[i].desc) + "</p>" +
+              '<div class="btn-row"><a class="btn btn-gold" style="width:100%;" href="' + vips[i].url + '" target="_blank" rel="noopener noreferrer">🔗 開啟官方領取頁面</a></div>' +
+            "</div>";
         }
         vHtml += "</div>";
 
         var cHtml = '<div class="grid-3">';
         for (var j = 0; j < COUPONS.length; j++) {
           var cp = COUPONS[j];
+          var qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=" + encodeURIComponent(cp.url);
           cHtml +=
             '<div class="coupon-card">' +
-              '<div><span class="badge red">' + esc(cp.store) + '</span><div class="card-title" style="margin-top:8px;">' + esc(cp.title) + '</div><div style="font-size:18px;font-weight:900;color:var(--red);margin-bottom:6px;">' + esc(cp.disc) + '</div><p class="card-text" style="font-size:14px;">' + esc(cp.desc) + "</p></div>" +
-              '<button type="button" class="btn btn-dark" data-cp-idx="' + j + '" style="width:100%;">📱 開啟白底條碼</button>' +
+              '<div style="display:flex;gap:10px;align-items:flex-start;">' +
+                '<img src="' + qrUrl + '" alt="' + esc(cp.store) + ' QR" style="width:74px;height:74px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;padding:3px;flex-shrink:0;" />' +
+                '<div><span class="badge red">' + esc(cp.store) + '</span><div class="card-title" style="margin-top:6px;font-size:16px;">' + esc(cp.title) + '</div><div style="font-size:16px;font-weight:900;color:var(--red);">' + esc(cp.disc) + "</div></div>" +
+              "</div>" +
+              '<p class="card-text" style="font-size:14px;">' + esc(cp.desc) + "</p>" +
+              '<div class="btn-row" style="margin-top:4px;">' +
+                '<button type="button" class="btn btn-dark" data-cp-idx="' + j + '" style="flex:1;">📱 白底條碼</button>' +
+                '<a class="btn btn-gold" href="' + cp.url + '" target="_blank" rel="noopener noreferrer" style="flex:1;">🔗 官方券 Link</a>' +
+              "</div>" +
             "</div>";
         }
         cHtml += "</div>";
 
         panel.innerHTML =
-          '<h2 class="section-title">🎟️ 15 張高對比免稅優惠券 ＆ 6 大必辦 VIP 卡</h2>' +
-          '<h3 class="sub-heading">💳 抵達必辦 6 大百貨 VIP 貴賓卡</h3>' + vHtml +
-          '<h3 class="sub-heading">🎫 15 張免稅優惠券（點擊開啟高對比白底條碼）</h3>' + cHtml;
+          '<h2 class="section-title">🎟️ 15 張免稅優惠券（QR Code ＋ 官方 Link）＆ 6 大 VIP 卡</h2>' +
+          '<h3 class="sub-heading">💳 抵達必辦 6 大百貨＆機場 VIP 貴賓卡</h3>' + vHtml +
+          '<h3 class="sub-heading">🎫 15 張常用免稅優惠券（支援 QR Code 掃描與官網直連）</h3>' + cHtml;
 
         var cpBtns = panel.querySelectorAll("[data-cp-idx]");
         for (var k = 0; k < cpBtns.length; k++) {
@@ -2390,10 +2476,93 @@
             document.getElementById("modal-desc").textContent = item.desc;
             document.getElementById("modal-barcode-wrap").style.display = "block";
             document.getElementById("modal-code").textContent = item.code;
-            document.getElementById("modal-foot").textContent = "結帳時請同時出示實體護照與此優惠畫面（實際折扣以門市現場公告為準）。";
+            document.getElementById("modal-foot").textContent = "結帳時請同時出示實體護照與此優惠畫面（或直接點擊官方券 Link 現場操作）。";
             document.getElementById("coupon-modal").className = "modal-overlay open";
           });
         }
+      }
+
+      /* ==================== 18. TAB 18：📦 寄物回澳門 ==================== */
+      function renderPost() {
+        var panel = document.getElementById("panel-post");
+        if (!panel) return;
+        panel.innerHTML =
+          '<h2 class="section-title">📦 日本郵局寄物回澳門指南（買太多救星）</h2>' +
+          '<div class="alert-box alert-red"><strong>⚠️ 極重要提醒：</strong>只可寄送<strong>「未辦理退稅」的已含稅衣物、鞋子、日用品或舊衣服</strong>！凡是辦理了 2026 新制退稅的商品，絕對不可用郵局寄回澳門，否則離境海關查無實物將無法退稅！</div>' +
+          '<div class="card" style="padding:12px;">' +
+            '<div class="table-wrap"><table class="info-table"><thead><tr><th>寄送方式</th><th>預計到達澳門</th><th>5 kg 參考運費</th><th>適合物品</th></tr></thead><tbody>' +
+              '<tr><td><strong>EMS 國際快捷（推薦）</strong></td><td>約 3–5 天</td><td>約 ¥8,500–¥9,500</td><td>急用冬衣、伴手禮、鞋子（附全程追蹤）</td></tr>' +
+              '<tr><td><strong>航空包裹（Air）</strong></td><td>約 6–10 天</td><td>約 ¥7,000–¥8,000</td><td>一般衣物、雜貨</td></tr>' +
+              '<tr><td><strong>海運包裹（Surface）</strong></td><td>約 1–2 個月</td><td>約 ¥3,800–¥4,500</td><td>極重且不急用的厚重冬衣、家電配件</td></tr>' +
+            "</tbody></table></div>" +
+          "</div>" +
+          '<div class="grid-2">' +
+            '<div class="card accent-gold"><div class="card-title">🚫 絕對禁寄物品</div><ul class="card-list"><li>行動電源、鋰電池、打火機、高壓噴霧罐（防曬噴霧／定型液）。</li><li>香水、含高濃度酒精之化妝水／指甲油。</li><li>肉類製品（牛肉乾、拉麵含肉塊調理包）與新鮮水果。</li></ul></div>' +
+            '<div class="card accent-blue"><div class="card-title">📮 上落合民宿附近最近郵局</div><p class="card-text">出發前請先用手機至「日本郵便國際マイページ」填好英文託運單，到現場掃 QR Code 列印最省時！</p><div class="btn-row"><a class="btn btn-dark" href="' + gmap("新宿上落合郵便局") + '" target="_blank" rel="noopener noreferrer">📍 新宿上落合郵局</a><a class="btn btn-outline" href="' + gmap("落合郵便局 新宿区") + '" target="_blank" rel="noopener noreferrer">📍 落合郵局</a><a class="btn btn-gold" href="https://www.int-mypage.post.japanpost.jp/smart/MSC1000" target="_blank" rel="noopener noreferrer">📱 國際郵件託運單網站</a></div></div>' +
+          "</div>";
+      }
+
+      /* ==================== 19. TAB 19：🆘 緊急聯絡與求助專區 ==================== */
+      function renderEmergency() {
+        var panel = document.getElementById("panel-emergency");
+        if (!panel) return;
+        panel.innerHTML =
+          '<h2 class="section-title">🆘 緊急聯絡與求助專區（一鍵直撥）</h2>' +
+          '<div class="alert-box alert-red"><strong>🚨 自駕遇事故鐵則：</strong>哪怕只是輕微擦撞停車場柱子或護欄，<strong>切勿自行私了或駛離現場！</strong>請立即依序：① 確保人員安全並移至安全處 ➔ ② 撥打 <strong>110 報警</strong> 取得事故證明（否則租車保險不理賠！）➔ ③ 聯絡租車公司緊急救援專線。</div>' +
+
+          '<h3 class="sub-heading">📞 日本當地緊急電話（手機點按即可撥號）</h3>' +
+          '<div class="grid-3">' +
+            '<div class="card accent-red">' +
+              '<div class="badge-row"><span class="badge red">報警・車禍・遺失</span></div>' +
+              '<div class="card-title">日本警察局：110</div>' +
+              '<p class="card-text">交通事故、財物遺失或遇險時撥打（日本境內免費直撥，可要求中文翻譯轉接）。</p>' +
+              '<div class="btn-row"><a class="btn btn-red" style="width:100%;" href="tel:110">📞 立即撥打 110</a></div>' +
+            "</div>" +
+            '<div class="card accent-red">' +
+              '<div class="badge-row"><span class="badge red">救護車・火警</span></div>' +
+              '<div class="card-title">日本救護／消防：119</div>' +
+              '<p class="card-text">突發急病、受傷需叫救護車或遇火警時撥打（日本救護車為免費公共服務）。</p>' +
+              '<div class="btn-row"><a class="btn btn-red" style="width:100%;" href="tel:119">🚑 立即撥打 119</a></div>' +
+            "</div>" +
+            '<div class="card accent-blue">' +
+              '<div class="badge-row"><span class="badge blue">24H 全中文支援</span></div>' +
+              '<div class="card-title">日本觀光廳旅遊熱線</div>' +
+              '<p class="card-text"><strong>050-3816-2787</strong><br />全年 24 小時提供中文協助：看醫生找醫院、車禍翻譯、迷路或突發災情皆可撥打！</p>' +
+              '<div class="btn-row"><a class="btn btn-blue" style="width:100%;" href="tel:05038162787">📞 撥打 24H 中文熱線</a></div>' +
+            "</div>" +
+          "</div>" +
+
+          '<h3 class="sub-heading">🇲🇴 澳門＆🇸🇬 新加坡領事與旅遊緊急支援</h3>' +
+          '<div class="grid-3">' +
+            '<div class="card accent-gold">' +
+              '<div class="badge-row"><span class="badge gold">🇲🇴 澳門居民 24H 熱線</span></div>' +
+              '<div class="card-title">澳門旅遊危機協助熱線</div>' +
+              '<p class="card-text"><strong>+853 2833 3000</strong><br />澳門旅遊局 24 小時專線，護照遺失或境外突發緊急事件可即時聯繫求助。</p>' +
+              '<div class="btn-row"><a class="btn btn-gold" style="width:100%;" href="tel:+85328333000">📞 撥打 +853 2833 3000</a></div>' +
+            "</div>" +
+            '<div class="card accent-gold">' +
+              '<div class="badge-row"><span class="badge gold">🇨🇳 中國駐日大使館（東京）</span></div>' +
+              '<div class="card-title">領事保護與協助（24H）</div>' +
+              '<p class="card-text"><strong>+81-3-6450-2195</strong>（東京領保）<br />全球領保熱線：<strong>+86-10-12308</strong><br />地址：港區元麻布 3-4-33（補辦旅行證件用）。</p>' +
+              '<div class="btn-row"><a class="btn btn-dark" style="width:100%;" href="tel:+81364502195">📞 撥打東京領保專線</a></div>' +
+            "</div>" +
+            '<div class="card accent-green">' +
+              '<div class="badge-row"><span class="badge green">🇸🇬 新加坡駐東京大使館（肥Q 備查）</span></div>' +
+              '<div class="card-title">Embassy of Singapore, Tokyo</div>' +
+              '<p class="card-text">館址：港區六本木 5-12-3<br />總機：<strong>+81-3-3586-9111</strong><br />24H 緊急電話：<strong>+81-90-5209-6848</strong></p>' +
+              '<div class="btn-row"><a class="btn btn-dark" style="width:100%;" href="tel:+819052096848">📞 撥打新加坡 24H 急線</a></div>' +
+            "</div>" +
+          "</div>" +
+
+          '<h3 class="sub-heading">🚗 租車救援、民宿房東與重要地址備忘</h3>' +
+          '<div class="card accent-blue">' +
+            '<div class="table-wrap"><table class="info-table"><tbody>' +
+              '<tr><th>租車緊急救援</th><td>道路拖吊救援 JAF 專線：<strong>#8139</strong>；取車時請將租車公司 24H 事故專線與車牌號碼拍照存於手機。</td></tr>' +
+              '<tr><th>民宿房東聯絡</th><td><strong>Mari &amp; Miki</strong>（透過預訂平台即時訊息聯絡，入住密碼與緊急電話見《入住須知 PDF》）。</td></tr>' +
+              '<tr><th>報警／叫車地址</th><td><strong>〒161-0034 東京都新宿区上落合 3-32-8</strong>（3-32-8 Kamiochiai, Shinjuku-ku, Tokyo）</td></tr>' +
+              '<tr><th>御殿場飯店總機</th><td><strong>Fuji Speedway Hotel</strong>：<code>+81-550-20-1234</code>（靜岡縣駿東郡小山町大御神 645）</td></tr>' +
+            "</tbody></table></div>" +
+          "</div>";
       }
 
       /* ==================== 20. 主分頁切換與互動綁定 ==================== */
@@ -2422,8 +2591,18 @@
           });
         }
 
-        var fxInput = document.getElementById("fx-jpy");
-        if (fxInput) fxInput.addEventListener("input", updateFxUI);
+        // 5-Currency Bidirectional Input Binding
+        var fxJpy = document.getElementById("fx-jpy");
+        var fxMop = document.getElementById("fx-mop");
+        var fxHkd = document.getElementById("fx-hkd");
+        var fxSgd = document.getElementById("fx-sgd");
+        var fxCny = document.getElementById("fx-cny");
+
+        if (fxJpy) fxJpy.addEventListener("input", function () { syncCurrenciesFromJpy(parseFloat(this.value) || 0, "fx-jpy"); });
+        if (fxMop) fxMop.addEventListener("input", function () { syncCurrenciesFromJpy((parseFloat(this.value) || 0) / state.rates.MOP, "fx-mop"); });
+        if (fxHkd) fxHkd.addEventListener("input", function () { syncCurrenciesFromJpy((parseFloat(this.value) || 0) / state.rates.HKD, "fx-hkd"); });
+        if (fxSgd) fxSgd.addEventListener("input", function () { syncCurrenciesFromJpy((parseFloat(this.value) || 0) / state.rates.SGD, "fx-sgd"); });
+        if (fxCny) fxCny.addEventListener("input", function () { syncCurrenciesFromJpy((parseFloat(this.value) || 0) / state.rates.CNY, "fx-cny"); });
 
         var fxRefresh = document.getElementById("btn-fx-refresh");
         if (fxRefresh) fxRefresh.addEventListener("click", function () { fetchLiveRates(true); });
@@ -2431,8 +2610,9 @@
         var fxPresets = document.querySelectorAll("[data-fx-preset]");
         for (var p = 0; p < fxPresets.length; p++) {
           fxPresets[p].addEventListener("click", function () {
-            if (fxInput) fxInput.value = this.getAttribute("data-fx-preset");
-            updateFxUI();
+            var val = parseFloat(this.getAttribute("data-fx-preset")) || 0;
+            if (fxJpy) fxJpy.value = val;
+            syncCurrenciesFromJpy(val, "fx-jpy");
           });
         }
 
@@ -2460,25 +2640,24 @@
       /* ==================== 初始化啟動 ==================== */
       function init() {
         var tasks = [
-          updateCountdown,
           renderChecklist,
-          renderEmergency,
+          renderItinerary,
+          renderBudget,
+          renderDining,
+          renderDisney,
+          renderGotemba,
+          renderWeather,
+          renderTaxFree,
           renderJpCard,
           renderStay,
-          renderItinerary,
-          renderClinic,
-          renderDining,
-          renderBudget,
-          renderParking,
           renderXmas,
-          renderDisney,
-          renderTaxFree,
-          renderPost,
           renderMalls,
           renderArcade,
           renderFashion,
           renderSouvenir,
           renderCoupons,
+          renderPost,
+          renderEmergency,
           bindGlobalEvents,
           updateFxUI
         ];
